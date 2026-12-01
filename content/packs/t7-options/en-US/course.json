@@ -1,0 +1,4504 @@
+{
+  "schemaVersion": 1,
+  "packId": "t7-options",
+  "contentVersion": "2026.12.01-t7.1",
+  "locale": "en-US",
+  "generatedAt": "2026.12.01-t7.1",
+  "units": [
+    {
+      "id": 1,
+      "title": "Rights to buy and sell",
+      "blurb": "Calls and puts point in opposite directions. Learn what each side buys."
+    },
+    {
+      "id": 2,
+      "title": "Prices and time",
+      "blurb": "Strike versus spot decides moneyness; expiration and exercise decide timing."
+    },
+    {
+      "id": 3,
+      "title": "Inside the premium",
+      "blurb": "Split the premium into intrinsic and time value; IV is the market's forecast."
+    },
+    {
+      "id": 4,
+      "title": "Strategies and the chain",
+      "blurb": "Covered calls and protective puts, vertical spreads, and reading the chain."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "call option",
+      "unit": 1,
+      "term": "call option",
+      "aliases": [
+        "call options"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: with the stock at 80, a 70-strike call holds at least 10 of intrinsic value; bought for 2, it breaks even above 72.",
+        "application": "For any call, ask three things first: the underlying, the strike, and the expiration. The premium already prices all three.",
+        "misconception": "Buying a call is not buying the stock; an out-of-the-money call can expire worthless, and the premium is the most you can lose."
+      },
+      "caption": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
+      "definition": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+      "example": "She bought a call option to bet on the stock rising without buying the shares.",
+      "mixUp": "put option",
+      "mixUpWhy": "A call option is the right to buy at the strike, betting on gains; a put option is the right to sell at the strike, betting on declines.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "put option",
+      "unit": 1,
+      "term": "put option",
+      "aliases": [
+        "put options"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: with the stock at 60, a 70-strike put holds at least 10 of intrinsic value; the deeper the stock falls, the more it is worth.",
+        "application": "Holders buy puts as insurance on stock they own; when reading a put quote, ask which price level it protects.",
+        "misconception": "A put buyer loses at most the premium; a put seller who is assigned must buy the stock at the strike no matter how far it fell."
+      },
+      "caption": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
+      "definition": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+      "example": "He bought a put option to protect his shares from a possible slide.",
+      "mixUp": "call option",
+      "mixUpWhy": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "strike price",
+      "unit": 1,
+      "term": "strike price",
+      "aliases": [
+        "exercise price"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: a 70-strike call keeps its strike at 70 while the stock moves from 60 to 85; only the gap changes.",
+        "application": "In the quote ABC December 70 Call, the 70 is the strike price. Find it first, then see how far the stock is from it.",
+        "misconception": "The strike price is not the premium; it is the future trade price, while the premium is today's price for the contract."
+      },
+      "caption": "The price written into the contract. It never moves.",
+      "definition": "The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract.",
+      "example": "The strike price of 70 stayed fixed while the stock swung from 60 to 85.",
+      "mixUp": "spot price",
+      "mixUpWhy": "The strike price is locked into the contract and does not move; the spot price is the stock's market price right now, changing all day.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-sifma-primer"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "spot price",
+      "unit": 1,
+      "term": "spot price",
+      "sense": "underlying-current-price",
+      "learning": {
+        "workedExample": "Hypothetical: strike 70 and spot 80 leave a 10 gap, which is the intrinsic value of that call.",
+        "application": "On any option quote, first compare spot to strike: which one is on top decides whether the call or the put is in the money.",
+        "misconception": "The spot price belongs to the stock, not to the option; the option's own last trade price is the premium."
+      },
+      "caption": "What the stock costs right now. It changes every second.",
+      "definition": "The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money.",
+      "example": "With the spot price at 80 against a 70 strike, the call sat 10 in the money.",
+      "mixUp": "strike price",
+      "mixUpWhy": "The spot price is what trades in the market and moves constantly; the strike price is fixed in the contract. The gap between them sets the option's value.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-cboe-glossary"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "expiration date",
+      "unit": 2,
+      "term": "expiration date",
+      "aliases": [
+        "expiry date"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: a December 70 call with the stock at 65 on the expiration date lapses worthless, and the premium is lost.",
+        "application": "Time value burns fastest near expiration; an expired option acts on its own, so decide to exercise, close, or abandon in advance.",
+        "misconception": "Reaching expiration is not automatic profit; out-of-the-money contracts expire worthless, while some in-the-money ones are exercised automatically."
+      },
+      "caption": "The contract's deadline. After this day, the right is gone.",
+      "definition": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+      "example": "The December option's expiration date is the third Friday of the month.",
+      "mixUp": "exercise",
+      "mixUpWhy": "The expiration date is when the right ends; exercise is the act of using it. You must decide before that date, or on it, depending on the contract style.",
+      "mixUpType": "timing",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-sifma-primer"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "exercise",
+      "unit": 2,
+      "term": "exercise",
+      "sense": "invoke-option-right",
+      "learning": {
+        "workedExample": "Hypothetical: exercising a 70 call with the stock at 80 buys the shares for 10 less, but the premium already paid counts too.",
+        "application": "Before exercising, count the time value left in the contract; when it is positive, selling the contract usually beats exercising.",
+        "misconception": "Exercise is not automatic; you submit it. Early exercise gives up remaining time value, so most traders sell the contract instead."
+      },
+      "caption": "Use the right for real: buy or sell at the strike.",
+      "definition": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+      "example": "He chose to exercise the call and buy the shares at 70 instead of paying 80.",
+      "mixUp": "assignment",
+      "mixUpWhy": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned.",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "assignment",
+      "unit": 2,
+      "term": "assignment",
+      "learning": {
+        "workedExample": "Hypothetical: selling a put for a 2 premium, assignment forces buying stock at 70 that trades at 60, an 8 loss on the position.",
+        "application": "Before selling an option, especially naked, know how much cash and how many shares assignment requires; notices process after the close and cannot be refused intraday.",
+        "misconception": "Assignment is allocated randomly, so it can be neither predicted nor refused; an American-style short option can be assigned on any day of its life."
+      },
+      "caption": "The letter sellers dread: the buyer exercised, so you must perform.",
+      "definition": "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
+      "example": "Her short put took an assignment, forcing her to buy the stock at 70.",
+      "mixUp": "exercise",
+      "mixUpWhy": "Assignment is the seller's side: notified, no choice. Exercise is the buyer's side: choosing whether to act. The moment a buyer exercises, some seller is assigned.",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "in the money",
+      "unit": 2,
+      "term": "in the money",
+      "aliases": [
+        "in-the-money",
+        "ITM"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: with the stock at 80, a 70 call is 10 in the money; that same 70 strike leaves a put 10 out of the money.",
+        "application": "Check direction first: for calls, in the money means spot above strike; for puts, spot below strike.",
+        "misconception": "In the money does not mean profitable; subtract the premium you paid, and an ITM position can still be a net loss."
+      },
+      "caption": "Exercising beats the market: calls below spot, puts above it.",
+      "definition": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+      "example": "The 70 call is in the money with the stock trading at 80.",
+      "mixUp": "out of the money",
+      "mixUpWhy": "In the money means exercising now would be a good deal; out of the money means the strike is worse than trading at the market price. The directions are exact opposites.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "spot price"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "out of the money",
+      "unit": 2,
+      "term": "out of the money",
+      "aliases": [
+        "out-of-the-money",
+        "OTM"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: with the stock at 80, a 90 call is 10 out of the money and priced purely in time value; it expires worthless below 90.",
+        "application": "Deep out-of-the-money options are cheap because they usually lapse; buying one is betting on a rare event, not finding a bargain.",
+        "misconception": "Out of the money does not mean worthless today — time value remains — but it does mean nothing at expiration unless the stock crosses the strike."
+      },
+      "caption": "Exercising loses to the market: calls above spot, puts below it.",
+      "definition": "The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value.",
+      "example": "The 70 put is out of the money while the stock holds at 80.",
+      "mixUp": "in the money",
+      "mixUpWhy": "Out of the money means exercising makes no sense; in the money means the strike beats the market. Two ends of one axis, swapping places as spot moves.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "spot price"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "intrinsic value",
+      "unit": 3,
+      "term": "intrinsic value",
+      "sense": "option-intrinsic-value",
+      "learning": {
+        "workedExample": "Hypothetical: a 12 premium splits into 10 intrinsic (spot 80 minus strike 70) and 2 time value; an out-of-the-money premium is all time value.",
+        "application": "Take any option quote apart: compute the in-the-money gap first, and everything above it is time value, which goes to zero at expiration.",
+        "misconception": "In options this means only the exercise-now gap; it is not the stock's fundamental value by the same English name."
+      },
+      "caption": "The gap you could pocket by exercising right now.",
+      "definition": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+      "example": "With the stock at 80, the 70 call holds 10 of intrinsic value.",
+      "mixUp": "time value",
+      "mixUpWhy": "Intrinsic value is the hard gap exercising would deliver now; time value is the extra paid for what might still happen. Premium = intrinsic + time value.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-cboe-glossary"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "in the money"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "time value",
+      "unit": 3,
+      "term": "time value",
+      "aliases": [
+        "extrinsic value"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: an at-the-money option loses premium with the stock standing still, because both sides pay for the 30 days of chance left.",
+        "application": "Buyers pay time value and sellers collect it; near expiration the seller has the edge, which is why time decay works against buyers.",
+        "misconception": "Time value does not leak evenly: it evaporates faster near expiration, fastest for at-the-money options."
+      },
+      "caption": "The part paid for what might still happen. It leaks away with time.",
+      "definition": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+      "example": "The option's time value melted in the final week before expiration.",
+      "mixUp": "intrinsic value",
+      "mixUpWhy": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "intrinsic value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "implied volatility",
+      "unit": 3,
+      "term": "implied volatility",
+      "aliases": [
+        "IV"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: IV climbs to 40% before earnings and falls back to 25% after — the option can lose money on the IV drop even if the stock barely moves.",
+        "application": "Compare IV with historical volatility to judge whether options look expensive; IV usually runs high into events and drops fast once they land.",
+        "misconception": "High IV says nothing about direction; rising IV helps option buyers and hurts sellers, and falling IV does the reverse."
+      },
+      "caption": "The market's expected swing, backed out of option prices.",
+      "definition": "The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction.",
+      "example": "Implied volatility spiked before the earnings report and collapsed after it.",
+      "mixUp": "realized volatility",
+      "mixUpWhy": "Implied volatility is the forward-looking expectation priced into options; realized volatility is the backward-looking record of what actually moved. Their gap is expectation versus reality.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "time value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "realized volatility",
+      "unit": 3,
+      "term": "realized volatility",
+      "aliases": [
+        "historical volatility"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: the past 30 days realized 15% while options imply 30%; if reality keeps under-running the forecast, the buyer's extra premium leaks away.",
+        "application": "Treat realized volatility as the baseline: IV persistently above it means options are systematically rich and sellers hold the edge.",
+        "misconception": "Low realized volatility is not future safety; around events the two can swap places violently."
+      },
+      "caption": "How much the finished tape actually moved.",
+      "definition": "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
+      "example": "Realized volatility over the past month ran well below the option's implied level.",
+      "mixUp": "implied volatility",
+      "mixUpWhy": "Realized volatility looks in the mirror at what moved; implied volatility looks through the windshield at what the market prices ahead. Traders judge richness by the gap between them.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-cboe-glossary",
+        "t7-chain-iv"
+      ],
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "option premium",
+      "unit": 3,
+      "term": "option premium",
+      "sense": "option-contract-price",
+      "learning": {
+        "workedExample": "Hypothetical: a 2.20 quote times 100 shares per contract is 220, paid up front and never returned whether or not the option is exercised.",
+        "application": "Quotes are per share (2.20) while trades are per contract (220); check the multiplier before doing the arithmetic.",
+        "misconception": "The premium is not a deposit: it is gone once paid, and it caps the buyer's loss."
+      },
+      "caption": "The price of the contract, and the money the seller keeps.",
+      "definition": "The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded.",
+      "example": "The option premium of 2.20 per share means 220 for one standard contract.",
+      "mixUp": "option chain",
+      "mixUpWhy": "The option premium is one contract's quote; the option chain is the table of quotes for every strike and expiration. Each chain row quotes one premium.",
+      "mixUpType": "hierarchy",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-oic-terms",
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "intrinsic value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "option chain",
+      "unit": 4,
+      "term": "option chain",
+      "aliases": [
+        "options chain"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: one row shows the 70 Call quote on the left and the 70 Put quote on the right, headed by the strike column.",
+        "application": "Pick an expiration, then sweep up and down the strikes; judge liquidity by the volume and open-interest columns, not the quote alone.",
+        "misconception": "A chain is not one option but the full menu of listed contracts; quiet strikes quote wide and trade thin."
+      },
+      "caption": "The master quote table for every option on one stock.",
+      "definition": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+      "example": "She opened the option chain to compare the December strikes side by side.",
+      "mixUp": "option premium",
+      "mixUpWhy": "The option chain is the whole table of quotes; the option premium is one cell in it. Read the table for structure, the cell for price.",
+      "mixUpType": "hierarchy",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "covered call",
+      "unit": 4,
+      "term": "covered call",
+      "learning": {
+        "workedExample": "Hypothetical: with stock at cost 60, selling a 70 call for 2 locks the maximum gain at 70−60+2 = 12 if the stock reaches 75.",
+        "application": "Fits stock you are willing to sell at the strike; if you are strongly bullish, the capped upside can cost more than the premium collected.",
+        "misconception": "Covered is not risk-free: a deep stock drop loses far more than the premium, and the short call still carries the assignment obligation."
+      },
+      "caption": "Own the stock, sell the call, pocket rent for a capped upside.",
+      "definition": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+      "example": "Her covered call earned 2.20 a share, capping her upside at the 70 strike.",
+      "mixUp": "protective put",
+      "mixUpWhy": "A covered call holds stock and sells a call: paid, capped above, open below. A protective put holds stock and buys a put: paid for insurance, floored below, open above.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "call option"
+        },
+        {
+          "type": "prereq",
+          "with": "assignment"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "protective put",
+      "unit": 4,
+      "term": "protective put",
+      "aliases": [
+        "married put"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: stock held at cost 65, a 70-strike put bought for 2; even if the stock falls to 50, selling at 70 keeps the worst outcome bounded.",
+        "application": "Fits holding stock through an event (earnings, elections); the insurance expires, so long-term protection keeps costing new premiums.",
+        "misconception": "The protection ends at expiration, and the floor is not your cost basis — a strike below your purchase price still locks in a loss."
+      },
+      "caption": "Own the stock, buy the put, pay for a floor under the price.",
+      "definition": "Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside.",
+      "example": "His protective put at the 70 strike set a floor under his 100 shares.",
+      "mixUp": "covered call",
+      "mixUpWhy": "A protective put buys insurance: premium paid, worst exit price locked. A covered call acts as landlord: premium collected, upside given away. Both hold stock; one floors, one caps.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "put option"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "call spread",
+      "unit": 4,
+      "term": "call spread",
+      "aliases": [
+        "bull call spread"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: buy the 70 call for 4, sell the 80 call for 1, net cost 3; above 80 the maximum gain is 10−3 = 7.",
+        "application": "Express a modest-up view with a spread: trade away the big rally for a cheaper entry; both legs settle together at expiration.",
+        "misconception": "A spread is not a low-risk single leg: the short side carries assignment risk, and the capped payoff ignores big rallies."
+      },
+      "caption": "Buy the lower-strike call, sell the higher one: a cheaper bet on gains.",
+      "definition": "Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped.",
+      "example": "Her call spread bought the 70 call and sold the 80 call for a net 3.",
+      "mixUp": "put spread",
+      "mixUpWhy": "A call spread uses two calls betting up, buying low and selling high on strikes; a put spread uses two puts betting down, buying high and selling low. Same structure, opposite direction.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary",
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "call option"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "put spread",
+      "unit": 4,
+      "term": "put spread",
+      "aliases": [
+        "bear put spread"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: buy the 70 put for 4, sell the 60 put for 1.5, net cost 2.5; below 60 the maximum gain is 10−2.5 = 7.5.",
+        "application": "Use it for a modest-down view or partial portfolio insurance; near expiration one leg can be assigned while the other still lives.",
+        "misconception": "The capped payoff is by design, not a defect: below the lower strike it earns no more, so do not treat it as full insurance."
+      },
+      "caption": "Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+      "definition": "Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped.",
+      "example": "His put spread bought the 70 put and sold the 60 put for a net 2.5.",
+      "mixUp": "call spread",
+      "mixUpWhy": "A put spread uses two puts betting down; a call spread uses two calls betting up. Both buy one side and sell the other, with opposite strike order and direction.",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "put option"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "open interest",
+      "unit": 4,
+      "term": "open interest",
+      "aliases": [
+        "OI"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: 5,000 contracts open at a strike with 6,000 traded today — volume above open interest flags same-day new positioning.",
+        "application": "Use OI on the chain to find where positioning concentrates; contracts with tiny OI quote wide spreads and cost you on both entry and exit.",
+        "misconception": "High open interest is neither bullish nor bearish — every contract has a buyer and a seller; it only marks where trading concentrates."
+      },
+      "caption": "Contracts still open, counted once a day.",
+      "definition": "The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated.",
+      "example": "Open interest at the 70 strike doubled as traders built new positions.",
+      "mixUp": "volume",
+      "mixUpWhy": "Open interest is a stock: contracts still open, updated once daily. Volume is a flow: contracts traded today, accumulating all session. Heavy volume does not mean heavy positioning.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "option chain"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "volume",
+      "unit": 4,
+      "term": "volume",
+      "sense": "option-contracts-traded",
+      "learning": {
+        "workedExample": "Hypothetical: open interest 5,000 at the open with 8,000 traded by noon flags at least 3,000 new positions and fresh money entering.",
+        "application": "Unusual volume clusters before events; pair it with OI changes to tell old positions churning from new positions opening.",
+        "misconception": "Heavy volume is not the same as good liquidity: the spread width is your real cost, and volume is only an activity signal."
+      },
+      "caption": "Contracts traded so far today, ticking up all session.",
+      "definition": "The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity.",
+      "example": "Volume in the December calls hit 12,000 contracts by midday.",
+      "mixUp": "open interest",
+      "mixUpWhy": "Volume is today's flow: how many changed hands. Open interest is the accumulated stock: how many remain open. Read activity from volume, structure from interest.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "option chain"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "american-style option",
+      "unit": 4,
+      "term": "american-style option",
+      "aliases": [
+        "American option"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: holding a deep in-the-money American call, exercising early for the dividend can beat holding when remaining time value is smaller than the payout.",
+        "application": "Sell American-style options assuming assignment can come any day; probability rises near ex-dividend dates and when deeply in the money.",
+        "misconception": "American and European name exercise rules, not trading venues; index options in the US market are mostly European-style."
+      },
+      "caption": "Exercisable on any day up to expiration.",
+      "definition": "An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout.",
+      "example": "Her american-style option let her exercise early to capture the dividend.",
+      "mixUp": "european-style option",
+      "mixUpWhy": "American-style allows exercise any time (flexible, sellers at risk all life); European-style allows exercise only at expiration (simpler, sellers face one day). Names say nothing about venue.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "exercise"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "european-style option",
+      "unit": 4,
+      "term": "european-style option",
+      "aliases": [
+        "European option"
+      ],
+      "learning": {
+        "workedExample": "Hypothetical: holding an in-the-money European call, even a huge rally the day before expiration waits for expiration day to buy at the strike.",
+        "application": "Index options are mostly European, so index selling strategies usually ignore early assignment; check cash-settlement rules for expiration day separately.",
+        "misconception": "European options can be sold to close at any time before expiration — the restriction is on exercise, not on trading."
+      },
+      "caption": "Exercisable only on the expiration day itself.",
+      "definition": "An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life.",
+      "example": "Most broad index options are european-style, exercisable only at expiration.",
+      "mixUp": "american-style option",
+      "mixUpWhy": "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "exercise"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u1l1",
+      "unit": 1,
+      "title": "Rights to buy and sell",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u1l1-call option-m",
+          "type": "meaning",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "What does call option mean?",
+          "options": [
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "art": "call option"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "art": "put option"
+            },
+            {
+              "text": "The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract.",
+              "art": "strike price"
+            },
+            {
+              "text": "The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money.",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "A call option is the right to buy at the strike, betting on gains; a put option is the right to sell at the strike, betting on declines."
+        },
+        {
+          "id": "u1l1-put option-m",
+          "type": "meaning",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "What does put option mean?",
+          "options": [
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "art": "put option"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "art": "call option"
+            },
+            {
+              "text": "The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract.",
+              "art": "strike price"
+            },
+            {
+              "text": "The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money.",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
+        },
+        {
+          "id": "u1l1-call option-s",
+          "type": "scenario",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        },
+        {
+          "id": "u1l1-put option-s",
+          "type": "scenario",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration."
+        },
+        {
+          "id": "u1l1-call option-t",
+          "type": "truefalse",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "call option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "answer": true,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        },
+        {
+          "id": "u1l1-put option-t",
+          "type": "truefalse",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "put option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "answer": false,
+          "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
+        },
+        {
+          "id": "u1l1-call option-f",
+          "type": "fill",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "She bought a ____ to bet on the stock rising without buying the shares.",
+          "bank": [
+            "call option",
+            "put option"
+          ],
+          "answer": "call option",
+          "why": "A call option is the right to buy at the strike, betting on gains; a put option is the right to sell at the strike, betting on declines."
+        },
+        {
+          "id": "u1l1-put option-f",
+          "type": "fill",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "He bought a ____ to protect his shares from a possible slide.",
+          "bank": [
+            "put option",
+            "call option"
+          ],
+          "answer": "put option",
+          "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
+        },
+        {
+          "id": "u1l1-match",
+          "type": "match",
+          "termIds": [
+            "call option",
+            "put option"
+          ],
+          "pairs": [
+            {
+              "id": "call option",
+              "left": "call option",
+              "right": "A ticket that lets you buy later at a locked price. It gains when prices rise."
+            },
+            {
+              "id": "put option",
+              "left": "put option",
+              "right": "A ticket that lets you sell later at a locked price. It gains when prices fall."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u1l1-listen",
+          "type": "listen",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        }
+      ]
+    },
+    {
+      "id": "u1l2",
+      "unit": 1,
+      "title": "Rights to buy and sell, continued",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u1l2-strike price-m",
+          "type": "meaning",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "What does strike price mean?",
+          "options": [
+            {
+              "text": "The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract.",
+              "art": "strike price"
+            },
+            {
+              "text": "The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money.",
+              "art": "spot price"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "art": "call option"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "The strike price is locked into the contract and does not move; the spot price is the stock's market price right now, changing all day."
+        },
+        {
+          "id": "u1l2-spot price-m",
+          "type": "meaning",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "What does spot price mean?",
+          "options": [
+            {
+              "text": "The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money.",
+              "art": "spot price"
+            },
+            {
+              "text": "The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract.",
+              "art": "strike price"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "art": "call option"
+            },
+            {
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "The spot price is what trades in the market and moves constantly; the strike price is fixed in the contract. The gap between them sets the option's value."
+        },
+        {
+          "id": "u1l2-strike price-s",
+          "type": "scenario",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "The price written into the contract. It never moves.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price: The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract."
+        },
+        {
+          "id": "u1l2-spot price-s",
+          "type": "scenario",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "What the stock costs right now. It changes every second.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "spot price: The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money."
+        },
+        {
+          "id": "u1l2-strike price-t",
+          "type": "truefalse",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "strike price means: The price written into the contract. It never moves.",
+          "answer": true,
+          "why": "strike price: The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract."
+        },
+        {
+          "id": "u1l2-spot price-t",
+          "type": "truefalse",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "spot price means: The price written into the contract. It never moves.",
+          "answer": false,
+          "why": "The spot price is what trades in the market and moves constantly; the strike price is fixed in the contract. The gap between them sets the option's value."
+        },
+        {
+          "id": "u1l2-strike price-f",
+          "type": "fill",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "The ____ of 70 stayed fixed while the stock swung from 60 to 85.",
+          "bank": [
+            "strike price",
+            "spot price"
+          ],
+          "answer": "strike price",
+          "why": "The strike price is locked into the contract and does not move; the spot price is the stock's market price right now, changing all day."
+        },
+        {
+          "id": "u1l2-spot price-f",
+          "type": "fill",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "With the ____ at 80 against a 70 strike, the call sat 10 in the money.",
+          "bank": [
+            "spot price",
+            "strike price"
+          ],
+          "answer": "spot price",
+          "why": "The spot price is what trades in the market and moves constantly; the strike price is fixed in the contract. The gap between them sets the option's value."
+        },
+        {
+          "id": "u1l2-match",
+          "type": "match",
+          "termIds": [
+            "strike price",
+            "spot price"
+          ],
+          "pairs": [
+            {
+              "id": "strike price",
+              "left": "strike price",
+              "right": "The price written into the contract. It never moves."
+            },
+            {
+              "id": "spot price",
+              "left": "spot price",
+              "right": "What the stock costs right now. It changes every second."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u1l2-listen",
+          "type": "listen",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price: The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract."
+        }
+      ]
+    },
+    {
+      "id": "u1r",
+      "unit": 1,
+      "title": "Rights to buy and sell · review",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u1r-call option-s",
+          "type": "scenario",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        },
+        {
+          "id": "u1r-put option-s",
+          "type": "scenario",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration."
+        },
+        {
+          "id": "u1r-strike price-s",
+          "type": "scenario",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "The price written into the contract. It never moves.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price: The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract."
+        },
+        {
+          "id": "u1r-spot price-s",
+          "type": "scenario",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "What the stock costs right now. It changes every second.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "spot price: The current market price of the underlying stock, compared against the strike price to judge whether an option is in or out of the money."
+        },
+        {
+          "id": "u1r-call option-t",
+          "type": "truefalse",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "call option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "answer": true,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        },
+        {
+          "id": "u1r-put option-t",
+          "type": "truefalse",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "put option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "answer": false,
+          "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
+        },
+        {
+          "id": "u1r-strike price-t",
+          "type": "truefalse",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "strike price means: The price written into the contract. It never moves.",
+          "answer": true,
+          "why": "strike price: The fixed price at which an option contract buys or sells the underlying stock; it stays constant for the life of the contract."
+        },
+        {
+          "id": "u1r-spot price-t",
+          "type": "truefalse",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "spot price means: The price written into the contract. It never moves.",
+          "answer": false,
+          "why": "The spot price is what trades in the market and moves constantly; the strike price is fixed in the contract. The gap between them sets the option's value."
+        },
+        {
+          "id": "u1r-match",
+          "type": "match",
+          "termIds": [
+            "call option",
+            "put option",
+            "strike price",
+            "spot price"
+          ],
+          "pairs": [
+            {
+              "id": "call option",
+              "left": "call option",
+              "right": "A ticket that lets you buy later at a locked price. It gains when prices rise."
+            },
+            {
+              "id": "put option",
+              "left": "put option",
+              "right": "A ticket that lets you sell later at a locked price. It gains when prices fall."
+            },
+            {
+              "id": "strike price",
+              "left": "strike price",
+              "right": "The price written into the contract. It never moves."
+            },
+            {
+              "id": "spot price",
+              "left": "spot price",
+              "right": "What the stock costs right now. It changes every second."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u1r-listen",
+          "type": "listen",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+        }
+      ]
+    },
+    {
+      "id": "u2l1",
+      "unit": 2,
+      "title": "Prices and time",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u2l1-expiration date-m",
+          "type": "meaning",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "What does expiration date mean?",
+          "options": [
+            {
+              "text": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+              "art": "expiration date"
+            },
+            {
+              "text": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+              "art": "exercise"
+            },
+            {
+              "text": "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
+              "art": "assignment"
+            },
+            {
+              "text": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "The expiration date is when the right ends; exercise is the act of using it. You must decide before that date, or on it, depending on the contract style."
+        },
+        {
+          "id": "u2l1-exercise-m",
+          "type": "meaning",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "What does exercise mean?",
+          "options": [
+            {
+              "text": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+              "art": "exercise"
+            },
+            {
+              "text": "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
+              "art": "assignment"
+            },
+            {
+              "text": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+              "art": "expiration date"
+            },
+            {
+              "text": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
+        },
+        {
+          "id": "u2l1-assignment-m",
+          "type": "meaning",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "What does assignment mean?",
+          "options": [
+            {
+              "text": "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
+              "art": "assignment"
+            },
+            {
+              "text": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+              "art": "exercise"
+            },
+            {
+              "text": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+              "art": "expiration date"
+            },
+            {
+              "text": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "Assignment is the seller's side: notified, no choice. Exercise is the buyer's side: choosing whether to act. The moment a buyer exercises, some seller is assigned."
+        },
+        {
+          "id": "u2l1-expiration date-s",
+          "type": "scenario",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "The contract's deadline. After this day, the right is gone.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        },
+        {
+          "id": "u2l1-exercise-s",
+          "type": "scenario",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "Use the right for real: buy or sell at the strike.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "exercise: The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price."
+        },
+        {
+          "id": "u2l1-assignment-s",
+          "type": "scenario",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
+        },
+        {
+          "id": "u2l1-expiration date-t",
+          "type": "truefalse",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "expiration date means: The contract's deadline. After this day, the right is gone.",
+          "answer": true,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        },
+        {
+          "id": "u2l1-exercise-t",
+          "type": "truefalse",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "exercise means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "answer": false,
+          "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
+        },
+        {
+          "id": "u2l1-assignment-t",
+          "type": "truefalse",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "assignment means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "answer": true,
+          "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
+        },
+        {
+          "id": "u2l1-expiration date-f",
+          "type": "fill",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "The December option's ____ is the third Friday of the month.",
+          "bank": [
+            "expiration date",
+            "exercise",
+            "assignment"
+          ],
+          "answer": "expiration date",
+          "why": "The expiration date is when the right ends; exercise is the act of using it. You must decide before that date, or on it, depending on the contract style."
+        },
+        {
+          "id": "u2l1-exercise-f",
+          "type": "fill",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "He chose to ____ the call and buy the shares at 70 instead of paying 80.",
+          "bank": [
+            "exercise",
+            "assignment",
+            "expiration date"
+          ],
+          "answer": "exercise",
+          "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
+        },
+        {
+          "id": "u2l1-assignment-f",
+          "type": "fill",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "Her short put took an ____, forcing her to buy the stock at 70.",
+          "bank": [
+            "assignment",
+            "exercise",
+            "expiration date"
+          ],
+          "answer": "assignment",
+          "why": "Assignment is the seller's side: notified, no choice. Exercise is the buyer's side: choosing whether to act. The moment a buyer exercises, some seller is assigned."
+        },
+        {
+          "id": "u2l1-match",
+          "type": "match",
+          "termIds": [
+            "expiration date",
+            "exercise",
+            "assignment"
+          ],
+          "pairs": [
+            {
+              "id": "expiration date",
+              "left": "expiration date",
+              "right": "The contract's deadline. After this day, the right is gone."
+            },
+            {
+              "id": "exercise",
+              "left": "exercise",
+              "right": "Use the right for real: buy or sell at the strike."
+            },
+            {
+              "id": "assignment",
+              "left": "assignment",
+              "right": "The letter sellers dread: the buyer exercised, so you must perform."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u2l1-listen",
+          "type": "listen",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        }
+      ]
+    },
+    {
+      "id": "u2l2",
+      "unit": 2,
+      "title": "Prices and time, continued",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u2l2-in the money-m",
+          "type": "meaning",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "What does in the money mean?",
+          "options": [
+            {
+              "text": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+              "art": "in the money"
+            },
+            {
+              "text": "The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value.",
+              "art": "out of the money"
+            },
+            {
+              "text": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+              "art": "expiration date"
+            },
+            {
+              "text": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "In the money means exercising now would be a good deal; out of the money means the strike is worse than trading at the market price. The directions are exact opposites."
+        },
+        {
+          "id": "u2l2-out of the money-m",
+          "type": "meaning",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "What does out of the money mean?",
+          "options": [
+            {
+              "text": "The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value.",
+              "art": "out of the money"
+            },
+            {
+              "text": "The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value.",
+              "art": "in the money"
+            },
+            {
+              "text": "The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing.",
+              "art": "expiration date"
+            },
+            {
+              "text": "The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price.",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "Out of the money means exercising makes no sense; in the money means the strike beats the market. Two ends of one axis, swapping places as spot moves."
+        },
+        {
+          "id": "u2l2-in the money-s",
+          "type": "scenario",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "Exercising beats the market: calls below spot, puts above it.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money: The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value."
+        },
+        {
+          "id": "u2l2-out of the money-s",
+          "type": "scenario",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "Exercising loses to the market: calls above spot, puts below it.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "out of the money: The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value."
+        },
+        {
+          "id": "u2l2-in the money-t",
+          "type": "truefalse",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "in the money means: Exercising beats the market: calls below spot, puts above it.",
+          "answer": true,
+          "why": "in the money: The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value."
+        },
+        {
+          "id": "u2l2-out of the money-t",
+          "type": "truefalse",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "out of the money means: Exercising beats the market: calls below spot, puts above it.",
+          "answer": false,
+          "why": "Out of the money means exercising makes no sense; in the money means the strike beats the market. Two ends of one axis, swapping places as spot moves."
+        },
+        {
+          "id": "u2l2-in the money-f",
+          "type": "fill",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "The 70 call is ____ with the stock trading at 80.",
+          "bank": [
+            "in the money",
+            "out of the money"
+          ],
+          "answer": "in the money",
+          "why": "In the money means exercising now would be a good deal; out of the money means the strike is worse than trading at the market price. The directions are exact opposites."
+        },
+        {
+          "id": "u2l2-out of the money-f",
+          "type": "fill",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "The 70 put is ____ while the stock holds at 80.",
+          "bank": [
+            "out of the money",
+            "in the money"
+          ],
+          "answer": "out of the money",
+          "why": "Out of the money means exercising makes no sense; in the money means the strike beats the market. Two ends of one axis, swapping places as spot moves."
+        },
+        {
+          "id": "u2l2-match",
+          "type": "match",
+          "termIds": [
+            "in the money",
+            "out of the money"
+          ],
+          "pairs": [
+            {
+              "id": "in the money",
+              "left": "in the money",
+              "right": "Exercising beats the market: calls below spot, puts above it."
+            },
+            {
+              "id": "out of the money",
+              "left": "out of the money",
+              "right": "Exercising loses to the market: calls above spot, puts below it."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u2l2-listen",
+          "type": "listen",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money: The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value."
+        }
+      ]
+    },
+    {
+      "id": "u2r",
+      "unit": 2,
+      "title": "Prices and time · review",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u2r-expiration date-s",
+          "type": "scenario",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "The contract's deadline. After this day, the right is gone.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        },
+        {
+          "id": "u2r-exercise-s",
+          "type": "scenario",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "Use the right for real: buy or sell at the strike.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "exercise: The act by which an option buyer formally invokes the contract, buying (for a call) or selling (for a put) the underlying stock at the strike price."
+        },
+        {
+          "id": "u2r-assignment-s",
+          "type": "scenario",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
+        },
+        {
+          "id": "u2r-in the money-s",
+          "type": "scenario",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "Exercising beats the market: calls below spot, puts above it.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money: The state where the strike beats the current market price: a call with its strike below spot, a put with its strike above spot; the option then holds intrinsic value."
+        },
+        {
+          "id": "u2r-out of the money-s",
+          "type": "scenario",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "Exercising loses to the market: calls above spot, puts below it.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "out of the money: The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value."
+        },
+        {
+          "id": "u2r-expiration date-t",
+          "type": "truefalse",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "expiration date means: The contract's deadline. After this day, the right is gone.",
+          "answer": true,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        },
+        {
+          "id": "u2r-exercise-t",
+          "type": "truefalse",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "exercise means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "answer": false,
+          "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
+        },
+        {
+          "id": "u2r-assignment-t",
+          "type": "truefalse",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "assignment means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "answer": true,
+          "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
+        },
+        {
+          "id": "u2r-in the money-t",
+          "type": "truefalse",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "in the money means: Exercising loses to the market: calls above spot, puts below it.",
+          "answer": false,
+          "why": "In the money means exercising now would be a good deal; out of the money means the strike is worse than trading at the market price. The directions are exact opposites."
+        },
+        {
+          "id": "u2r-out of the money-t",
+          "type": "truefalse",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "out of the money means: Exercising loses to the market: calls above spot, puts below it.",
+          "answer": true,
+          "why": "out of the money: The state where the strike is worse than the current market price: a call with its strike above spot, a put with its strike below spot; the option holds no intrinsic value, only time value."
+        },
+        {
+          "id": "u2r-match",
+          "type": "match",
+          "termIds": [
+            "expiration date",
+            "exercise",
+            "assignment",
+            "in the money",
+            "out of the money"
+          ],
+          "pairs": [
+            {
+              "id": "expiration date",
+              "left": "expiration date",
+              "right": "The contract's deadline. After this day, the right is gone."
+            },
+            {
+              "id": "exercise",
+              "left": "exercise",
+              "right": "Use the right for real: buy or sell at the strike."
+            },
+            {
+              "id": "assignment",
+              "left": "assignment",
+              "right": "The letter sellers dread: the buyer exercised, so you must perform."
+            },
+            {
+              "id": "in the money",
+              "left": "in the money",
+              "right": "Exercising beats the market: calls below spot, puts above it."
+            },
+            {
+              "id": "out of the money",
+              "left": "out of the money",
+              "right": "Exercising loses to the market: calls above spot, puts below it."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u2r-listen",
+          "type": "listen",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date: The last day an option contract is valid; after expiration the buyer's right lapses and an out-of-the-money contract is worth nothing."
+        }
+      ]
+    },
+    {
+      "id": "u3l1",
+      "unit": 3,
+      "title": "Inside the premium",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u3l1-intrinsic value-m",
+          "type": "meaning",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "What does intrinsic value mean?",
+          "options": [
+            {
+              "text": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "art": "time value"
+            },
+            {
+              "text": "The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction.",
+              "art": "implied volatility"
+            },
+            {
+              "text": "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "Intrinsic value is the hard gap exercising would deliver now; time value is the extra paid for what might still happen. Premium = intrinsic + time value."
+        },
+        {
+          "id": "u3l1-time value-m",
+          "type": "meaning",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "What does time value mean?",
+          "options": [
+            {
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "art": "time value"
+            },
+            {
+              "text": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction.",
+              "art": "implied volatility"
+            },
+            {
+              "text": "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+        },
+        {
+          "id": "u3l1-implied volatility-m",
+          "type": "meaning",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "What does implied volatility mean?",
+          "options": [
+            {
+              "text": "The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction.",
+              "art": "implied volatility"
+            },
+            {
+              "text": "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
+              "art": "realized volatility"
+            },
+            {
+              "text": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "Implied volatility is the forward-looking expectation priced into options; realized volatility is the backward-looking record of what actually moved. Their gap is expectation versus reality."
+        },
+        {
+          "id": "u3l1-intrinsic value-s",
+          "type": "scenario",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "The gap you could pocket by exercising right now.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        },
+        {
+          "id": "u3l1-time value-s",
+          "type": "scenario",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "The part paid for what might still happen. It leaks away with time.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day."
+        },
+        {
+          "id": "u3l1-implied volatility-s",
+          "type": "scenario",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "The market's expected swing, backed out of option prices.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "implied volatility: The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction."
+        },
+        {
+          "id": "u3l1-intrinsic value-t",
+          "type": "truefalse",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "intrinsic value means: The gap you could pocket by exercising right now.",
+          "answer": true,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        },
+        {
+          "id": "u3l1-time value-t",
+          "type": "truefalse",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "time value means: The gap you could pocket by exercising right now.",
+          "answer": false,
+          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+        },
+        {
+          "id": "u3l1-implied volatility-t",
+          "type": "truefalse",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "implied volatility means: The market's expected swing, backed out of option prices.",
+          "answer": true,
+          "why": "implied volatility: The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction."
+        },
+        {
+          "id": "u3l1-intrinsic value-f",
+          "type": "fill",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "With the stock at 80, the 70 call holds 10 of ____.",
+          "bank": [
+            "intrinsic value",
+            "time value",
+            "implied volatility"
+          ],
+          "answer": "intrinsic value",
+          "why": "Intrinsic value is the hard gap exercising would deliver now; time value is the extra paid for what might still happen. Premium = intrinsic + time value."
+        },
+        {
+          "id": "u3l1-time value-f",
+          "type": "fill",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "The option's ____ melted in the final week before expiration.",
+          "bank": [
+            "time value",
+            "intrinsic value",
+            "implied volatility"
+          ],
+          "answer": "time value",
+          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+        },
+        {
+          "id": "u3l1-implied volatility-f",
+          "type": "fill",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "____ spiked before the earnings report and collapsed after it.",
+          "bank": [
+            "implied volatility",
+            "realized volatility",
+            "intrinsic value",
+            "time value"
+          ],
+          "answer": "implied volatility",
+          "why": "Implied volatility is the forward-looking expectation priced into options; realized volatility is the backward-looking record of what actually moved. Their gap is expectation versus reality."
+        },
+        {
+          "id": "u3l1-match",
+          "type": "match",
+          "termIds": [
+            "intrinsic value",
+            "time value",
+            "implied volatility"
+          ],
+          "pairs": [
+            {
+              "id": "intrinsic value",
+              "left": "intrinsic value",
+              "right": "The gap you could pocket by exercising right now."
+            },
+            {
+              "id": "time value",
+              "left": "time value",
+              "right": "The part paid for what might still happen. It leaks away with time."
+            },
+            {
+              "id": "implied volatility",
+              "left": "implied volatility",
+              "right": "The market's expected swing, backed out of option prices."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u3l1-listen",
+          "type": "listen",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        }
+      ]
+    },
+    {
+      "id": "u3l2",
+      "unit": 3,
+      "title": "Inside the premium, continued",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u3l2-realized volatility-m",
+          "type": "meaning",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "What does realized volatility mean?",
+          "options": [
+            {
+              "text": "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
+              "art": "realized volatility"
+            },
+            {
+              "text": "The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction.",
+              "art": "implied volatility"
+            },
+            {
+              "text": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "Realized volatility looks in the mirror at what moved; implied volatility looks through the windshield at what the market prices ahead. Traders judge richness by the gap between them."
+        },
+        {
+          "id": "u3l2-option premium-m",
+          "type": "meaning",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "What does option premium mean?",
+          "options": [
+            {
+              "text": "The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded.",
+              "art": "option premium"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options.",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "The option premium is one contract's quote; the option chain is the table of quotes for every strike and expiration. Each chain row quotes one premium."
+        },
+        {
+          "id": "u3l2-realized volatility-s",
+          "type": "scenario",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "How much the finished tape actually moved.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility: The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap."
+        },
+        {
+          "id": "u3l2-option premium-s",
+          "type": "scenario",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "The price of the contract, and the money the seller keeps.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "option premium: The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded."
+        },
+        {
+          "id": "u3l2-realized volatility-t",
+          "type": "truefalse",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "realized volatility means: How much the finished tape actually moved.",
+          "answer": true,
+          "why": "realized volatility: The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap."
+        },
+        {
+          "id": "u3l2-option premium-t",
+          "type": "truefalse",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "option premium means: The master quote table for every option on one stock.",
+          "answer": false,
+          "why": "The option premium is one contract's quote; the option chain is the table of quotes for every strike and expiration. Each chain row quotes one premium."
+        },
+        {
+          "id": "u3l2-realized volatility-f",
+          "type": "fill",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "____ over the past month ran well below the option's implied level.",
+          "bank": [
+            "realized volatility",
+            "implied volatility",
+            "option premium"
+          ],
+          "answer": "realized volatility",
+          "why": "Realized volatility looks in the mirror at what moved; implied volatility looks through the windshield at what the market prices ahead. Traders judge richness by the gap between them."
+        },
+        {
+          "id": "u3l2-option premium-f",
+          "type": "fill",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "The ____ of 2.20 per share means 220 for one standard contract.",
+          "bank": [
+            "option premium",
+            "option chain",
+            "realized volatility"
+          ],
+          "answer": "option premium",
+          "why": "The option premium is one contract's quote; the option chain is the table of quotes for every strike and expiration. Each chain row quotes one premium."
+        },
+        {
+          "id": "u3l2-match",
+          "type": "match",
+          "termIds": [
+            "realized volatility",
+            "option premium"
+          ],
+          "pairs": [
+            {
+              "id": "realized volatility",
+              "left": "realized volatility",
+              "right": "How much the finished tape actually moved."
+            },
+            {
+              "id": "option premium",
+              "left": "option premium",
+              "right": "The price of the contract, and the money the seller keeps."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u3l2-listen",
+          "type": "listen",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility: The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap."
+        }
+      ]
+    },
+    {
+      "id": "u3r",
+      "unit": 3,
+      "title": "Inside the premium · review",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u3r-intrinsic value-s",
+          "type": "scenario",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "The gap you could pocket by exercising right now.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        },
+        {
+          "id": "u3r-time value-s",
+          "type": "scenario",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "The part paid for what might still happen. It leaks away with time.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day."
+        },
+        {
+          "id": "u3r-implied volatility-s",
+          "type": "scenario",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "The market's expected swing, backed out of option prices.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "implied volatility: The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction."
+        },
+        {
+          "id": "u3r-realized volatility-s",
+          "type": "scenario",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "How much the finished tape actually moved.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility: The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap."
+        },
+        {
+          "id": "u3r-option premium-s",
+          "type": "scenario",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "The price of the contract, and the money the seller keeps.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "option premium: The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded."
+        },
+        {
+          "id": "u3r-intrinsic value-t",
+          "type": "truefalse",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "intrinsic value means: The gap you could pocket by exercising right now.",
+          "answer": true,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        },
+        {
+          "id": "u3r-time value-t",
+          "type": "truefalse",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "time value means: The gap you could pocket by exercising right now.",
+          "answer": false,
+          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+        },
+        {
+          "id": "u3r-implied volatility-t",
+          "type": "truefalse",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "implied volatility means: The market's expected swing, backed out of option prices.",
+          "answer": true,
+          "why": "implied volatility: The future-volatility expectation implied by an option's current market price, a core input to the premium; it reflects the market's outlook for size of moves, not their direction."
+        },
+        {
+          "id": "u3r-realized volatility-t",
+          "type": "truefalse",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "realized volatility means: The market's expected swing, backed out of option prices.",
+          "answer": false,
+          "why": "Realized volatility looks in the mirror at what moved; implied volatility looks through the windshield at what the market prices ahead. Traders judge richness by the gap between them."
+        },
+        {
+          "id": "u3r-option premium-t",
+          "type": "truefalse",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "option premium means: The price of the contract, and the money the seller keeps.",
+          "answer": true,
+          "why": "option premium: The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded."
+        },
+        {
+          "id": "u3r-match",
+          "type": "match",
+          "termIds": [
+            "intrinsic value",
+            "time value",
+            "implied volatility",
+            "realized volatility",
+            "option premium"
+          ],
+          "pairs": [
+            {
+              "id": "intrinsic value",
+              "left": "intrinsic value",
+              "right": "The gap you could pocket by exercising right now."
+            },
+            {
+              "id": "time value",
+              "left": "time value",
+              "right": "The part paid for what might still happen. It leaks away with time."
+            },
+            {
+              "id": "implied volatility",
+              "left": "implied volatility",
+              "right": "The market's expected swing, backed out of option prices."
+            },
+            {
+              "id": "realized volatility",
+              "left": "realized volatility",
+              "right": "How much the finished tape actually moved."
+            },
+            {
+              "id": "option premium",
+              "left": "option premium",
+              "right": "The price of the contract, and the money the seller keeps."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u3r-listen",
+          "type": "listen",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value: The amount an option would deliver if exercised immediately: the value of the in-the-money part, the positive gap between spot and strike, zero for out-of-the-money options."
+        }
+      ]
+    },
+    {
+      "id": "u4l1",
+      "unit": 4,
+      "title": "Strategies and the chain",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u4l1-option chain-m",
+          "type": "meaning",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "What does option chain mean?",
+          "options": [
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "The market price of an option contract, made of intrinsic and time value; paid by the buyer, kept by the seller, never refunded.",
+              "art": "option premium"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            },
+            {
+              "text": "Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside.",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "The option chain is the whole table of quotes; the option premium is one cell in it. Read the table for structure, the cell for price."
+        },
+        {
+          "id": "u4l1-covered call-m",
+          "type": "meaning",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "What does covered call mean?",
+          "options": [
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            },
+            {
+              "text": "Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside.",
+              "art": "protective put"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped.",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "A covered call holds stock and sells a call: paid, capped above, open below. A protective put holds stock and buys a put: paid for insurance, floored below, open above."
+        },
+        {
+          "id": "u4l1-protective put-m",
+          "type": "meaning",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "What does protective put mean?",
+          "options": [
+            {
+              "text": "Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside.",
+              "art": "protective put"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped.",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "A protective put buys insurance: premium paid, worst exit price locked. A covered call acts as landlord: premium collected, upside given away. Both hold stock; one floors, one caps."
+        },
+        {
+          "id": "u4l1-call spread-m",
+          "type": "meaning",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "What does call spread mean?",
+          "options": [
+            {
+              "text": "Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped.",
+              "art": "call spread"
+            },
+            {
+              "text": "Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped.",
+              "art": "put spread"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "A call spread uses two calls betting up, buying low and selling high on strikes; a put spread uses two puts betting down, buying high and selling low. Same structure, opposite direction."
+        },
+        {
+          "id": "u4l1-put spread-m",
+          "type": "meaning",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "What does put spread mean?",
+          "options": [
+            {
+              "text": "Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped.",
+              "art": "put spread"
+            },
+            {
+              "text": "Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped.",
+              "art": "call spread"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "A put spread uses two puts betting down; a call spread uses two calls betting up. Both buy one side and sell the other, with opposite strike order and direction."
+        },
+        {
+          "id": "u4l1-option chain-s",
+          "type": "scenario",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "The master quote table for every option on one stock.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        },
+        {
+          "id": "u4l1-covered call-s",
+          "type": "scenario",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "Own the stock, sell the call, pocket rent for a capped upside.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "covered call: Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike."
+        },
+        {
+          "id": "u4l1-protective put-s",
+          "type": "scenario",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "Own the stock, buy the put, pay for a floor under the price.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "protective put: Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside."
+        },
+        {
+          "id": "u4l1-call spread-s",
+          "type": "scenario",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "Buy the lower-strike call, sell the higher one: a cheaper bet on gains.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "call spread: Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped."
+        },
+        {
+          "id": "u4l1-put spread-s",
+          "type": "scenario",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "put spread: Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped."
+        },
+        {
+          "id": "u4l1-option chain-t",
+          "type": "truefalse",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "option chain means: The master quote table for every option on one stock.",
+          "answer": true,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        },
+        {
+          "id": "u4l1-covered call-t",
+          "type": "truefalse",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "covered call means: Own the stock, buy the put, pay for a floor under the price.",
+          "answer": false,
+          "why": "A covered call holds stock and sells a call: paid, capped above, open below. A protective put holds stock and buys a put: paid for insurance, floored below, open above."
+        },
+        {
+          "id": "u4l1-protective put-t",
+          "type": "truefalse",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "protective put means: Own the stock, buy the put, pay for a floor under the price.",
+          "answer": true,
+          "why": "protective put: Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside."
+        },
+        {
+          "id": "u4l1-call spread-t",
+          "type": "truefalse",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "call spread means: Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "answer": false,
+          "why": "A call spread uses two calls betting up, buying low and selling high on strikes; a put spread uses two puts betting down, buying high and selling low. Same structure, opposite direction."
+        },
+        {
+          "id": "u4l1-put spread-t",
+          "type": "truefalse",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "put spread means: Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "answer": true,
+          "why": "put spread: Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped."
+        },
+        {
+          "id": "u4l1-option chain-f",
+          "type": "fill",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "She opened the ____ to compare the December strikes side by side.",
+          "bank": [
+            "option chain",
+            "option premium",
+            "covered call",
+            "protective put"
+          ],
+          "answer": "option chain",
+          "why": "The option chain is the whole table of quotes; the option premium is one cell in it. Read the table for structure, the cell for price."
+        },
+        {
+          "id": "u4l1-covered call-f",
+          "type": "fill",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "Her ____ earned 2.20 a share, capping her upside at the 70 strike.",
+          "bank": [
+            "covered call",
+            "protective put",
+            "option chain",
+            "call spread"
+          ],
+          "answer": "covered call",
+          "why": "A covered call holds stock and sells a call: paid, capped above, open below. A protective put holds stock and buys a put: paid for insurance, floored below, open above."
+        },
+        {
+          "id": "u4l1-protective put-f",
+          "type": "fill",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "His ____ at the 70 strike set a floor under his 100 shares.",
+          "bank": [
+            "protective put",
+            "covered call",
+            "option chain",
+            "call spread"
+          ],
+          "answer": "protective put",
+          "why": "A protective put buys insurance: premium paid, worst exit price locked. A covered call acts as landlord: premium collected, upside given away. Both hold stock; one floors, one caps."
+        },
+        {
+          "id": "u4l1-call spread-f",
+          "type": "fill",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "Her ____ bought the 70 call and sold the 80 call for a net 3.",
+          "bank": [
+            "call spread",
+            "put spread",
+            "option chain",
+            "covered call"
+          ],
+          "answer": "call spread",
+          "why": "A call spread uses two calls betting up, buying low and selling high on strikes; a put spread uses two puts betting down, buying high and selling low. Same structure, opposite direction."
+        },
+        {
+          "id": "u4l1-put spread-f",
+          "type": "fill",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "His ____ bought the 70 put and sold the 60 put for a net 2.5.",
+          "bank": [
+            "put spread",
+            "call spread",
+            "option chain",
+            "covered call"
+          ],
+          "answer": "put spread",
+          "why": "A put spread uses two puts betting down; a call spread uses two calls betting up. Both buy one side and sell the other, with opposite strike order and direction."
+        },
+        {
+          "id": "u4l1-match",
+          "type": "match",
+          "termIds": [
+            "option chain",
+            "covered call",
+            "protective put",
+            "call spread",
+            "put spread"
+          ],
+          "pairs": [
+            {
+              "id": "option chain",
+              "left": "option chain",
+              "right": "The master quote table for every option on one stock."
+            },
+            {
+              "id": "covered call",
+              "left": "covered call",
+              "right": "Own the stock, sell the call, pocket rent for a capped upside."
+            },
+            {
+              "id": "protective put",
+              "left": "protective put",
+              "right": "Own the stock, buy the put, pay for a floor under the price."
+            },
+            {
+              "id": "call spread",
+              "left": "call spread",
+              "right": "Buy the lower-strike call, sell the higher one: a cheaper bet on gains."
+            },
+            {
+              "id": "put spread",
+              "left": "put spread",
+              "right": "Buy the higher-strike put, sell the lower one: a cheaper bet on declines."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u4l1-listen",
+          "type": "listen",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        }
+      ]
+    },
+    {
+      "id": "u4l2",
+      "unit": 4,
+      "title": "Strategies and the chain, continued",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u4l2-open interest-m",
+          "type": "meaning",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "What does open interest mean?",
+          "options": [
+            {
+              "text": "The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated.",
+              "art": "open interest"
+            },
+            {
+              "text": "The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity.",
+              "art": "volume"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "Open interest is a stock: contracts still open, updated once daily. Volume is a flow: contracts traded today, accumulating all session. Heavy volume does not mean heavy positioning."
+        },
+        {
+          "id": "u4l2-volume-m",
+          "type": "meaning",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "What does volume mean?",
+          "options": [
+            {
+              "text": "The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity.",
+              "art": "volume"
+            },
+            {
+              "text": "The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated.",
+              "art": "open interest"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "Volume is today's flow: how many changed hands. Open interest is the accumulated stock: how many remain open. Read activity from volume, structure from interest."
+        },
+        {
+          "id": "u4l2-american-style option-m",
+          "type": "meaning",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "What does american-style option mean?",
+          "options": [
+            {
+              "text": "An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout.",
+              "art": "american-style option"
+            },
+            {
+              "text": "An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life.",
+              "art": "european-style option"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "American-style allows exercise any time (flexible, sellers at risk all life); European-style allows exercise only at expiration (simpler, sellers face one day). Names say nothing about venue."
+        },
+        {
+          "id": "u4l2-european-style option-m",
+          "type": "meaning",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "What does european-style option mean?",
+          "options": [
+            {
+              "text": "An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life.",
+              "art": "european-style option"
+            },
+            {
+              "text": "An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout.",
+              "art": "american-style option"
+            },
+            {
+              "text": "The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract.",
+              "art": "option chain"
+            },
+            {
+              "text": "Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike.",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life."
+        },
+        {
+          "id": "u4l2-open interest-s",
+          "type": "scenario",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "Contracts still open, counted once a day.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest: The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated."
+        },
+        {
+          "id": "u4l2-volume-s",
+          "type": "scenario",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "Contracts traded so far today, ticking up all session.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "volume: The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity."
+        },
+        {
+          "id": "u4l2-american-style option-s",
+          "type": "scenario",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "Exercisable on any day up to expiration.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "american-style option: An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout."
+        },
+        {
+          "id": "u4l2-european-style option-s",
+          "type": "scenario",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "Exercisable only on the expiration day itself.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "european-style option: An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life."
+        },
+        {
+          "id": "u4l2-open interest-t",
+          "type": "truefalse",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "open interest means: Contracts still open, counted once a day.",
+          "answer": true,
+          "why": "open interest: The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated."
+        },
+        {
+          "id": "u4l2-volume-t",
+          "type": "truefalse",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "volume means: Contracts still open, counted once a day.",
+          "answer": false,
+          "why": "Volume is today's flow: how many changed hands. Open interest is the accumulated stock: how many remain open. Read activity from volume, structure from interest."
+        },
+        {
+          "id": "u4l2-american-style option-t",
+          "type": "truefalse",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "american-style option means: Exercisable on any day up to expiration.",
+          "answer": true,
+          "why": "american-style option: An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout."
+        },
+        {
+          "id": "u4l2-european-style option-t",
+          "type": "truefalse",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "european-style option means: Exercisable on any day up to expiration.",
+          "answer": false,
+          "why": "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life."
+        },
+        {
+          "id": "u4l2-open interest-f",
+          "type": "fill",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "____ at the 70 strike doubled as traders built new positions.",
+          "bank": [
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "answer": "open interest",
+          "why": "Open interest is a stock: contracts still open, updated once daily. Volume is a flow: contracts traded today, accumulating all session. Heavy volume does not mean heavy positioning."
+        },
+        {
+          "id": "u4l2-volume-f",
+          "type": "fill",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "____ in the December calls hit 12,000 contracts by midday.",
+          "bank": [
+            "volume",
+            "open interest",
+            "american-style option",
+            "european-style option"
+          ],
+          "answer": "volume",
+          "why": "Volume is today's flow: how many changed hands. Open interest is the accumulated stock: how many remain open. Read activity from volume, structure from interest."
+        },
+        {
+          "id": "u4l2-american-style option-f",
+          "type": "fill",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "Her ____ let her exercise early to capture the dividend.",
+          "bank": [
+            "american-style option",
+            "european-style option",
+            "open interest",
+            "volume"
+          ],
+          "answer": "american-style option",
+          "why": "American-style allows exercise any time (flexible, sellers at risk all life); European-style allows exercise only at expiration (simpler, sellers face one day). Names say nothing about venue."
+        },
+        {
+          "id": "u4l2-european-style option-f",
+          "type": "fill",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "Most broad index options are european-style, exercisable only at expiration. (the word here is ____)",
+          "bank": [
+            "european-style option",
+            "american-style option",
+            "open interest",
+            "volume"
+          ],
+          "answer": "european-style option",
+          "why": "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life."
+        },
+        {
+          "id": "u4l2-match",
+          "type": "match",
+          "termIds": [
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "pairs": [
+            {
+              "id": "open interest",
+              "left": "open interest",
+              "right": "Contracts still open, counted once a day."
+            },
+            {
+              "id": "volume",
+              "left": "volume",
+              "right": "Contracts traded so far today, ticking up all session."
+            },
+            {
+              "id": "american-style option",
+              "left": "american-style option",
+              "right": "Exercisable on any day up to expiration."
+            },
+            {
+              "id": "european-style option",
+              "left": "european-style option",
+              "right": "Exercisable only on the expiration day itself."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u4l2-listen",
+          "type": "listen",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest: The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated."
+        }
+      ]
+    },
+    {
+      "id": "u4r",
+      "unit": 4,
+      "title": "Strategies and the chain · review",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u4r-option chain-s",
+          "type": "scenario",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "The master quote table for every option on one stock.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        },
+        {
+          "id": "u4r-covered call-s",
+          "type": "scenario",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "Own the stock, sell the call, pocket rent for a capped upside.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "covered call: Holding the underlying stock while selling calls against it: the premium boosts return, and the cost is giving up gains above the strike."
+        },
+        {
+          "id": "u4r-protective put-s",
+          "type": "scenario",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "Own the stock, buy the put, pay for a floor under the price.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "protective put: Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside."
+        },
+        {
+          "id": "u4r-call spread-s",
+          "type": "scenario",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "Buy the lower-strike call, sell the higher one: a cheaper bet on gains.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "call spread: Same-expiration combo of a long call at a lower strike and a short call at a higher strike: cheaper than a lone call, with the payoff capped."
+        },
+        {
+          "id": "u4r-put spread-s",
+          "type": "scenario",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "put spread: Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped."
+        },
+        {
+          "id": "u4r-open interest-s",
+          "type": "scenario",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "Contracts still open, counted once a day.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest: The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated."
+        },
+        {
+          "id": "u4r-volume-s",
+          "type": "scenario",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "Contracts traded so far today, ticking up all session.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "volume: The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity."
+        },
+        {
+          "id": "u4r-american-style option-s",
+          "type": "scenario",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "Exercisable on any day up to expiration.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "american-style option: An option whose buyer may exercise on any trading day before or on expiration; listed equity options are almost all American-style, so sellers carry assignment risk throughout."
+        },
+        {
+          "id": "u4r-european-style option-s",
+          "type": "scenario",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "Exercisable only on the expiration day itself.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "european-style option: An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life."
+        },
+        {
+          "id": "u4r-option chain-t",
+          "type": "truefalse",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "option chain means: The master quote table for every option on one stock.",
+          "answer": true,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        },
+        {
+          "id": "u4r-covered call-t",
+          "type": "truefalse",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "covered call means: Own the stock, buy the put, pay for a floor under the price.",
+          "answer": false,
+          "why": "A covered call holds stock and sells a call: paid, capped above, open below. A protective put holds stock and buys a put: paid for insurance, floored below, open above."
+        },
+        {
+          "id": "u4r-protective put-t",
+          "type": "truefalse",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "protective put means: Own the stock, buy the put, pay for a floor under the price.",
+          "answer": true,
+          "why": "protective put: Holding the underlying stock while buying puts against it: the put sets a minimum sell price (the strike) for the life of the option, keeping upside while flooring the downside."
+        },
+        {
+          "id": "u4r-call spread-t",
+          "type": "truefalse",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "call spread means: Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "answer": false,
+          "why": "A call spread uses two calls betting up, buying low and selling high on strikes; a put spread uses two puts betting down, buying high and selling low. Same structure, opposite direction."
+        },
+        {
+          "id": "u4r-put spread-t",
+          "type": "truefalse",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "put spread means: Buy the higher-strike put, sell the lower one: a cheaper bet on declines.",
+          "answer": true,
+          "why": "put spread: Same-expiration combo of a long put at a higher strike and a short put at a lower strike: cheaper than a lone put, with the payoff capped."
+        },
+        {
+          "id": "u4r-open interest-t",
+          "type": "truefalse",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "open interest means: Contracts traded so far today, ticking up all session.",
+          "answer": false,
+          "why": "Open interest is a stock: contracts still open, updated once daily. Volume is a flow: contracts traded today, accumulating all session. Heavy volume does not mean heavy positioning."
+        },
+        {
+          "id": "u4r-volume-t",
+          "type": "truefalse",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "volume means: Contracts traded so far today, ticking up all session.",
+          "answer": true,
+          "why": "volume: The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity."
+        },
+        {
+          "id": "u4r-american-style option-t",
+          "type": "truefalse",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "american-style option means: Exercisable only on the expiration day itself.",
+          "answer": false,
+          "why": "American-style allows exercise any time (flexible, sellers at risk all life); European-style allows exercise only at expiration (simpler, sellers face one day). Names say nothing about venue."
+        },
+        {
+          "id": "u4r-european-style option-t",
+          "type": "truefalse",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "european-style option means: Exercisable only on the expiration day itself.",
+          "answer": true,
+          "why": "european-style option: An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life."
+        },
+        {
+          "id": "u4r-match",
+          "type": "match",
+          "termIds": [
+            "option chain",
+            "covered call",
+            "protective put",
+            "call spread",
+            "put spread",
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "pairs": [
+            {
+              "id": "option chain",
+              "left": "option chain",
+              "right": "The master quote table for every option on one stock."
+            },
+            {
+              "id": "covered call",
+              "left": "covered call",
+              "right": "Own the stock, sell the call, pocket rent for a capped upside."
+            },
+            {
+              "id": "protective put",
+              "left": "protective put",
+              "right": "Own the stock, buy the put, pay for a floor under the price."
+            },
+            {
+              "id": "call spread",
+              "left": "call spread",
+              "right": "Buy the lower-strike call, sell the higher one: a cheaper bet on gains."
+            },
+            {
+              "id": "put spread",
+              "left": "put spread",
+              "right": "Buy the higher-strike put, sell the lower one: a cheaper bet on declines."
+            },
+            {
+              "id": "open interest",
+              "left": "open interest",
+              "right": "Contracts still open, counted once a day."
+            },
+            {
+              "id": "volume",
+              "left": "volume",
+              "right": "Contracts traded so far today, ticking up all session."
+            },
+            {
+              "id": "american-style option",
+              "left": "american-style option",
+              "right": "Exercisable on any day up to expiration."
+            },
+            {
+              "id": "european-style option",
+              "left": "european-style option",
+              "right": "Exercisable only on the expiration day itself."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u4r-listen",
+          "type": "listen",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain: The table listing all listed strikes and expirations for one underlying, with premiums, volume, open interest and implied volatility per contract."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "t7-sec-options-bulletin",
+      "title": "An Introduction to Options – Investor Bulletin",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-finra-options",
+      "title": "Options",
+      "publisher": "FINRA",
+      "url": "https://www.finra.org/investors/investing/investment-products/options",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-oic-terms",
+      "title": "Options Terms You Need to Know / Options Pricing / Basics FAQ",
+      "publisher": "The Options Industry Council (OCC)",
+      "url": "https://www.optionseducation.org/optionsprofessionals/articles/options-terms-you-need-to-know",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-cboe-glossary",
+      "title": "Options Trading Glossary (Options Institute)",
+      "publisher": "Cboe Global Markets / Cboe Options Institute",
+      "url": "https://www.cboe.com/optionsinstitute/glossary",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-sifma-primer",
+      "title": "SIFMA Insights Primer: Options (terminology section)",
+      "publisher": "SIFMA",
+      "url": "https://www.sifma.org/wp-content/uploads/2024/09/SIFMA-Insights-Primer_Options_FINAL.pdf",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-chain-iv",
+      "title": "Trading Options Using the Option Chain / September Office Hours FAQs",
+      "publisher": "Interactive Brokers / The Options Industry Council",
+      "url": "https://www.interactivebrokers.com/campus/trading-lessons/trading-options-using-the-option-chain/",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    }
+  ]
+}

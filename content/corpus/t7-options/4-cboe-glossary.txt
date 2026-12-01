@@ -1,0 +1,23 @@
+Options Trading Glossary (Options Institute) / Strategies pages
+Publisher: Cboe Global Markets / Cboe Options Institute
+Accessed: 2026-12-01
+Source URL: https://www.cboe.com/optionsinstitute/glossary
+Short verbatim excerpt (terminology evidence only):
+
+Covered Call: A strategy in which one writes call options and simultaneously owns an equivalent number of shares of the underlying asset equal to the number of options contracts by the multiplier/unit of trading.
+
+American Exercise: Refers to a style of an option that allows the option holder to exercise their contract rights at any time, before or on the expiration date.
+
+European Exercise: Refers to a style of an option that can only be exercised on its expiration date. There can be no early exercise or assignment with this type of option.
+
+Exercise: To invoke the right granted under the terms of an option contract. Call holders exercise to buy the underlying asset, while put holders exercise to sell the underlying asset.
+
+Intrinsic Value: The value of an option if it was to expire immediately. For call options, this is the difference between the price/value of the underlying asset and the strike price — if that difference is positive the call option has intrinsic value, otherwise it is zero.
+
+Vertical Spread: Any option spread strategy using options of the same class that have the same expiration dates, but different strike prices.
+
+A long put option added to long stock insures the stock's value. The protective put establishes a floor price under which investor's stock value cannot fall.
+
+If the stock falls below the strike, the strike price sets the minimum exit price for the protective put.
+
+For put options, intrinsic value is the difference between the strike price and the price/value of the underlying asset, if that difference is positive; otherwise it is zero. The underlying spot price is the actual market price of the stock today, shown beside the option quote; realized volatility describes the moves the stock has already made, and is compared against implied volatility. The bear put spread pairs a long put with a short put at a higher strike, both expiring together.

@@ -1,0 +1,29 @@
+Options Terms You Need to Know / Options Pricing / Basics FAQ
+Publisher: The Options Industry Council (OIC)
+Accessed: 2026-12-01
+Source URL: https://www.optionseducation.org/optionsprofessionals/articles/options-terms-you-need-to-know
+Short verbatim excerpt (terminology evidence only):
+
+Exercise: When your client owns an option, they can decide to exercise. With a call, the option owner would buy the underlying stock or ETF. If the client owns a put, the option owner would be exercising the right to sell the underlying stock or ETF.
+
+The exercise price is also called the strike price.
+
+A call option is in-the-money when its underlying asset is trading above the exercise price. A put option is in-the-money when its underlying is below the exercise price.
+
+When intrinsic value and time value are added together, they equal the option's premium – the premium is the price of an option.
+
+Time value is the part of the option premium that's in addition to any intrinsic value. An option that is out-of-the-money only has time value.
+
+An option holder may exercise an American-style option any time on or before expiration. An option holder may exercise a European-style option only on its expiration date.
+
+All exchange-traded equity options are American-style. Most index options are European-style.
+
+An option's premium has two main components: intrinsic value and time value (also known as extrinsic value).
+
+Only in-the-money options have intrinsic value. It represents the difference between the current price of the underlying security and the option's exercise price, or strike price.
+
+Time value is any premium in excess of intrinsic value before expiration.
+
+The longer the amount of time available for market conditions to work to an investor's benefit, the greater the time value.
+
+Higher volatility estimates indicate greater expected fluctuations in underlying price levels. This expectation generally results in higher option premiums for puts and calls alike.

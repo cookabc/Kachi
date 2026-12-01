@@ -930,6 +930,106 @@
       "file": "/art/transaction-cost.webp",
       "bg": "transparent",
       "pack": "investing-basics"
+    },
+    "put option": {
+      "file": "/art/put-option.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "strike price": {
+      "file": "/art/strike-price.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "expiration date": {
+      "file": "/art/expiration-date.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "exercise": {
+      "file": "/art/exercise.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "in the money": {
+      "file": "/art/in-the-money.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "time value": {
+      "file": "/art/time-value.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "implied volatility": {
+      "file": "/art/implied-volatility.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "option premium": {
+      "file": "/art/option-premium.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "option chain": {
+      "file": "/art/option-chain.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "covered call": {
+      "file": "/art/covered-call.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "protective put": {
+      "file": "/art/protective-put.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "put spread": {
+      "file": "/art/put-spread.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "open interest": {
+      "file": "/art/open-interest.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "volume": {
+      "file": "/art/volume.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "american-style option": {
+      "file": "/art/american-style-option.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "call option": {
+      "file": "/art/call-option.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "out of the money": {
+      "file": "/art/out-of-the-money.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "realized volatility": {
+      "file": "/art/realized-volatility.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "call spread": {
+      "file": "/art/call-spread.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
+    },
+    "assignment": {
+      "file": "/art/assignment.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
     }
   }
 }

@@ -1,0 +1,23 @@
+Options Primer (terminology section)
+Publisher: SIFMA Insights
+Accessed: 2026-12-01
+Source URL: https://www.sifma.org/wp-content/uploads/2024/09/SIFMA-Insights-Primer_Options_FINAL.pdf
+Short verbatim excerpt (terminology evidence only):
+
+• Underlying – The underlying security is the instrument on which the options contract is based, or the security being bought or sold upon exercise notification.
+
+• Expiration – The set date at which the options contract ends, or ceases to exist, or the last day it can be traded.
+
+• Strike price – The predetermined price at which the options contract can be exercised, at any time before expiration in an American option and on expiration day for a European option.
+
+Options come in two standard styles, with differences in when the options can be exercised:
+
+• American – Option may be exercised on any trading day on or before expiration.
+
+• European – Option may only be exercised on expiration date.
+
+Options come in two of two types of rights (from the viewpoint of the holder or buyer):
+
+• Call – The right to buy the underlying security, on or before expiration at the strike price.
+
+• Put – The right to sell the underlying security, on or before expiration at the strike price.

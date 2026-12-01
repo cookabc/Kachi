@@ -1,0 +1,43 @@
+An Introduction to Options – Investor Bulletin
+Publisher: SEC Office of Investor Education and Advocacy / Investor.gov
+Accessed: 2026-12-01
+Source URL: https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63
+Short verbatim excerpt (terminology evidence only):
+
+Options are contracts giving the owner the right to buy or sell an underlying asset, at a fixed price, on or before a specified future date.
+
+"December" – This is the expiration date of the option contract. This date indicates the day that the option contract expires.
+
+A call option is a contract that gives the buyer the right to buy shares of an underlying stock at the strike price (discussed below) for a specified period of time.
+
+A put option is a contract that gives the buyer the right to sell shares of an underlying stock at the strike price for a specified period of time.
+
+An ABC December 70 Call entitles the buyer to purchase shares of ABC common stock at $70 per share at any time prior to option's expiration date in December.
+
+"The number appearing in this part of the options quote is the strike price of the option contract. This is the price at which the buyer of the option contract may buy the underlying stock, if the option contract is a call, or sell the underlying stock, if the option contract is a put."
+
+Example (in-the-money call option): An investor purchases an ABC December 70 Call and ABC's current stock price is $80. The buyer's option position is in-the-money by $10, since the option gives the buyer the right to purchase ABC stock for $70.
+
+On December 1, 2014, ABC Stock is trading at $68 per share. You believe the price of ABC stock will rise soon and decide to purchase an ABC December 70 Call.
+
+The relationship between the strike price and the actual price of a stock determines whether the option is "in-the-money," "at-the-money," or "out of the money."
+
+A call option is in-the-money if the strike price is below the actual stock price.
+
+A put option is in-the-money if the strike price is above the actual stock price.
+
+A call option is out-of-the-money if the strike price is above the actual stock price.
+
+A put option is out-of-the-money if the strike price is below the actual stock price.
+
+"The number appearing in this part of the options quote is the premium or the price per share you pay to purchase the option contract."
+
+The premium is paid up front to the seller of the option contract and is non-refundable.
+
+Exercise – When a buyer invokes his or her right to buy or sell the underlying security it's called "exercising" the right.
+
+Assignment – When a buyer exercises his or her right under an option contract, the seller of the option contract receives a notice called an assignment notifying the seller that he or she must fulfill the obligation to buy or sell the underlying stock at the strike price.
+
+Option holders risk the entire amount of the premium paid to purchase the option. If a holder's option expires "out-of-the-money" the entire premium will be lost.
+
+Since the option is out-of-the-money and expires worthless, you will have lost the initial premium you paid for the options contract.

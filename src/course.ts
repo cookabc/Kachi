@@ -67,6 +67,8 @@ const LOADERS: Record<string, () => Promise<CourseModule>> = {
   "t4-forex-macro/en-US": () => import("../content/packs/t4-forex-macro/en-US/course.json"),
   "t5-quant-research/zh-CN": () => import("../content/packs/t5-quant-research/zh-CN/course.json"),
   "t5-quant-research/en-US": () => import("../content/packs/t5-quant-research/en-US/course.json"),
+  "t7-options/zh-CN": () => import("../content/packs/t7-options/zh-CN/course.json"),
+  "t7-options/en-US": () => import("../content/packs/t7-options/en-US/course.json"),
 };
 
 /** The bundled default course (level 1, English) — the guaranteed first screen. */
