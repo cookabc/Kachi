@@ -930,6 +930,11 @@
       "file": "/art/transaction-cost.webp",
       "bg": "transparent",
       "pack": "investing-basics"
+    },
+    "put option": {
+      "file": "/art/put-option.webp",
+      "bg": "transparent",
+      "pack": "t7-options"
     }
   }
 }

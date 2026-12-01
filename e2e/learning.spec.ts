@@ -159,6 +159,29 @@ test("the learner can switch language and level, and both survive a reload", asy
   await expect(page.locator(".level-btn")).toContainText("读债券与利率");
 });
 
+test("the options level loads in both languages and keeps its pair teaching", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.locator(".level-btn").click();
+  await page.locator(".level-item").filter({ hasText: "Read an options quote" }).click();
+  await expect(page.locator(".level-btn")).toContainText("Read an options quote");
+  await expect(page.locator(".today-title")).toHaveText("call option/put option");
+  await page.locator(".today .btn").click();
+  await expect(page.locator(".twin").first()).toBeVisible();
+  await page.getByRole("button", { name: "Got it!", exact: true }).click();
+  await expect(
+    page.locator(".q-meaning, .q-scenario, .q-truefalse, .q-fill, .q-listen, .q-match").first(),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".level-btn")).toContainText("Read an options quote");
+  await page.getByRole("button", { name: "Me", exact: true }).click();
+  await page.getByRole("button", { name: "中文", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
+  await expect(page.locator(".level-btn")).toContainText("读期权行情");
+  expect(errors).toEqual([]);
+});
+
 test("an unavailable level leaves the current one and the language intact and offers retry", async ({
   page,
 }) => {

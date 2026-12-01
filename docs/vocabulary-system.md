@@ -7,7 +7,7 @@ describes how the word list is organised, how the content is verified, and how
 to add a pack. Current counts come from `content/packs/index.json`; that
 registry is the single source of truth.
 
-## 1. A foundation and six reading packs
+## 1. A foundation and seven reading packs
 
 Layers follow _what you are reading_, not _which discipline a word belongs to_.
 Each layer has one explicit acceptance sentence: what you can read when it is
@@ -22,8 +22,9 @@ done.
 | T4 · FX and macro                          |       37 |      21 | Understand news about exchange rates, central banks and policy             |
 | T5 · Research and quant                    |       32 |      18 | Spot where a backtest conclusion does not hold up                          |
 | T6 · Borrow and hedge                      |       40 |      23 | Read private-bank and structured-product material                          |
+| T7 · Read an options quote                 |       23 |      12 | Follow the option chain and basic strategy terms                           |
 
-**252 course entries / 215 distinct meanings / 7 packs / 137 lessons.**
+**275 course entries / 238 distinct meanings / 8 packs / 149 lessons.**
 
 Word lists live in `content/packs/<id>/source.mjs` under `UNITS` and `CONCEPTS`.
 Read them there rather than here; a copy in prose goes stale.
@@ -58,7 +59,7 @@ the label directly, so an unlisted value would otherwise render nothing.
 
 ## 3. Cross-pack deduplication
 
-The 252 entries contain 215 distinct concept ids and 37 cross-pack repeats.
+The 275 entries contain 238 distinct concept ids and 37 cross-pack repeats.
 Different meanings must not share an id just because their spelling matches.
 
 Rules:

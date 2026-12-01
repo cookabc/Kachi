@@ -71,6 +71,16 @@
       "unreviewed": true,
       "titleEn": "Borrow and hedge",
       "goalEn": "Private-bank and structured-product material"
+    },
+    {
+      "id": "t7-options",
+      "level": 7,
+      "title": "读期权行情",
+      "goal": "看懂期权链报价和基础策略术语",
+      "conceptCount": 23,
+      "status": "ready",
+      "titleEn": "Read an options quote",
+      "goalEn": "Follow the option chain and basic strategy terms"
     }
   ]
 }

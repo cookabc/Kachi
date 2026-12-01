@@ -1,0 +1,25 @@
+Trading Options Using the Option Chain / Office Hours FAQs
+Publisher: Interactive Brokers / The Options Industry Council
+Accessed: 2026-12-01
+Source URL: https://www.interactivebrokers.com/campus/trading-lessons/trading-options-using-the-option-chain/
+Short verbatim excerpt (terminology evidence only):
+
+The Option Chain, available on the IBKR GlobalTrader app, allows the investor to view expirations, calls, puts, and each strike available to trade in a clearly defined, user-friendly screen.
+
+The Detailed column displays data columns for implied volatility, implied volatility change %, open interest, volume, bid price and size, and ask price and size.
+
+The investor can expand the information panel by tapping on the arrow next to implied volatility to see the underlying symbol's open and closing price, today's volume and the average volume, implied volatility, and Open Interest.
+
+Implied volatility reflects the market's expectation for how much the stock will move, in either direction, and is embedded in the option's price. Higher implied volatility results in higher option prices, while lower implied volatility results in lower option prices.
+
+Where can I compare historical and implied volatility side by side? The free Historical and Implied Volatility tool overlays a stock's historical volatility against its 30-day implied volatility over roughly the past year.
+
+One common comparison is historical volatility, which measures how much a stock has actually moved in the past. Historical volatility looks backward, while implied volatility looks forward, forecasting how much a stock is expected to move before the option expires.
+
+A deeper in-the-money call spread costs more upfront, but it's more likely that both legs finish in-the-money, letting the trader capture the spread's full value. A further out-of-the-money spread costs less and offers a larger potential return relative to that cost, but has a lower likelihood of both legs finishing in-the-money.
+
+Implied volatility tends to climb heading into a known event, like an earnings report, because of uncertainty about the outcome. That rising volatility pushes option prices higher. Once the news is out, the uncertainty is gone, so implied volatility often drops quickly, a move known as volatility crush. Since an option's price depends on both the stock's direction and its implied volatility, a sharp drop in volatility can offset some, or all, of the gain from being right about which way the stock moved.
+
+Today, with trading mostly electronic, traders instead rely on data like put/call volume and open interest that build over the day.
+
+Open interest is the total number of contracts not yet closed or exercised. Volume is the number of contracts traded during the day. Volume greater than open interest is a classic signal of fresh, same-day positioning rather than existing holders trading among themselves.

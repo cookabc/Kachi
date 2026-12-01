@@ -1,0 +1,4527 @@
+{
+  "schemaVersion": 1,
+  "packId": "t7-options",
+  "contentVersion": "2026.12.01-t7.1",
+  "locale": "zh-CN",
+  "generatedAt": "2026.12.01-t7.1",
+  "units": [
+    {
+      "id": 1,
+      "title": "买卖的权利",
+      "blurb": "看涨期权和看跌期权是一对方向相反的权利，先分清买什么、卖什么。"
+    },
+    {
+      "id": 2,
+      "title": "价格与时间",
+      "blurb": "行权价和现价决定实值虚值，到期日和行权方式决定你有多少时间。"
+    },
+    {
+      "id": 3,
+      "title": "权利金里装了什么",
+      "blurb": "权利金拆成内在价值和时间价值，隐含波动率是市场对未来的定价。"
+    },
+    {
+      "id": 4,
+      "title": "策略与行情表",
+      "blurb": "备兑开仓和保护性看跌是两个方向的基础策略，期权链是看行情的地方。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "call option",
+      "unit": 1,
+      "term": "call option",
+      "aliases": [
+        "call options"
+      ],
+      "learning": {
+        "workedExample": "教学假设：股价 80 元，行权价 70 元的看涨期权至少值 10 元内在价值；花 2 元权利金买入，涨过 72 元才回本。",
+        "application": "看到 call 就先问三件事：标的、行权价、到期日；权利金里已经包含了这三件事的定价。",
+        "misconception": "买看涨期权不是买股票；到期时虚值期权会一文不值，损失上限是全部权利金。"
+      },
+      "caption": "一张「以后能按约定价买入」的票。涨了它值钱。",
+      "definition": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+      "example": "She bought a call option to bet on the stock rising without buying the shares.",
+      "mixUp": "put option",
+      "mixUpWhy": "call option 是按约定价买入的权利，赌上涨；put option 是按约定价卖出的权利，赌下跌。方向相反的一对。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "termZh": "看涨期权",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "put option",
+      "unit": 1,
+      "term": "put option",
+      "aliases": [
+        "put options"
+      ],
+      "learning": {
+        "workedExample": "教学假设：股价 60 元，行权价 70 元的看跌期权至少值 10 元内在价值；股价跌得越深，这张票越值钱。",
+        "application": "持仓者买 put option 是给股票买保险；看到 put 报价先想「这保的是哪个价位」。",
+        "misconception": "put option 的买方最多亏权利金；卖方被指派时必须按行权价买入股票，跌多深都要接。"
+      },
+      "caption": "一张「以后能按约定价卖出」的票。跌了它值钱。",
+      "definition": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+      "example": "He bought a put option to protect his shares from a possible slide.",
+      "mixUp": "call option",
+      "mixUpWhy": "put option 是按约定价卖出的权利，跌了才能高价卖；call option 是按约定价买入的权利，涨了才能低价买。方向相反的一对。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "termZh": "看跌期权",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "strike price",
+      "unit": 1,
+      "term": "strike price",
+      "aliases": [
+        "exercise price"
+      ],
+      "learning": {
+        "workedExample": "教学假设：行权价 70 元的看涨期权，股价从 60 涨到 85，行权价始终是 70；变的只是两者的差。",
+        "application": "期权报价「ABC 十二月 70 Call」里的 70 就是 strike price；先找到它，再看现价差多远。",
+        "misconception": "行权价不是权利金；它是将来买卖股票的价格，权利金是现在买这张合约的价格。"
+      },
+      "caption": "写进合约的买卖价格，签了就不改。",
+      "definition": "期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。",
+      "example": "The strike price of 70 stayed fixed while the stock swung from 60 to 85.",
+      "mixUp": "spot price",
+      "mixUpWhy": "strike price 是合约里锁定的价格，不动；spot price 是股票此刻的市价，随时变。两者的距离决定期权值多少钱。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-sifma-primer"
+      ],
+      "termZh": "行权价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "spot price",
+      "unit": 1,
+      "term": "spot price",
+      "sense": "underlying-current-price",
+      "learning": {
+        "workedExample": "教学假设：行权价 70、现价 80，两者差 10 元，这 10 元就是该看涨期权的内在价值。",
+        "application": "看任何期权报价时，第一眼先对比现价和行权价的位置：谁在上面，决定了 call 和 put 谁是实值。",
+        "misconception": "spot price 是股票的现价，不是期权自身的最新成交价；期权自己的成交价叫权利金。"
+      },
+      "caption": "股票此刻在市场上的价格，每秒都在变。",
+      "definition": "标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。",
+      "example": "With the spot price at 80 against a 70 strike, the call sat 10 in the money.",
+      "mixUp": "strike price",
+      "mixUpWhy": "spot price 是市场上正在成交的价格，随行情跳动；strike price 是合约里写死的价格。现价离行权价多远，决定期权是实值还是虚值。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-cboe-glossary"
+      ],
+      "termZh": "现价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "expiration date",
+      "unit": 2,
+      "term": "expiration date",
+      "aliases": [
+        "expiry date"
+      ],
+      "learning": {
+        "workedExample": "教学假设：12 月到期、行权价 70 的看涨期权，到期日股价 65——虚值作废，权利金全部损失。",
+        "application": "离到期日越近，时间价值消耗越快；持仓过期的期权不会自动帮你卖出，要提前决定行权、平仓或放弃。",
+        "misconception": "到期不等于自动赚钱；虚值期权到期一文不值，实值期权在部分市场会被自动行权。"
+      },
+      "caption": "合约的最后期限。过了这一天，权利消失。",
+      "definition": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+      "example": "The December option's expiration date is the third Friday of the month.",
+      "mixUp": "exercise",
+      "mixUpWhy": "expiration date 是权利终结的时间点；exercise 是行使权利这个动作。必须在到期日（或之前，看合约类型）决定行不行使。",
+      "mixUpType": "timing",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-sifma-primer"
+      ],
+      "termZh": "到期日",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "exercise",
+      "unit": 2,
+      "term": "exercise",
+      "sense": "invoke-option-right",
+      "learning": {
+        "workedExample": "教学假设：行权价 70 的看涨期权，现价 80，行权以 70 买入立刻省 10 元；但要算上已付的权利金。",
+        "application": "行权前先算：合约里还剩多少时间价值？时间价值大于零时，卖出平仓通常比行权更划算。",
+        "misconception": "行权不是自动的，要自己提交指令；提前行权通常放弃剩余时间价值，多数交易者选择直接卖出合约。"
+      },
+      "caption": "把权利真正用掉：按行权价买或卖。",
+      "definition": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+      "example": "He chose to exercise the call and buy the shares at 70 instead of paying 80.",
+      "mixUp": "assignment",
+      "mixUpWhy": "exercise 是买方主动行使权利；assignment 是卖方被动收到通知、必须履约。同一枚硬币的两面：有人行权，就有人被指派。",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "termZh": "行权",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "assignment",
+      "unit": 2,
+      "term": "assignment",
+      "learning": {
+        "workedExample": "教学假设：卖出看跌期权收 2 元权利金，被指派时必须按 70 元买入市价 60 元的股票，立即浮亏 8 元。",
+        "application": "卖出期权（尤其裸卖）前先想清楚被指派时需要多少钱、接多少股；指派在收盘后处理，无法盘中拒绝。",
+        "misconception": "被指派是随机分配的，不能预测也不能拒绝；美式期权存续期内任何一天都可能被指派。"
+      },
+      "caption": "卖方最怕的信：买方行权了，你必须履约。",
+      "definition": "期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。",
+      "example": "Her short put took an assignment, forcing her to buy the stock at 70.",
+      "mixUp": "exercise",
+      "mixUpWhy": "assignment 站在卖方视角：被通知履约、别无选择；exercise 站在买方视角：主动选择用不用权利。买方行权的瞬间，某个卖方就被指派。",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options"
+      ],
+      "termZh": "被指派",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "in the money",
+      "unit": 2,
+      "term": "in the money",
+      "aliases": [
+        "in-the-money",
+        "ITM"
+      ],
+      "learning": {
+        "workedExample": "教学假设：股价 80，行权价 70 的 call 实值 10 元；同样的 70，对 put 来说就是虚值 10 元。",
+        "application": "看到 ITM 先分清是哪个方向：call 的实值是现价高于行权价，put 的实值是现价低于行权价。",
+        "misconception": "实值不等于赚钱：还得扣除当初支付的权利金，实值期权也可能整体亏损。"
+      },
+      "caption": "行权比市价划算：call 在现价之下，put 在现价之上。",
+      "definition": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+      "example": "The 70 call is in the money with the stock trading at 80.",
+      "mixUp": "out of the money",
+      "mixUpWhy": "in the money 是行权价已经优于市价、立刻行权都划算；out of the money 是行权价劣于市价、行权不如直接市价交易。方向恰好相反。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-finra-options",
+        "t7-oic-terms"
+      ],
+      "termZh": "实值",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "spot price"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "out of the money",
+      "unit": 2,
+      "term": "out of the money",
+      "aliases": [
+        "out-of-the-money",
+        "OTM"
+      ],
+      "learning": {
+        "workedExample": "教学假设：股价 80，行权价 90 的 call 虚值 10 元，价格里全是时间价值；到期时若仍在 90 以下就一文不值。",
+        "application": "深度虚值期权便宜是因为大概率作废；买它是在买小概率事件，不要把便宜当成划算。",
+        "misconception": "虚值期权不是没有价格，它还有时间价值；但如果到期前没跨过行权价，会归零。"
+      },
+      "caption": "行权不如市价：call 在现价之上，put 在现价之下。",
+      "definition": "行权价劣于当前市价的状态：看涨期权行权价高于现价，看跌期权行权价低于现价；此时期权没有内在价值，只有时间价值。",
+      "example": "The 70 put is out of the money while the stock holds at 80.",
+      "mixUp": "in the money",
+      "mixUpWhy": "out of the money 是行权价不如市价、行权毫无意义；in the money 是行权价优于市价。同一根数轴的两端，随现价移动互换位置。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-sec-options-bulletin"
+      ],
+      "termZh": "虚值",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "spot price"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "intrinsic value",
+      "unit": 3,
+      "term": "intrinsic value",
+      "sense": "option-intrinsic-value",
+      "learning": {
+        "workedExample": "教学假设：权利金 12 元 = 内在价值 10 元（现价 80 − 行权价 70）+ 时间价值 2 元；虚值期权的权利金全是时间价值。",
+        "application": "拆开任何期权报价：先算实值差额，剩下的都是时间价值；到期日时间价值归零，只剩内在价值。",
+        "misconception": "内在价值只属于期权语境（立即行权的差额），和股票「基本面价值」的说法不是一回事。"
+      },
+      "caption": "现在立刻行权能拿到的差额。",
+      "definition": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+      "example": "With the stock at 80, the 70 call holds 10 of intrinsic value.",
+      "mixUp": "time value",
+      "mixUpWhy": "intrinsic value 是立刻行权就能拿到的硬差额；time value 是为「未来还有机会」多付的部分。权利金 = 内在价值 + 时间价值。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-cboe-glossary"
+      ],
+      "termZh": "内在价值",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "in the money"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "time value",
+      "unit": 3,
+      "term": "time value",
+      "aliases": [
+        "extrinsic value"
+      ],
+      "learning": {
+        "workedExample": "教学假设：平值期权即使股价一动不动，权利金也会随时间减少——买卖双方都在为「还有 30 天机会」付钱。",
+        "application": "买方付时间价值，卖方收时间价值；临近到期时卖方占优，这被称为时间损耗对买方不利。",
+        "misconception": "时间价值不是均匀流失的：临近到期加速蒸发，平值期权损耗最快。"
+      },
+      "caption": "为「未来还有可能」多付的那部分，随时间漏走。",
+      "definition": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+      "example": "The option's time value melted in the final week before expiration.",
+      "mixUp": "intrinsic value",
+      "mixUpWhy": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms"
+      ],
+      "termZh": "时间价值",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "intrinsic value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "implied volatility",
+      "unit": 3,
+      "term": "implied volatility",
+      "aliases": [
+        "IV"
+      ],
+      "learning": {
+        "workedExample": "教学假设：财报公布前 IV 升到 40%，公布后跌回 25%——即使股价没怎么动，期权也可能因 IV 下跌而亏钱。",
+        "application": "比较 IV 与历史波动率判断期权贵不贵；事件（财报、议息）前 IV 通常偏高，落地后快速回落。",
+        "misconception": "IV 高不代表会跌或会涨，它不指示方向；IV 上升利好买方、利空卖方，反之亦然。"
+      },
+      "caption": "期权价格里倒推出来的「市场预期的波动」。",
+      "definition": "由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。",
+      "example": "Implied volatility spiked before the earnings report and collapsed after it.",
+      "mixUp": "realized volatility",
+      "mixUpWhy": "implied volatility 是价格里蕴含的对未来的预期（向前看）；realized volatility 是已经走出来的实际波动（向后看）。两者之差就是「预期与现实的距离」。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-chain-iv"
+      ],
+      "termZh": "隐含波动率",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "time value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "realized volatility",
+      "unit": 3,
+      "term": "realized volatility",
+      "aliases": [
+        "historical volatility"
+      ],
+      "learning": {
+        "workedExample": "教学假设：过去 30 天实际波动 15%，而期权隐含 30%——若实际继续小于预期，买方为预期多付的钱会漏掉。",
+        "application": "把 realized volatility 当基准线：IV 长期高于它意味着期权系统性偏贵，卖方策略在该环境占优。",
+        "misconception": "实际波动率低不代表未来安全；事件落地前后两者可以剧烈换位。"
+      },
+      "caption": "已经走完的行情实际波动了多少。",
+      "definition": "由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。",
+      "example": "Realized volatility over the past month ran well below the option's implied level.",
+      "mixUp": "implied volatility",
+      "mixUpWhy": "realized volatility 看后视镜：过去实际走了多少；implied volatility 看挡风玻璃：市场为未来定价多少。交易者用两者的差判断期权贵贱。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-cboe-glossary",
+        "t7-chain-iv"
+      ],
+      "termZh": "实际波动率",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "option premium",
+      "unit": 3,
+      "term": "option premium",
+      "sense": "option-contract-price",
+      "learning": {
+        "workedExample": "教学假设：报价 2.20 × 每张合约 100 股 = 220 元；这笔钱付出即不退，无论最后行权与否。",
+        "application": "报价通常按每股报（2.20），成交按每张合约算（220）；看行情时先弄清乘数再心算总价。",
+        "misconception": "权利金不是押金也不是定金：付给卖方后不退，是买方的最大损失上限。"
+      },
+      "caption": "买这张合约要付的价格，也是卖方收走的钱。",
+      "definition": "期权合约自身的市场价格，由内在价值与时间价值构成；买方付出、卖方收取且不予退还。",
+      "example": "The option premium of 2.20 per share means 220 for one standard contract.",
+      "mixUp": "option chain",
+      "mixUpWhy": "option premium 是单个合约的报价；option chain 是把所有行权价和到期日的报价排成的行情表。链里的每一行都报一个权利金。",
+      "mixUpType": "hierarchy",
+      "sourceIds": [
+        "t7-sec-options-bulletin",
+        "t7-oic-terms",
+        "t7-chain-iv"
+      ],
+      "termZh": "权利金",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "intrinsic value"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "option chain",
+      "unit": 4,
+      "term": "option chain",
+      "aliases": [
+        "options chain"
+      ],
+      "learning": {
+        "workedExample": "教学假设：表里同一行左边是 70 Call 报价、右边是 70 Put 报价，行首的 70 是行权价列。",
+        "application": "读链先选到期日，再沿行权价上下扫；流动性看成交量和未平仓量两列，别只看报价。",
+        "misconception": "期权链不是一只期权，是所有挂出合约的清单；冷门行权价可能报得宽、成交极少。"
+      },
+      "caption": "一只股票所有期权的报价总表，按行权价和到期日排开。",
+      "definition": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+      "example": "She opened the option chain to compare the December strikes side by side.",
+      "mixUp": "option premium",
+      "mixUpWhy": "option chain 是全部报价的总表；option premium 是其中单个合约的报价。看表找结构，看格找价格。",
+      "mixUpType": "hierarchy",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "termZh": "期权链",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "strike price"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "covered call",
+      "unit": 4,
+      "term": "covered call",
+      "learning": {
+        "workedExample": "教学假设：持仓成本 60，卖出行权价 70 的 call 收 2 元；股价涨到 75 时最大收益锁定在 70−60+2=12 元。",
+        "application": "适合「愿意在行权价卖出」的持仓；若强烈看涨，封顶的代价可能超过收到的权利金。",
+        "misconception": "备兑不等于无风险：股价大跌时股票亏损远超权利金；卖出部分仍承担被指派义务。"
+      },
+      "caption": "持有股票同时卖出看涨期权，收租换上限。",
+      "definition": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+      "example": "Her covered call earned 2.20 a share, capping her upside at the 70 strike.",
+      "mixUp": "protective put",
+      "mixUpWhy": "covered call 是持有股票卖 call：收钱、封顶不封底；protective put 是持有股票买 put：花钱、封底不封顶。一个增强收益一个买保险，方向相反。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "termZh": "备兑开仓",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "call option"
+        },
+        {
+          "type": "prereq",
+          "with": "assignment"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "protective put",
+      "unit": 4,
+      "term": "protective put",
+      "aliases": [
+        "married put"
+      ],
+      "learning": {
+        "workedExample": "教学假设：持仓成本 65，花 2 元买行权价 70 的 put；股价跌到 50 时仍可按 70 卖出，最大亏损锁定在 65−70+2 为负即不亏。",
+        "application": "适合事件前（财报、选举）的持股保险；保险有期限，到期后要重新买，长期持有成本会累积。",
+        "misconception": "保护只到到期日为止；且地板价不保证等于你的成本价——行权价低于成本时仍是锁定亏损。"
+      },
+      "caption": "持有股票同时买入看跌期权，花钱买地板价。",
+      "definition": "持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。",
+      "example": "His protective put at the 70 strike set a floor under his 100 shares.",
+      "mixUp": "covered call",
+      "mixUpWhy": "protective put 是买保险：花权利金、锁住最差卖价；covered call 是当房东：收权利金、让出上方空间。都持有股票，一个保底一个封顶。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "termZh": "保护性看跌",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "put option"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "call spread",
+      "unit": 4,
+      "term": "call spread",
+      "aliases": [
+        "bull call spread"
+      ],
+      "learning": {
+        "workedExample": "教学假设：买 70 call 付 4、卖 80 call 收 1，净成本 3；股价 80 以上时最大收益 10−3=7 元。",
+        "application": "温和小涨的观点用价差表达：放弃大涨幅换便宜成本；到期结算时两腿同时处理。",
+        "misconception": "价差不是「低风险单腿」：卖出腿有被指派风险；收益封顶意味着大涨和你关系不大。"
+      },
+      "caption": "买低行权价 call、卖高行权价 call，便宜地赌涨。",
+      "definition": "同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。",
+      "example": "Her call spread bought the 70 call and sold the 80 call for a net 3.",
+      "mixUp": "put spread",
+      "mixUpWhy": "call spread 用两个 call 赌涨、低买高卖行权价；put spread 用两个 put 赌跌、高买低卖行权价。结构相同，方向相反。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary",
+        "t7-chain-iv"
+      ],
+      "termZh": "看涨价差",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "call option"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "put spread",
+      "unit": 4,
+      "term": "put spread",
+      "aliases": [
+        "bear put spread"
+      ],
+      "learning": {
+        "workedExample": "教学假设：买 70 put 付 4、卖 60 put 收 1.5，净成本 2.5；股价 60 以下时最大收益 10−2.5=7.5 元。",
+        "application": "温和看跌或给持仓买个「部分保险」时用；两腿都可能出现一腿被指派、一腿还活着的交接窗口。",
+        "misconception": "收益封顶是设计使然不是缺陷；跌破低行权价后不再多赚，别指望它当全额保险。"
+      },
+      "caption": "买高行权价 put、卖低行权价 put，便宜地赌跌。",
+      "definition": "同一到期日、买入高行权价看跌期权并卖出低行权价看跌期权的组合：成本比单买 put 低，收益封顶。",
+      "example": "His put spread bought the 70 put and sold the 60 put for a net 2.5.",
+      "mixUp": "call spread",
+      "mixUpWhy": "put spread 用两个 put 赌跌；call spread 用两个 call 赌涨。都是「买一边卖另一边」，行权价顺序和方向都相反。",
+      "mixUpType": "direction",
+      "sourceIds": [
+        "t7-cboe-glossary"
+      ],
+      "termZh": "看跌价差",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "put option"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "open interest",
+      "unit": 4,
+      "term": "open interest",
+      "aliases": [
+        "OI"
+      ],
+      "learning": {
+        "workedExample": "教学假设：某行权价未平仓 5,000 张、今日成交 6,000 张——量大于仓，说明大量新仓当日开立。",
+        "application": "看期权链时用 OI 判断哪些行权价是「主战场」；OI 极低的合约买卖价差大，进出都吃亏。",
+        "misconception": "未平仓量高不代表看涨或看跌——它一半是买方一半是卖方；只说明那里交易集中。"
+      },
+      "caption": "还没平掉或行权的合约总数，每天更新一次。",
+      "definition": "某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。",
+      "example": "Open interest at the 70 strike doubled as traders built new positions.",
+      "mixUp": "volume",
+      "mixUpWhy": "open interest 是存量：还开着的合约总数，一天一更新；volume 是流量：今天成交了多少张，盘中实时累加。量大不等于仓大。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "termZh": "未平仓量",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "option chain"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "volume",
+      "unit": 4,
+      "term": "volume",
+      "sense": "option-contracts-traded",
+      "learning": {
+        "workedExample": "教学假设：开盘 OI 5,000、盘中 volume 已 8,000——当天新开仓至少 3,000 张，资金在进场。",
+        "application": "异常放量常出现在事件前；配合 OI 变化区分「老仓换手」和「新仓进场」。",
+        "misconception": "成交量大不等于流动性好：价差宽度才是进出成本，量只是活跃度信号。"
+      },
+      "caption": "今天已经成交的合约张数，盘中实时累计。",
+      "definition": "当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。",
+      "example": "Volume in the December calls hit 12,000 contracts by midday.",
+      "mixUp": "open interest",
+      "mixUpWhy": "volume 是今天的流量：当日换手多少张；open interest 是累计的存量：总共还开着多少张。判断当日活跃看量，判断持仓结构看仓。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-chain-iv"
+      ],
+      "termZh": "成交量",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "option chain"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "american-style option",
+      "unit": 4,
+      "term": "american-style option",
+      "aliases": [
+        "American option"
+      ],
+      "learning": {
+        "workedExample": "教学假设：持有美式深度实值 call，除息日前若剩余时间价值小于股息，提前行权拿股息可能更划算。",
+        "application": "卖出美式期权要假设「任何时候可能被指派」；临近除息日和深度实值时指派概率上升。",
+        "misconception": "美式/欧式是行权规则，不是交易地点；美股市场的指数期权多数反而是欧式。"
+      },
+      "caption": "到期前任一天都能行权的合约。",
+      "definition": "买方可以在到期日之前（含当日）任何交易日行权的期权；交易所个股期权几乎都是美式，卖方全程承担被指派风险。",
+      "example": "Her american-style option let her exercise early to capture the dividend.",
+      "mixUp": "european-style option",
+      "mixUpWhy": "american-style 随时可行权（灵活、卖方全程担指派风险）；european-style 只能在到期日行权（简单、卖方只剩到期日风险）。名字与交易所位置无关。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-finra-options",
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "termZh": "美式期权",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "exercise"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "european-style option",
+      "unit": 4,
+      "term": "european-style option",
+      "aliases": [
+        "European option"
+      ],
+      "learning": {
+        "workedExample": "教学假设：持有欧式实值 call，即使到期前一天股价大涨也只能等到期日才能按行权价买入。",
+        "application": "指数期权多为欧式，所以指数卖方策略通常不考虑提前指派；但到期日的现金结算规则要单独看。",
+        "misconception": "欧式期权存续期内照样可以随时卖出平仓——限制的是行权，不是交易。"
+      },
+      "caption": "只能在到期日那天行权的合约。",
+      "definition": "买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。",
+      "example": "Most broad index options are european-style, exercisable only at expiration.",
+      "mixUp": "american-style option",
+      "mixUpWhy": "european-style 锁死在到期日行权；american-style 全程开放。对卖方而言，欧式消除了存续期内的提前指派风险。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "t7-oic-terms",
+        "t7-cboe-glossary",
+        "t7-sifma-primer"
+      ],
+      "termZh": "欧式期权",
+      "relations": [
+        {
+          "type": "prereq",
+          "with": "exercise"
+        },
+        {
+          "type": "prereq",
+          "with": "expiration date"
+        }
+      ],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u1l1",
+      "unit": 1,
+      "title": "买卖的权利",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u1l1-call option-m",
+          "type": "meaning",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "call option 是什么意思？",
+          "options": [
+            {
+              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "art": "call option"
+            },
+            {
+              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "art": "put option"
+            },
+            {
+              "text": "期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。",
+              "art": "strike price"
+            },
+            {
+              "text": "标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option 是按约定价买入的权利，赌上涨；put option 是按约定价卖出的权利，赌下跌。方向相反的一对。"
+        },
+        {
+          "id": "u1l1-put option-m",
+          "type": "meaning",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "put option 是什么意思？",
+          "options": [
+            {
+              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "art": "put option"
+            },
+            {
+              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "art": "call option"
+            },
+            {
+              "text": "期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。",
+              "art": "strike price"
+            },
+            {
+              "text": "标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "put option 是按约定价卖出的权利，跌了才能高价卖；call option 是按约定价买入的权利，涨了才能低价买。方向相反的一对。"
+        },
+        {
+          "id": "u1l1-call option-s",
+          "type": "scenario",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "一张「以后能按约定价买入」的票。涨了它值钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+        },
+        {
+          "id": "u1l1-put option-s",
+          "type": "scenario",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "一张「以后能按约定价卖出」的票。跌了它值钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "put option：给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。"
+        },
+        {
+          "id": "u1l1-call option-t",
+          "type": "truefalse",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "call option：看涨期权",
+          "answer": true,
+          "why": "call option 确实是「看涨期权」。"
+        },
+        {
+          "id": "u1l1-put option-t",
+          "type": "truefalse",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "put option 就是 看涨期权。",
+          "answer": false,
+          "why": "put option 是「看跌期权」，不是「看涨期权」。"
+        },
+        {
+          "id": "u1l1-call option-f",
+          "type": "fill",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "She bought a ____ to bet on the stock rising without buying the shares.",
+          "bank": [
+            "call option",
+            "put option"
+          ],
+          "answer": "call option",
+          "why": "call option 是按约定价买入的权利，赌上涨；put option 是按约定价卖出的权利，赌下跌。方向相反的一对。"
+        },
+        {
+          "id": "u1l1-put option-f",
+          "type": "fill",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "He bought a ____ to protect his shares from a possible slide.",
+          "bank": [
+            "put option",
+            "call option"
+          ],
+          "answer": "put option",
+          "why": "put option 是按约定价卖出的权利，跌了才能高价卖；call option 是按约定价买入的权利，涨了才能低价买。方向相反的一对。"
+        },
+        {
+          "id": "u1l1-match",
+          "type": "match",
+          "termIds": [
+            "call option",
+            "put option"
+          ],
+          "pairs": [
+            {
+              "id": "call option",
+              "left": "call option",
+              "right": "看涨期权"
+            },
+            {
+              "id": "put option",
+              "left": "put option",
+              "right": "看跌期权"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u1l1-listen",
+          "type": "listen",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+        }
+      ]
+    },
+    {
+      "id": "u1l2",
+      "unit": 1,
+      "title": "买卖的权利（续）",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u1l2-strike price-m",
+          "type": "meaning",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "strike price 是什么意思？",
+          "options": [
+            {
+              "text": "期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。",
+              "art": "strike price"
+            },
+            {
+              "text": "标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。",
+              "art": "spot price"
+            },
+            {
+              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "art": "call option"
+            },
+            {
+              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price 是合约里锁定的价格，不动；spot price 是股票此刻的市价，随时变。两者的距离决定期权值多少钱。"
+        },
+        {
+          "id": "u1l2-spot price-m",
+          "type": "meaning",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "spot price 是什么意思？",
+          "options": [
+            {
+              "text": "标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。",
+              "art": "spot price"
+            },
+            {
+              "text": "期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。",
+              "art": "strike price"
+            },
+            {
+              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "art": "call option"
+            },
+            {
+              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "spot price 是市场上正在成交的价格，随行情跳动；strike price 是合约里写死的价格。现价离行权价多远，决定期权是实值还是虚值。"
+        },
+        {
+          "id": "u1l2-strike price-s",
+          "type": "scenario",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "写进合约的买卖价格，签了就不改。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price：期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。"
+        },
+        {
+          "id": "u1l2-spot price-s",
+          "type": "scenario",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "股票此刻在市场上的价格，每秒都在变。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "spot price：标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。"
+        },
+        {
+          "id": "u1l2-strike price-t",
+          "type": "truefalse",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "strike price：行权价",
+          "answer": true,
+          "why": "strike price 确实是「行权价」。"
+        },
+        {
+          "id": "u1l2-spot price-t",
+          "type": "truefalse",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "spot price 就是 行权价。",
+          "answer": false,
+          "why": "spot price 是「现价」，不是「行权价」。"
+        },
+        {
+          "id": "u1l2-strike price-f",
+          "type": "fill",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "The ____ of 70 stayed fixed while the stock swung from 60 to 85.",
+          "bank": [
+            "strike price",
+            "spot price"
+          ],
+          "answer": "strike price",
+          "why": "strike price 是合约里锁定的价格，不动；spot price 是股票此刻的市价，随时变。两者的距离决定期权值多少钱。"
+        },
+        {
+          "id": "u1l2-spot price-f",
+          "type": "fill",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "With the ____ at 80 against a 70 strike, the call sat 10 in the money.",
+          "bank": [
+            "spot price",
+            "strike price"
+          ],
+          "answer": "spot price",
+          "why": "spot price 是市场上正在成交的价格，随行情跳动；strike price 是合约里写死的价格。现价离行权价多远，决定期权是实值还是虚值。"
+        },
+        {
+          "id": "u1l2-match",
+          "type": "match",
+          "termIds": [
+            "strike price",
+            "spot price"
+          ],
+          "pairs": [
+            {
+              "id": "strike price",
+              "left": "strike price",
+              "right": "行权价"
+            },
+            {
+              "id": "spot price",
+              "left": "spot price",
+              "right": "现价"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u1l2-listen",
+          "type": "listen",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price：期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。"
+        }
+      ]
+    },
+    {
+      "id": "u1r",
+      "unit": 1,
+      "title": "买卖的权利 · 回顾",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u1r-call option-s",
+          "type": "scenario",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "story": "一张「以后能按约定价买入」的票。涨了它值钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+        },
+        {
+          "id": "u1r-put option-s",
+          "type": "scenario",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "story": "一张「以后能按约定价卖出」的票。跌了它值钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "put option：给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。"
+        },
+        {
+          "id": "u1r-strike price-s",
+          "type": "scenario",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "story": "写进合约的买卖价格，签了就不改。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "strike price：期权合约约定的买入或卖出标的股票的价格，在合约存续期内固定不变。"
+        },
+        {
+          "id": "u1r-spot price-s",
+          "type": "scenario",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "story": "股票此刻在市场上的价格，每秒都在变。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "spot price",
+              "art": "spot price"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            }
+          ],
+          "answer": 0,
+          "why": "spot price：标的股票当前的市场成交价格，用来和行权价比较，判断期权处于实值还是虚值。"
+        },
+        {
+          "id": "u1r-call option-t",
+          "type": "truefalse",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "call option：看涨期权",
+          "answer": true,
+          "why": "call option 确实是「看涨期权」。"
+        },
+        {
+          "id": "u1r-put option-t",
+          "type": "truefalse",
+          "termId": "put option",
+          "termIds": [
+            "put option"
+          ],
+          "stem": "put option 就是 看涨期权。",
+          "answer": false,
+          "why": "put option 是「看跌期权」，不是「看涨期权」。"
+        },
+        {
+          "id": "u1r-strike price-t",
+          "type": "truefalse",
+          "termId": "strike price",
+          "termIds": [
+            "strike price"
+          ],
+          "stem": "strike price：行权价",
+          "answer": true,
+          "why": "strike price 确实是「行权价」。"
+        },
+        {
+          "id": "u1r-spot price-t",
+          "type": "truefalse",
+          "termId": "spot price",
+          "termIds": [
+            "spot price"
+          ],
+          "stem": "spot price 就是 行权价。",
+          "answer": false,
+          "why": "spot price 是「现价」，不是「行权价」。"
+        },
+        {
+          "id": "u1r-match",
+          "type": "match",
+          "termIds": [
+            "call option",
+            "put option",
+            "strike price",
+            "spot price"
+          ],
+          "pairs": [
+            {
+              "id": "call option",
+              "left": "call option",
+              "right": "看涨期权"
+            },
+            {
+              "id": "put option",
+              "left": "put option",
+              "right": "看跌期权"
+            },
+            {
+              "id": "strike price",
+              "left": "strike price",
+              "right": "行权价"
+            },
+            {
+              "id": "spot price",
+              "left": "spot price",
+              "right": "现价"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u1r-listen",
+          "type": "listen",
+          "termId": "call option",
+          "termIds": [
+            "call option"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "call option",
+              "art": "call option"
+            },
+            {
+              "text": "put option",
+              "art": "put option"
+            },
+            {
+              "text": "strike price",
+              "art": "strike price"
+            },
+            {
+              "text": "spot price",
+              "art": "spot price"
+            }
+          ],
+          "answer": 0,
+          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+        }
+      ]
+    },
+    {
+      "id": "u2l1",
+      "unit": 2,
+      "title": "价格与时间",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u2l1-expiration date-m",
+          "type": "meaning",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "expiration date 是什么意思？",
+          "options": [
+            {
+              "text": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+              "art": "expiration date"
+            },
+            {
+              "text": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+              "art": "exercise"
+            },
+            {
+              "text": "期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。",
+              "art": "assignment"
+            },
+            {
+              "text": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date 是权利终结的时间点；exercise 是行使权利这个动作。必须在到期日（或之前，看合约类型）决定行不行使。"
+        },
+        {
+          "id": "u2l1-exercise-m",
+          "type": "meaning",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "exercise 是什么意思？",
+          "options": [
+            {
+              "text": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+              "art": "exercise"
+            },
+            {
+              "text": "期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。",
+              "art": "assignment"
+            },
+            {
+              "text": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+              "art": "expiration date"
+            },
+            {
+              "text": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "exercise 是买方主动行使权利；assignment 是卖方被动收到通知、必须履约。同一枚硬币的两面：有人行权，就有人被指派。"
+        },
+        {
+          "id": "u2l1-assignment-m",
+          "type": "meaning",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "assignment 是什么意思？",
+          "options": [
+            {
+              "text": "期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。",
+              "art": "assignment"
+            },
+            {
+              "text": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+              "art": "exercise"
+            },
+            {
+              "text": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+              "art": "expiration date"
+            },
+            {
+              "text": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "assignment 站在卖方视角：被通知履约、别无选择；exercise 站在买方视角：主动选择用不用权利。买方行权的瞬间，某个卖方就被指派。"
+        },
+        {
+          "id": "u2l1-expiration date-s",
+          "type": "scenario",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "合约的最后期限。过了这一天，权利消失。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date：期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。"
+        },
+        {
+          "id": "u2l1-exercise-s",
+          "type": "scenario",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "把权利真正用掉：按行权价买或卖。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "exercise：期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。"
+        },
+        {
+          "id": "u2l1-assignment-s",
+          "type": "scenario",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "卖方最怕的信：买方行权了，你必须履约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "assignment：期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。"
+        },
+        {
+          "id": "u2l1-expiration date-t",
+          "type": "truefalse",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "expiration date：到期日",
+          "answer": true,
+          "why": "expiration date 确实是「到期日」。"
+        },
+        {
+          "id": "u2l1-exercise-t",
+          "type": "truefalse",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "exercise 就是 被指派。",
+          "answer": false,
+          "why": "exercise 是「行权」，不是「被指派」。"
+        },
+        {
+          "id": "u2l1-assignment-t",
+          "type": "truefalse",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "assignment：被指派",
+          "answer": true,
+          "why": "assignment 确实是「被指派」。"
+        },
+        {
+          "id": "u2l1-expiration date-f",
+          "type": "fill",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "The December option's ____ is the third Friday of the month.",
+          "bank": [
+            "expiration date",
+            "exercise",
+            "assignment"
+          ],
+          "answer": "expiration date",
+          "why": "expiration date 是权利终结的时间点；exercise 是行使权利这个动作。必须在到期日（或之前，看合约类型）决定行不行使。"
+        },
+        {
+          "id": "u2l1-exercise-f",
+          "type": "fill",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "He chose to ____ the call and buy the shares at 70 instead of paying 80.",
+          "bank": [
+            "exercise",
+            "assignment",
+            "expiration date"
+          ],
+          "answer": "exercise",
+          "why": "exercise 是买方主动行使权利；assignment 是卖方被动收到通知、必须履约。同一枚硬币的两面：有人行权，就有人被指派。"
+        },
+        {
+          "id": "u2l1-assignment-f",
+          "type": "fill",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "Her short put took an ____, forcing her to buy the stock at 70.",
+          "bank": [
+            "assignment",
+            "exercise",
+            "expiration date"
+          ],
+          "answer": "assignment",
+          "why": "assignment 站在卖方视角：被通知履约、别无选择；exercise 站在买方视角：主动选择用不用权利。买方行权的瞬间，某个卖方就被指派。"
+        },
+        {
+          "id": "u2l1-match",
+          "type": "match",
+          "termIds": [
+            "expiration date",
+            "exercise",
+            "assignment"
+          ],
+          "pairs": [
+            {
+              "id": "expiration date",
+              "left": "expiration date",
+              "right": "到期日"
+            },
+            {
+              "id": "exercise",
+              "left": "exercise",
+              "right": "行权"
+            },
+            {
+              "id": "assignment",
+              "left": "assignment",
+              "right": "被指派"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u2l1-listen",
+          "type": "listen",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date：期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。"
+        }
+      ]
+    },
+    {
+      "id": "u2l2",
+      "unit": 2,
+      "title": "价格与时间（续）",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u2l2-in the money-m",
+          "type": "meaning",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "in the money 是什么意思？",
+          "options": [
+            {
+              "text": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+              "art": "in the money"
+            },
+            {
+              "text": "行权价劣于当前市价的状态：看涨期权行权价高于现价，看跌期权行权价低于现价；此时期权没有内在价值，只有时间价值。",
+              "art": "out of the money"
+            },
+            {
+              "text": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+              "art": "expiration date"
+            },
+            {
+              "text": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money 是行权价已经优于市价、立刻行权都划算；out of the money 是行权价劣于市价、行权不如直接市价交易。方向恰好相反。"
+        },
+        {
+          "id": "u2l2-out of the money-m",
+          "type": "meaning",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "out of the money 是什么意思？",
+          "options": [
+            {
+              "text": "行权价劣于当前市价的状态：看涨期权行权价高于现价，看跌期权行权价低于现价；此时期权没有内在价值，只有时间价值。",
+              "art": "out of the money"
+            },
+            {
+              "text": "行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。",
+              "art": "in the money"
+            },
+            {
+              "text": "期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。",
+              "art": "expiration date"
+            },
+            {
+              "text": "期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "out of the money 是行权价不如市价、行权毫无意义；in the money 是行权价优于市价。同一根数轴的两端，随现价移动互换位置。"
+        },
+        {
+          "id": "u2l2-in the money-s",
+          "type": "scenario",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "行权比市价划算：call 在现价之下，put 在现价之上。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money：行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。"
+        },
+        {
+          "id": "u2l2-out of the money-s",
+          "type": "scenario",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "行权不如市价：call 在现价之上，put 在现价之下。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "out of the money：行权价劣于当前市价的状态：看涨期权行权价高于现价，看跌期权行权价低于现价；此时期权没有内在价值，只有时间价值。"
+        },
+        {
+          "id": "u2l2-in the money-t",
+          "type": "truefalse",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "in the money：实值",
+          "answer": true,
+          "why": "in the money 确实是「实值」。"
+        },
+        {
+          "id": "u2l2-out of the money-t",
+          "type": "truefalse",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "out of the money 就是 实值。",
+          "answer": false,
+          "why": "out of the money 是「虚值」，不是「实值」。"
+        },
+        {
+          "id": "u2l2-in the money-f",
+          "type": "fill",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "The 70 call is ____ with the stock trading at 80.",
+          "bank": [
+            "in the money",
+            "out of the money"
+          ],
+          "answer": "in the money",
+          "why": "in the money 是行权价已经优于市价、立刻行权都划算；out of the money 是行权价劣于市价、行权不如直接市价交易。方向恰好相反。"
+        },
+        {
+          "id": "u2l2-out of the money-f",
+          "type": "fill",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "The 70 put is ____ while the stock holds at 80.",
+          "bank": [
+            "out of the money",
+            "in the money"
+          ],
+          "answer": "out of the money",
+          "why": "out of the money 是行权价不如市价、行权毫无意义；in the money 是行权价优于市价。同一根数轴的两端，随现价移动互换位置。"
+        },
+        {
+          "id": "u2l2-match",
+          "type": "match",
+          "termIds": [
+            "in the money",
+            "out of the money"
+          ],
+          "pairs": [
+            {
+              "id": "in the money",
+              "left": "in the money",
+              "right": "实值"
+            },
+            {
+              "id": "out of the money",
+              "left": "out of the money",
+              "right": "虚值"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u2l2-listen",
+          "type": "listen",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money：行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。"
+        }
+      ]
+    },
+    {
+      "id": "u2r",
+      "unit": 2,
+      "title": "价格与时间 · 回顾",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u2r-expiration date-s",
+          "type": "scenario",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "story": "合约的最后期限。过了这一天，权利消失。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date：期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。"
+        },
+        {
+          "id": "u2r-exercise-s",
+          "type": "scenario",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "story": "把权利真正用掉：按行权价买或卖。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "exercise：期权买方正式行使合约权利，按行权价买入（call）或卖出（put）标的股票的动作。"
+        },
+        {
+          "id": "u2r-assignment-s",
+          "type": "scenario",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "story": "卖方最怕的信：买方行权了，你必须履约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "assignment：期权卖方收到通知，被要求按行权价完成交割：卖出（call 被指派）或买入（put 被指派）标的股票。"
+        },
+        {
+          "id": "u2r-in the money-s",
+          "type": "scenario",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "story": "行权比市价划算：call 在现价之下，put 在现价之上。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "in the money：行权价优于当前市价的状态：看涨期权行权价低于现价，看跌期权行权价高于现价；此时期权含有内在价值。"
+        },
+        {
+          "id": "u2r-out of the money-s",
+          "type": "scenario",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "story": "行权不如市价：call 在现价之上，put 在现价之下。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "out of the money",
+              "art": "out of the money"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            },
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            }
+          ],
+          "answer": 0,
+          "why": "out of the money：行权价劣于当前市价的状态：看涨期权行权价高于现价，看跌期权行权价低于现价；此时期权没有内在价值，只有时间价值。"
+        },
+        {
+          "id": "u2r-expiration date-t",
+          "type": "truefalse",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "expiration date：到期日",
+          "answer": true,
+          "why": "expiration date 确实是「到期日」。"
+        },
+        {
+          "id": "u2r-exercise-t",
+          "type": "truefalse",
+          "termId": "exercise",
+          "termIds": [
+            "exercise"
+          ],
+          "stem": "exercise 就是 被指派。",
+          "answer": false,
+          "why": "exercise 是「行权」，不是「被指派」。"
+        },
+        {
+          "id": "u2r-assignment-t",
+          "type": "truefalse",
+          "termId": "assignment",
+          "termIds": [
+            "assignment"
+          ],
+          "stem": "assignment：被指派",
+          "answer": true,
+          "why": "assignment 确实是「被指派」。"
+        },
+        {
+          "id": "u2r-in the money-t",
+          "type": "truefalse",
+          "termId": "in the money",
+          "termIds": [
+            "in the money"
+          ],
+          "stem": "in the money 就是 虚值。",
+          "answer": false,
+          "why": "in the money 是「实值」，不是「虚值」。"
+        },
+        {
+          "id": "u2r-out of the money-t",
+          "type": "truefalse",
+          "termId": "out of the money",
+          "termIds": [
+            "out of the money"
+          ],
+          "stem": "out of the money：虚值",
+          "answer": true,
+          "why": "out of the money 确实是「虚值」。"
+        },
+        {
+          "id": "u2r-match",
+          "type": "match",
+          "termIds": [
+            "expiration date",
+            "exercise",
+            "assignment",
+            "in the money",
+            "out of the money"
+          ],
+          "pairs": [
+            {
+              "id": "expiration date",
+              "left": "expiration date",
+              "right": "到期日"
+            },
+            {
+              "id": "exercise",
+              "left": "exercise",
+              "right": "行权"
+            },
+            {
+              "id": "assignment",
+              "left": "assignment",
+              "right": "被指派"
+            },
+            {
+              "id": "in the money",
+              "left": "in the money",
+              "right": "实值"
+            },
+            {
+              "id": "out of the money",
+              "left": "out of the money",
+              "right": "虚值"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u2r-listen",
+          "type": "listen",
+          "termId": "expiration date",
+          "termIds": [
+            "expiration date"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "expiration date",
+              "art": "expiration date"
+            },
+            {
+              "text": "exercise",
+              "art": "exercise"
+            },
+            {
+              "text": "assignment",
+              "art": "assignment"
+            },
+            {
+              "text": "in the money",
+              "art": "in the money"
+            }
+          ],
+          "answer": 0,
+          "why": "expiration date：期权合约有效的最后一天；过了到期日，买方的权利作废，虚值合约一文不值。"
+        }
+      ]
+    },
+    {
+      "id": "u3l1",
+      "unit": 3,
+      "title": "权利金里装了什么",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u3l1-intrinsic value-m",
+          "type": "meaning",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "intrinsic value 是什么意思？",
+          "options": [
+            {
+              "text": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "art": "time value"
+            },
+            {
+              "text": "由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。",
+              "art": "implied volatility"
+            },
+            {
+              "text": "由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value 是立刻行权就能拿到的硬差额；time value 是为「未来还有机会」多付的部分。权利金 = 内在价值 + 时间价值。"
+        },
+        {
+          "id": "u3l1-time value-m",
+          "type": "meaning",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "time value 是什么意思？",
+          "options": [
+            {
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "art": "time value"
+            },
+            {
+              "text": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。",
+              "art": "implied volatility"
+            },
+            {
+              "text": "由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。"
+        },
+        {
+          "id": "u3l1-implied volatility-m",
+          "type": "meaning",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "implied volatility 是什么意思？",
+          "options": [
+            {
+              "text": "由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。",
+              "art": "implied volatility"
+            },
+            {
+              "text": "由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。",
+              "art": "realized volatility"
+            },
+            {
+              "text": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "implied volatility 是价格里蕴含的对未来的预期（向前看）；realized volatility 是已经走出来的实际波动（向后看）。两者之差就是「预期与现实的距离」。"
+        },
+        {
+          "id": "u3l1-intrinsic value-s",
+          "type": "scenario",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "现在立刻行权能拿到的差额。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value：期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。"
+        },
+        {
+          "id": "u3l1-time value-s",
+          "type": "scenario",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "为「未来还有可能」多付的那部分，随时间漏走。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。"
+        },
+        {
+          "id": "u3l1-implied volatility-s",
+          "type": "scenario",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "期权价格里倒推出来的「市场预期的波动」。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "implied volatility：由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。"
+        },
+        {
+          "id": "u3l1-intrinsic value-t",
+          "type": "truefalse",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "intrinsic value：内在价值",
+          "answer": true,
+          "why": "intrinsic value 确实是「内在价值」。"
+        },
+        {
+          "id": "u3l1-time value-t",
+          "type": "truefalse",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "time value 就是 内在价值。",
+          "answer": false,
+          "why": "time value 是「时间价值」，不是「内在价值」。"
+        },
+        {
+          "id": "u3l1-implied volatility-t",
+          "type": "truefalse",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "implied volatility：隐含波动率",
+          "answer": true,
+          "why": "implied volatility 确实是「隐含波动率」。"
+        },
+        {
+          "id": "u3l1-intrinsic value-f",
+          "type": "fill",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "With the stock at 80, the 70 call holds 10 of ____.",
+          "bank": [
+            "intrinsic value",
+            "time value",
+            "implied volatility"
+          ],
+          "answer": "intrinsic value",
+          "why": "intrinsic value 是立刻行权就能拿到的硬差额；time value 是为「未来还有机会」多付的部分。权利金 = 内在价值 + 时间价值。"
+        },
+        {
+          "id": "u3l1-time value-f",
+          "type": "fill",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "The option's ____ melted in the final week before expiration.",
+          "bank": [
+            "time value",
+            "intrinsic value",
+            "implied volatility"
+          ],
+          "answer": "time value",
+          "why": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。"
+        },
+        {
+          "id": "u3l1-implied volatility-f",
+          "type": "fill",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "____ spiked before the earnings report and collapsed after it.",
+          "bank": [
+            "implied volatility",
+            "realized volatility",
+            "intrinsic value",
+            "time value"
+          ],
+          "answer": "implied volatility",
+          "why": "implied volatility 是价格里蕴含的对未来的预期（向前看）；realized volatility 是已经走出来的实际波动（向后看）。两者之差就是「预期与现实的距离」。"
+        },
+        {
+          "id": "u3l1-match",
+          "type": "match",
+          "termIds": [
+            "intrinsic value",
+            "time value",
+            "implied volatility"
+          ],
+          "pairs": [
+            {
+              "id": "intrinsic value",
+              "left": "intrinsic value",
+              "right": "内在价值"
+            },
+            {
+              "id": "time value",
+              "left": "time value",
+              "right": "时间价值"
+            },
+            {
+              "id": "implied volatility",
+              "left": "implied volatility",
+              "right": "隐含波动率"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u3l1-listen",
+          "type": "listen",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value：期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。"
+        }
+      ]
+    },
+    {
+      "id": "u3l2",
+      "unit": 3,
+      "title": "权利金里装了什么（续）",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u3l2-realized volatility-m",
+          "type": "meaning",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "realized volatility 是什么意思？",
+          "options": [
+            {
+              "text": "由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。",
+              "art": "realized volatility"
+            },
+            {
+              "text": "由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。",
+              "art": "implied volatility"
+            },
+            {
+              "text": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility 看后视镜：过去实际走了多少；implied volatility 看挡风玻璃：市场为未来定价多少。交易者用两者的差判断期权贵贱。"
+        },
+        {
+          "id": "u3l2-option premium-m",
+          "type": "meaning",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "option premium 是什么意思？",
+          "options": [
+            {
+              "text": "期权合约自身的市场价格，由内在价值与时间价值构成；买方付出、卖方收取且不予退还。",
+              "art": "option premium"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "option premium 是单个合约的报价；option chain 是把所有行权价和到期日的报价排成的行情表。链里的每一行都报一个权利金。"
+        },
+        {
+          "id": "u3l2-realized volatility-s",
+          "type": "scenario",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "已经走完的行情实际波动了多少。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility：由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。"
+        },
+        {
+          "id": "u3l2-option premium-s",
+          "type": "scenario",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "买这张合约要付的价格，也是卖方收走的钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "option premium：期权合约自身的市场价格，由内在价值与时间价值构成；买方付出、卖方收取且不予退还。"
+        },
+        {
+          "id": "u3l2-realized volatility-t",
+          "type": "truefalse",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "realized volatility：实际波动率",
+          "answer": true,
+          "why": "realized volatility 确实是「实际波动率」。"
+        },
+        {
+          "id": "u3l2-option premium-t",
+          "type": "truefalse",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "option premium 就是 期权链。",
+          "answer": false,
+          "why": "option premium 是「权利金」，不是「期权链」。"
+        },
+        {
+          "id": "u3l2-realized volatility-f",
+          "type": "fill",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "____ over the past month ran well below the option's implied level.",
+          "bank": [
+            "realized volatility",
+            "implied volatility",
+            "option premium"
+          ],
+          "answer": "realized volatility",
+          "why": "realized volatility 看后视镜：过去实际走了多少；implied volatility 看挡风玻璃：市场为未来定价多少。交易者用两者的差判断期权贵贱。"
+        },
+        {
+          "id": "u3l2-option premium-f",
+          "type": "fill",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "The ____ of 2.20 per share means 220 for one standard contract.",
+          "bank": [
+            "option premium",
+            "option chain",
+            "realized volatility"
+          ],
+          "answer": "option premium",
+          "why": "option premium 是单个合约的报价；option chain 是把所有行权价和到期日的报价排成的行情表。链里的每一行都报一个权利金。"
+        },
+        {
+          "id": "u3l2-match",
+          "type": "match",
+          "termIds": [
+            "realized volatility",
+            "option premium"
+          ],
+          "pairs": [
+            {
+              "id": "realized volatility",
+              "left": "realized volatility",
+              "right": "实际波动率"
+            },
+            {
+              "id": "option premium",
+              "left": "option premium",
+              "right": "权利金"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u3l2-listen",
+          "type": "listen",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility：由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。"
+        }
+      ]
+    },
+    {
+      "id": "u3r",
+      "unit": 3,
+      "title": "权利金里装了什么 · 回顾",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u3r-intrinsic value-s",
+          "type": "scenario",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "story": "现在立刻行权能拿到的差额。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value：期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。"
+        },
+        {
+          "id": "u3r-time value-s",
+          "type": "scenario",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "story": "为「未来还有可能」多付的那部分，随时间漏走。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。"
+        },
+        {
+          "id": "u3r-implied volatility-s",
+          "type": "scenario",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "story": "期权价格里倒推出来的「市场预期的波动」。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "implied volatility：由期权当前市场价格反推的标的未来波动率预期，是权利金的核心定价输入，代表市场对未来的看法而非预测方向。"
+        },
+        {
+          "id": "u3r-realized volatility-s",
+          "type": "scenario",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "story": "已经走完的行情实际波动了多少。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "realized volatility：由标的历史价格算出的已实现波动幅度，用来与隐含波动率对比，衡量「预期贵不贵」。"
+        },
+        {
+          "id": "u3r-option premium-s",
+          "type": "scenario",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "story": "买这张合约要付的价格，也是卖方收走的钱。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            }
+          ],
+          "answer": 0,
+          "why": "option premium：期权合约自身的市场价格，由内在价值与时间价值构成；买方付出、卖方收取且不予退还。"
+        },
+        {
+          "id": "u3r-intrinsic value-t",
+          "type": "truefalse",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "intrinsic value：内在价值",
+          "answer": true,
+          "why": "intrinsic value 确实是「内在价值」。"
+        },
+        {
+          "id": "u3r-time value-t",
+          "type": "truefalse",
+          "termId": "time value",
+          "termIds": [
+            "time value"
+          ],
+          "stem": "time value 就是 内在价值。",
+          "answer": false,
+          "why": "time value 是「时间价值」，不是「内在价值」。"
+        },
+        {
+          "id": "u3r-implied volatility-t",
+          "type": "truefalse",
+          "termId": "implied volatility",
+          "termIds": [
+            "implied volatility"
+          ],
+          "stem": "implied volatility：隐含波动率",
+          "answer": true,
+          "why": "implied volatility 确实是「隐含波动率」。"
+        },
+        {
+          "id": "u3r-realized volatility-t",
+          "type": "truefalse",
+          "termId": "realized volatility",
+          "termIds": [
+            "realized volatility"
+          ],
+          "stem": "realized volatility 就是 隐含波动率。",
+          "answer": false,
+          "why": "realized volatility 是「实际波动率」，不是「隐含波动率」。"
+        },
+        {
+          "id": "u3r-option premium-t",
+          "type": "truefalse",
+          "termId": "option premium",
+          "termIds": [
+            "option premium"
+          ],
+          "stem": "option premium：权利金",
+          "answer": true,
+          "why": "option premium 确实是「权利金」。"
+        },
+        {
+          "id": "u3r-match",
+          "type": "match",
+          "termIds": [
+            "intrinsic value",
+            "time value",
+            "implied volatility",
+            "realized volatility",
+            "option premium"
+          ],
+          "pairs": [
+            {
+              "id": "intrinsic value",
+              "left": "intrinsic value",
+              "right": "内在价值"
+            },
+            {
+              "id": "time value",
+              "left": "time value",
+              "right": "时间价值"
+            },
+            {
+              "id": "implied volatility",
+              "left": "implied volatility",
+              "right": "隐含波动率"
+            },
+            {
+              "id": "realized volatility",
+              "left": "realized volatility",
+              "right": "实际波动率"
+            },
+            {
+              "id": "option premium",
+              "left": "option premium",
+              "right": "权利金"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u3r-listen",
+          "type": "listen",
+          "termId": "intrinsic value",
+          "termIds": [
+            "intrinsic value"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "intrinsic value",
+              "art": "intrinsic value"
+            },
+            {
+              "text": "time value",
+              "art": "time value"
+            },
+            {
+              "text": "implied volatility",
+              "art": "implied volatility"
+            },
+            {
+              "text": "realized volatility",
+              "art": "realized volatility"
+            }
+          ],
+          "answer": 0,
+          "why": "intrinsic value：期权若立即行权可实现的金额：实值部分的价值，等于现价与行权价之差（取正数），虚值期权为零。"
+        }
+      ]
+    },
+    {
+      "id": "u4l1",
+      "unit": 4,
+      "title": "策略与行情表",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u4l1-option chain-m",
+          "type": "meaning",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "option chain 是什么意思？",
+          "options": [
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "期权合约自身的市场价格，由内在价值与时间价值构成；买方付出、卖方收取且不予退还。",
+              "art": "option premium"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            },
+            {
+              "text": "持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain 是全部报价的总表；option premium 是其中单个合约的报价。看表找结构，看格找价格。"
+        },
+        {
+          "id": "u4l1-covered call-m",
+          "type": "meaning",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "covered call 是什么意思？",
+          "options": [
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            },
+            {
+              "text": "持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。",
+              "art": "protective put"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "covered call 是持有股票卖 call：收钱、封顶不封底；protective put 是持有股票买 put：花钱、封底不封顶。一个增强收益一个买保险，方向相反。"
+        },
+        {
+          "id": "u4l1-protective put-m",
+          "type": "meaning",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "protective put 是什么意思？",
+          "options": [
+            {
+              "text": "持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。",
+              "art": "protective put"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "protective put 是买保险：花权利金、锁住最差卖价；covered call 是当房东：收权利金、让出上方空间。都持有股票，一个保底一个封顶。"
+        },
+        {
+          "id": "u4l1-call spread-m",
+          "type": "meaning",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "call spread 是什么意思？",
+          "options": [
+            {
+              "text": "同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。",
+              "art": "call spread"
+            },
+            {
+              "text": "同一到期日、买入高行权价看跌期权并卖出低行权价看跌期权的组合：成本比单买 put 低，收益封顶。",
+              "art": "put spread"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "call spread 用两个 call 赌涨、低买高卖行权价；put spread 用两个 put 赌跌、高买低卖行权价。结构相同，方向相反。"
+        },
+        {
+          "id": "u4l1-put spread-m",
+          "type": "meaning",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "put spread 是什么意思？",
+          "options": [
+            {
+              "text": "同一到期日、买入高行权价看跌期权并卖出低行权价看跌期权的组合：成本比单买 put 低，收益封顶。",
+              "art": "put spread"
+            },
+            {
+              "text": "同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。",
+              "art": "call spread"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "put spread 用两个 put 赌跌；call spread 用两个 call 赌涨。都是「买一边卖另一边」，行权价顺序和方向都相反。"
+        },
+        {
+          "id": "u4l1-option chain-s",
+          "type": "scenario",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "一只股票所有期权的报价总表，按行权价和到期日排开。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain：把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。"
+        },
+        {
+          "id": "u4l1-covered call-s",
+          "type": "scenario",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "持有股票同时卖出看涨期权，收租换上限。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "covered call：持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。"
+        },
+        {
+          "id": "u4l1-protective put-s",
+          "type": "scenario",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "持有股票同时买入看跌期权，花钱买地板价。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "protective put：持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。"
+        },
+        {
+          "id": "u4l1-call spread-s",
+          "type": "scenario",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "买低行权价 call、卖高行权价 call，便宜地赌涨。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "call spread：同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。"
+        },
+        {
+          "id": "u4l1-put spread-s",
+          "type": "scenario",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "买高行权价 put、卖低行权价 put，便宜地赌跌。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "put spread：同一到期日、买入高行权价看跌期权并卖出低行权价看跌期权的组合：成本比单买 put 低，收益封顶。"
+        },
+        {
+          "id": "u4l1-option chain-t",
+          "type": "truefalse",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "option chain：期权链",
+          "answer": true,
+          "why": "option chain 确实是「期权链」。"
+        },
+        {
+          "id": "u4l1-covered call-t",
+          "type": "truefalse",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "covered call 就是 保护性看跌。",
+          "answer": false,
+          "why": "covered call 是「备兑开仓」，不是「保护性看跌」。"
+        },
+        {
+          "id": "u4l1-protective put-t",
+          "type": "truefalse",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "protective put：保护性看跌",
+          "answer": true,
+          "why": "protective put 确实是「保护性看跌」。"
+        },
+        {
+          "id": "u4l1-call spread-t",
+          "type": "truefalse",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "call spread 就是 看跌价差。",
+          "answer": false,
+          "why": "call spread 是「看涨价差」，不是「看跌价差」。"
+        },
+        {
+          "id": "u4l1-put spread-t",
+          "type": "truefalse",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "put spread：看跌价差",
+          "answer": true,
+          "why": "put spread 确实是「看跌价差」。"
+        },
+        {
+          "id": "u4l1-option chain-f",
+          "type": "fill",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "She opened the ____ to compare the December strikes side by side.",
+          "bank": [
+            "option chain",
+            "option premium",
+            "covered call",
+            "protective put"
+          ],
+          "answer": "option chain",
+          "why": "option chain 是全部报价的总表；option premium 是其中单个合约的报价。看表找结构，看格找价格。"
+        },
+        {
+          "id": "u4l1-covered call-f",
+          "type": "fill",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "Her ____ earned 2.20 a share, capping her upside at the 70 strike.",
+          "bank": [
+            "covered call",
+            "protective put",
+            "option chain",
+            "call spread"
+          ],
+          "answer": "covered call",
+          "why": "covered call 是持有股票卖 call：收钱、封顶不封底；protective put 是持有股票买 put：花钱、封底不封顶。一个增强收益一个买保险，方向相反。"
+        },
+        {
+          "id": "u4l1-protective put-f",
+          "type": "fill",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "His ____ at the 70 strike set a floor under his 100 shares.",
+          "bank": [
+            "protective put",
+            "covered call",
+            "option chain",
+            "call spread"
+          ],
+          "answer": "protective put",
+          "why": "protective put 是买保险：花权利金、锁住最差卖价；covered call 是当房东：收权利金、让出上方空间。都持有股票，一个保底一个封顶。"
+        },
+        {
+          "id": "u4l1-call spread-f",
+          "type": "fill",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "Her ____ bought the 70 call and sold the 80 call for a net 3.",
+          "bank": [
+            "call spread",
+            "put spread",
+            "option chain",
+            "covered call"
+          ],
+          "answer": "call spread",
+          "why": "call spread 用两个 call 赌涨、低买高卖行权价；put spread 用两个 put 赌跌、高买低卖行权价。结构相同，方向相反。"
+        },
+        {
+          "id": "u4l1-put spread-f",
+          "type": "fill",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "His ____ bought the 70 put and sold the 60 put for a net 2.5.",
+          "bank": [
+            "put spread",
+            "call spread",
+            "option chain",
+            "covered call"
+          ],
+          "answer": "put spread",
+          "why": "put spread 用两个 put 赌跌；call spread 用两个 call 赌涨。都是「买一边卖另一边」，行权价顺序和方向都相反。"
+        },
+        {
+          "id": "u4l1-match",
+          "type": "match",
+          "termIds": [
+            "option chain",
+            "covered call",
+            "protective put",
+            "call spread",
+            "put spread"
+          ],
+          "pairs": [
+            {
+              "id": "option chain",
+              "left": "option chain",
+              "right": "期权链"
+            },
+            {
+              "id": "covered call",
+              "left": "covered call",
+              "right": "备兑开仓"
+            },
+            {
+              "id": "protective put",
+              "left": "protective put",
+              "right": "保护性看跌"
+            },
+            {
+              "id": "call spread",
+              "left": "call spread",
+              "right": "看涨价差"
+            },
+            {
+              "id": "put spread",
+              "left": "put spread",
+              "right": "看跌价差"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u4l1-listen",
+          "type": "listen",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain：把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。"
+        }
+      ]
+    },
+    {
+      "id": "u4l2",
+      "unit": 4,
+      "title": "策略与行情表（续）",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u4l2-open interest-m",
+          "type": "meaning",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "open interest 是什么意思？",
+          "options": [
+            {
+              "text": "某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。",
+              "art": "open interest"
+            },
+            {
+              "text": "当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。",
+              "art": "volume"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest 是存量：还开着的合约总数，一天一更新；volume 是流量：今天成交了多少张，盘中实时累加。量大不等于仓大。"
+        },
+        {
+          "id": "u4l2-volume-m",
+          "type": "meaning",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "volume 是什么意思？",
+          "options": [
+            {
+              "text": "当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。",
+              "art": "volume"
+            },
+            {
+              "text": "某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。",
+              "art": "open interest"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "volume 是今天的流量：当日换手多少张；open interest 是累计的存量：总共还开着多少张。判断当日活跃看量，判断持仓结构看仓。"
+        },
+        {
+          "id": "u4l2-american-style option-m",
+          "type": "meaning",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "american-style option 是什么意思？",
+          "options": [
+            {
+              "text": "买方可以在到期日之前（含当日）任何交易日行权的期权；交易所个股期权几乎都是美式，卖方全程承担被指派风险。",
+              "art": "american-style option"
+            },
+            {
+              "text": "买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。",
+              "art": "european-style option"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "american-style 随时可行权（灵活、卖方全程担指派风险）；european-style 只能在到期日行权（简单、卖方只剩到期日风险）。名字与交易所位置无关。"
+        },
+        {
+          "id": "u4l2-european-style option-m",
+          "type": "meaning",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "european-style option 是什么意思？",
+          "options": [
+            {
+              "text": "买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。",
+              "art": "european-style option"
+            },
+            {
+              "text": "买方可以在到期日之前（含当日）任何交易日行权的期权；交易所个股期权几乎都是美式，卖方全程承担被指派风险。",
+              "art": "american-style option"
+            },
+            {
+              "text": "把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。",
+              "art": "option chain"
+            },
+            {
+              "text": "持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "european-style 锁死在到期日行权；american-style 全程开放。对卖方而言，欧式消除了存续期内的提前指派风险。"
+        },
+        {
+          "id": "u4l2-open interest-s",
+          "type": "scenario",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "还没平掉或行权的合约总数，每天更新一次。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest：某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。"
+        },
+        {
+          "id": "u4l2-volume-s",
+          "type": "scenario",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "今天已经成交的合约张数，盘中实时累计。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "volume：当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。"
+        },
+        {
+          "id": "u4l2-american-style option-s",
+          "type": "scenario",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "到期前任一天都能行权的合约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "american-style option：买方可以在到期日之前（含当日）任何交易日行权的期权；交易所个股期权几乎都是美式，卖方全程承担被指派风险。"
+        },
+        {
+          "id": "u4l2-european-style option-s",
+          "type": "scenario",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "只能在到期日那天行权的合约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "european-style option：买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。"
+        },
+        {
+          "id": "u4l2-open interest-t",
+          "type": "truefalse",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "open interest：未平仓量",
+          "answer": true,
+          "why": "open interest 确实是「未平仓量」。"
+        },
+        {
+          "id": "u4l2-volume-t",
+          "type": "truefalse",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "volume 就是 未平仓量。",
+          "answer": false,
+          "why": "volume 是「成交量」，不是「未平仓量」。"
+        },
+        {
+          "id": "u4l2-american-style option-t",
+          "type": "truefalse",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "american-style option：美式期权",
+          "answer": true,
+          "why": "american-style option 确实是「美式期权」。"
+        },
+        {
+          "id": "u4l2-european-style option-t",
+          "type": "truefalse",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "european-style option 就是 美式期权。",
+          "answer": false,
+          "why": "european-style option 是「欧式期权」，不是「美式期权」。"
+        },
+        {
+          "id": "u4l2-open interest-f",
+          "type": "fill",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "____ at the 70 strike doubled as traders built new positions.",
+          "bank": [
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "answer": "open interest",
+          "why": "open interest 是存量：还开着的合约总数，一天一更新；volume 是流量：今天成交了多少张，盘中实时累加。量大不等于仓大。"
+        },
+        {
+          "id": "u4l2-volume-f",
+          "type": "fill",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "____ in the December calls hit 12,000 contracts by midday.",
+          "bank": [
+            "volume",
+            "open interest",
+            "american-style option",
+            "european-style option"
+          ],
+          "answer": "volume",
+          "why": "volume 是今天的流量：当日换手多少张；open interest 是累计的存量：总共还开着多少张。判断当日活跃看量，判断持仓结构看仓。"
+        },
+        {
+          "id": "u4l2-american-style option-f",
+          "type": "fill",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "Her ____ let her exercise early to capture the dividend.",
+          "bank": [
+            "american-style option",
+            "european-style option",
+            "open interest",
+            "volume"
+          ],
+          "answer": "american-style option",
+          "why": "american-style 随时可行权（灵活、卖方全程担指派风险）；european-style 只能在到期日行权（简单、卖方只剩到期日风险）。名字与交易所位置无关。"
+        },
+        {
+          "id": "u4l2-european-style option-f",
+          "type": "fill",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "Most broad index options are european-style, exercisable only at expiration. (这里的词是 ____)",
+          "bank": [
+            "european-style option",
+            "american-style option",
+            "open interest",
+            "volume"
+          ],
+          "answer": "european-style option",
+          "why": "european-style 锁死在到期日行权；american-style 全程开放。对卖方而言，欧式消除了存续期内的提前指派风险。"
+        },
+        {
+          "id": "u4l2-match",
+          "type": "match",
+          "termIds": [
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "pairs": [
+            {
+              "id": "open interest",
+              "left": "open interest",
+              "right": "未平仓量"
+            },
+            {
+              "id": "volume",
+              "left": "volume",
+              "right": "成交量"
+            },
+            {
+              "id": "american-style option",
+              "left": "american-style option",
+              "right": "美式期权"
+            },
+            {
+              "id": "european-style option",
+              "left": "european-style option",
+              "right": "欧式期权"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u4l2-listen",
+          "type": "listen",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest：某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。"
+        }
+      ]
+    },
+    {
+      "id": "u4r",
+      "unit": 4,
+      "title": "策略与行情表 · 回顾",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u4r-option chain-s",
+          "type": "scenario",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "story": "一只股票所有期权的报价总表，按行权价和到期日排开。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "option premium",
+              "art": "option premium"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain：把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。"
+        },
+        {
+          "id": "u4r-covered call-s",
+          "type": "scenario",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "story": "持有股票同时卖出看涨期权，收租换上限。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "covered call：持有标的股票并卖出等量看涨期权的策略：收取权利金增强收益，代价是放弃了行权价之上的涨幅。"
+        },
+        {
+          "id": "u4r-protective put-s",
+          "type": "scenario",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "story": "持有股票同时买入看跌期权，花钱买地板价。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "protective put：持有标的股票并买入等量看跌期权的策略：为期权期内股价设定最低卖出价（行权价），上限保留、下限锁住。"
+        },
+        {
+          "id": "u4r-call spread-s",
+          "type": "scenario",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "story": "买低行权价 call、卖高行权价 call，便宜地赌涨。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "call spread：同一到期日、买入低行权价看涨期权并卖出高行权价看涨期权的组合：成本比单买 call 低，收益封顶。"
+        },
+        {
+          "id": "u4r-put spread-s",
+          "type": "scenario",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "story": "买高行权价 put、卖低行权价 put，便宜地赌跌。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "put spread",
+              "art": "put spread"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "put spread：同一到期日、买入高行权价看跌期权并卖出低行权价看跌期权的组合：成本比单买 put 低，收益封顶。"
+        },
+        {
+          "id": "u4r-open interest-s",
+          "type": "scenario",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "story": "还没平掉或行权的合约总数，每天更新一次。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "open interest：某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。"
+        },
+        {
+          "id": "u4r-volume-s",
+          "type": "scenario",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "story": "今天已经成交的合约张数，盘中实时累计。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "volume",
+              "art": "volume"
+            },
+            {
+              "text": "open interest",
+              "art": "open interest"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "volume：当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。"
+        },
+        {
+          "id": "u4r-american-style option-s",
+          "type": "scenario",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "story": "到期前任一天都能行权的合约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "american-style option：买方可以在到期日之前（含当日）任何交易日行权的期权；交易所个股期权几乎都是美式，卖方全程承担被指派风险。"
+        },
+        {
+          "id": "u4r-european-style option-s",
+          "type": "scenario",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "story": "只能在到期日那天行权的合约。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "european-style option",
+              "art": "european-style option"
+            },
+            {
+              "text": "american-style option",
+              "art": "american-style option"
+            },
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            }
+          ],
+          "answer": 0,
+          "why": "european-style option：买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。"
+        },
+        {
+          "id": "u4r-option chain-t",
+          "type": "truefalse",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "option chain：期权链",
+          "answer": true,
+          "why": "option chain 确实是「期权链」。"
+        },
+        {
+          "id": "u4r-covered call-t",
+          "type": "truefalse",
+          "termId": "covered call",
+          "termIds": [
+            "covered call"
+          ],
+          "stem": "covered call 就是 保护性看跌。",
+          "answer": false,
+          "why": "covered call 是「备兑开仓」，不是「保护性看跌」。"
+        },
+        {
+          "id": "u4r-protective put-t",
+          "type": "truefalse",
+          "termId": "protective put",
+          "termIds": [
+            "protective put"
+          ],
+          "stem": "protective put：保护性看跌",
+          "answer": true,
+          "why": "protective put 确实是「保护性看跌」。"
+        },
+        {
+          "id": "u4r-call spread-t",
+          "type": "truefalse",
+          "termId": "call spread",
+          "termIds": [
+            "call spread"
+          ],
+          "stem": "call spread 就是 看跌价差。",
+          "answer": false,
+          "why": "call spread 是「看涨价差」，不是「看跌价差」。"
+        },
+        {
+          "id": "u4r-put spread-t",
+          "type": "truefalse",
+          "termId": "put spread",
+          "termIds": [
+            "put spread"
+          ],
+          "stem": "put spread：看跌价差",
+          "answer": true,
+          "why": "put spread 确实是「看跌价差」。"
+        },
+        {
+          "id": "u4r-open interest-t",
+          "type": "truefalse",
+          "termId": "open interest",
+          "termIds": [
+            "open interest"
+          ],
+          "stem": "open interest 就是 成交量。",
+          "answer": false,
+          "why": "open interest 是「未平仓量」，不是「成交量」。"
+        },
+        {
+          "id": "u4r-volume-t",
+          "type": "truefalse",
+          "termId": "volume",
+          "termIds": [
+            "volume"
+          ],
+          "stem": "volume：成交量",
+          "answer": true,
+          "why": "volume 确实是「成交量」。"
+        },
+        {
+          "id": "u4r-american-style option-t",
+          "type": "truefalse",
+          "termId": "american-style option",
+          "termIds": [
+            "american-style option"
+          ],
+          "stem": "american-style option 就是 欧式期权。",
+          "answer": false,
+          "why": "american-style option 是「美式期权」，不是「欧式期权」。"
+        },
+        {
+          "id": "u4r-european-style option-t",
+          "type": "truefalse",
+          "termId": "european-style option",
+          "termIds": [
+            "european-style option"
+          ],
+          "stem": "european-style option：欧式期权",
+          "answer": true,
+          "why": "european-style option 确实是「欧式期权」。"
+        },
+        {
+          "id": "u4r-match",
+          "type": "match",
+          "termIds": [
+            "option chain",
+            "covered call",
+            "protective put",
+            "call spread",
+            "put spread",
+            "open interest",
+            "volume",
+            "american-style option",
+            "european-style option"
+          ],
+          "pairs": [
+            {
+              "id": "option chain",
+              "left": "option chain",
+              "right": "期权链"
+            },
+            {
+              "id": "covered call",
+              "left": "covered call",
+              "right": "备兑开仓"
+            },
+            {
+              "id": "protective put",
+              "left": "protective put",
+              "right": "保护性看跌"
+            },
+            {
+              "id": "call spread",
+              "left": "call spread",
+              "right": "看涨价差"
+            },
+            {
+              "id": "put spread",
+              "left": "put spread",
+              "right": "看跌价差"
+            },
+            {
+              "id": "open interest",
+              "left": "open interest",
+              "right": "未平仓量"
+            },
+            {
+              "id": "volume",
+              "left": "volume",
+              "right": "成交量"
+            },
+            {
+              "id": "american-style option",
+              "left": "american-style option",
+              "right": "美式期权"
+            },
+            {
+              "id": "european-style option",
+              "left": "european-style option",
+              "right": "欧式期权"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u4r-listen",
+          "type": "listen",
+          "termId": "option chain",
+          "termIds": [
+            "option chain"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "option chain",
+              "art": "option chain"
+            },
+            {
+              "text": "covered call",
+              "art": "covered call"
+            },
+            {
+              "text": "protective put",
+              "art": "protective put"
+            },
+            {
+              "text": "call spread",
+              "art": "call spread"
+            }
+          ],
+          "answer": 0,
+          "why": "option chain：把同一标的全部行权价、到期日的看涨看跌报价排成一张表，含权利金、成交量、未平仓量和隐含波动率等列。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "t7-sec-options-bulletin",
+      "title": "An Introduction to Options – Investor Bulletin",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-finra-options",
+      "title": "Options",
+      "publisher": "FINRA",
+      "url": "https://www.finra.org/investors/investing/investment-products/options",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-oic-terms",
+      "title": "Options Terms You Need to Know / Options Pricing / Basics FAQ",
+      "publisher": "The Options Industry Council (OCC)",
+      "url": "https://www.optionseducation.org/optionsprofessionals/articles/options-terms-you-need-to-know",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-cboe-glossary",
+      "title": "Options Trading Glossary (Options Institute)",
+      "publisher": "Cboe Global Markets / Cboe Options Institute",
+      "url": "https://www.cboe.com/optionsinstitute/glossary",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-sifma-primer",
+      "title": "SIFMA Insights Primer: Options (terminology section)",
+      "publisher": "SIFMA",
+      "url": "https://www.sifma.org/wp-content/uploads/2024/09/SIFMA-Insights-Primer_Options_FINAL.pdf",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "t7-chain-iv",
+      "title": "Trading Options Using the Option Chain / September Office Hours FAQs",
+      "publisher": "Interactive Brokers / The Options Industry Council",
+      "url": "https://www.interactivebrokers.com/campus/trading-lessons/trading-options-using-the-option-chain/",
+      "accessedAt": "2026-12-01",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    }
+  ]
+}

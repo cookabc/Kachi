@@ -936,6 +936,213 @@
         "en-US": "Samantha (English (US))",
         "en-GB": "Daniel (English (UK))"
       }
+    },
+    "call option": {
+      "us": "/audio/call-option-us.mp3",
+      "gb": "/audio/call-option-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "put option": {
+      "us": "/audio/put-option-us.mp3",
+      "gb": "/audio/put-option-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "strike price": {
+      "us": "/audio/strike-price-us.mp3",
+      "gb": "/audio/strike-price-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "spot price": {
+      "us": "/audio/spot-price-us.mp3",
+      "gb": "/audio/spot-price-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "expiration date": {
+      "us": "/audio/expiration-date-us.mp3",
+      "gb": "/audio/expiration-date-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "exercise": {
+      "us": "/audio/exercise-us.mp3",
+      "gb": "/audio/exercise-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "assignment": {
+      "us": "/audio/assignment-us.mp3",
+      "gb": "/audio/assignment-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "in the money": {
+      "us": "/audio/in-the-money-us.mp3",
+      "gb": "/audio/in-the-money-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "out of the money": {
+      "us": "/audio/out-of-the-money-us.mp3",
+      "gb": "/audio/out-of-the-money-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "intrinsic value": {
+      "us": "/audio/intrinsic-value-us.mp3",
+      "gb": "/audio/intrinsic-value-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "time value": {
+      "us": "/audio/time-value-us.mp3",
+      "gb": "/audio/time-value-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "implied volatility": {
+      "us": "/audio/implied-volatility-us.mp3",
+      "gb": "/audio/implied-volatility-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "realized volatility": {
+      "us": "/audio/realized-volatility-us.mp3",
+      "gb": "/audio/realized-volatility-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "option premium": {
+      "us": "/audio/option-premium-us.mp3",
+      "gb": "/audio/option-premium-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "option chain": {
+      "us": "/audio/option-chain-us.mp3",
+      "gb": "/audio/option-chain-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "covered call": {
+      "us": "/audio/covered-call-us.mp3",
+      "gb": "/audio/covered-call-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "protective put": {
+      "us": "/audio/protective-put-us.mp3",
+      "gb": "/audio/protective-put-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "call spread": {
+      "us": "/audio/call-spread-us.mp3",
+      "gb": "/audio/call-spread-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "put spread": {
+      "us": "/audio/put-spread-us.mp3",
+      "gb": "/audio/put-spread-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "open interest": {
+      "us": "/audio/open-interest-us.mp3",
+      "gb": "/audio/open-interest-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "volume": {
+      "us": "/audio/volume-us.mp3",
+      "gb": "/audio/volume-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "american-style option": {
+      "us": "/audio/american-style-option-us.mp3",
+      "gb": "/audio/american-style-option-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "european-style option": {
+      "us": "/audio/european-style-option-us.mp3",
+      "gb": "/audio/european-style-option-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
     }
   }
 }

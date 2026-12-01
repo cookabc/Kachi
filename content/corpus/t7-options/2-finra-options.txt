@@ -1,0 +1,17 @@
+Options (glossary entry)
+Publisher: FINRA
+Accessed: 2026-12-01
+Source URL: https://www.finra.org/investors/investing/investment-products/options
+Short verbatim excerpt (terminology evidence only):
+
+Options come in two types: call options and put options. Call options give the holder the right to buy the underlying asset, or the value of the underlying asset, in the case of index options.
+
+With put options, the holder obtains the right to sell a stock, and the seller takes on the obligation to buy the stock. If the contract is assigned, the seller of a put option must buy the underlying asset at the strike price.
+
+An options contract's expiration date is the last day that a contract is valid. Before this date, the holder of an options contract can choose to exercise the option (in the case of American-style contracts), trade the contract to close the position or let the contract expire worthless.
+
+Generally, standardized equity options that are in-the-money—meaning the market price of the underlying security is above the strike price of a call option or below the strike price of a put—will automatically be exercised at expiration.
+
+Options have a strike price, the specific price at which the contract may be exercised, and an expiration date, the date by which the purchaser (holder) of the contract must exercise the contract should they wish to do so.
+
+Strike Price (Exercise Price) The strike price, or exercise price, is the price per share at which the underlying security may be purchased (in the case of a call) or sold (in the case of a put) by the option holder upon exercise of the contract.
