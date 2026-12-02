@@ -22,6 +22,7 @@ const TIERS = [
 ] as const;
 
 const KICKER_SIZE = 30;
+const KICKER_LH = KICKER_SIZE * 1.2;
 const TERM_LH = 1.15;
 const TEXT_LH = 1.4;
 
@@ -58,8 +59,10 @@ export interface PairCardInput {
   kicker: string;
   termA: string;
   forkA: string;
+  shortForkA?: string;
   termB: string;
   forkB: string;
+  shortForkB?: string;
   example: string;
   artA?: string;
   artB?: string;
@@ -247,9 +250,9 @@ function latinUpper(text: string): string {
 const ASCENT = 0.8;
 const DESCENT = 0.25;
 
-export function layoutPairCard(input: PairCardInput): PairCardLayout | null {
+function layoutCardText(input: PairCardInput): PairCardLayout | null {
   const kickerLines = wrapText(latinUpper(input.kicker), KICKER_SIZE, TEXT_MEASURE);
-  if (kickerLines?.length !== 1) return null;
+  if (!kickerLines?.length || kickerLines.length > 2) return null;
   const budget = CONTENT_BOTTOM - CONTENT_TOP - FOOTER_RESERVE;
   for (let tier = 0; tier < TIERS.length; tier++) {
     const sizes = TIERS[tier];
@@ -264,7 +267,8 @@ export function layoutPairCard(input: PairCardInput): PairCardLayout | null {
     const forkLh = sizes.fork * TEXT_LH;
     const exampleLh = sizes.example * TEXT_LH;
     const kickerBase = KICKER_SIZE * ASCENT;
-    const termABase = kickerBase + KICKER_SIZE * DESCENT + 22 + sizes.term * ASCENT;
+    const termABase =
+      kickerBase + (kickerLines.length - 1) * KICKER_LH + KICKER_SIZE * DESCENT + 22 + sizes.term * ASCENT;
     const forkABase =
       termABase + (termA.length - 1) * termLh + sizes.term * DESCENT + 10 + sizes.fork * ASCENT;
     const duelY = forkABase + (forkA.length - 1) * forkLh + sizes.fork * DESCENT + 18 + DUEL_ZONE / 2;
@@ -291,7 +295,7 @@ export function layoutPairCard(input: PairCardInput): PairCardLayout | null {
     return {
       tier,
       sizes: { ...sizes },
-      kicker: block(kickerLines, KICKER_SIZE, KICKER_SIZE * 1.2, kickerBase),
+      kicker: block(kickerLines, KICKER_SIZE, KICKER_LH, kickerBase),
       termA: block(termA, sizes.term, termLh, termABase),
       forkA: block(forkA, sizes.fork, forkLh, forkABase),
       termB: block(termB, sizes.term, termLh, termBBase),
@@ -304,6 +308,16 @@ export function layoutPairCard(input: PairCardInput): PairCardLayout | null {
     };
   }
   return null;
+}
+
+export function layoutPairCard(input: PairCardInput): PairCardLayout | null {
+  const layout = layoutCardText(input);
+  if (layout || (!input.shortForkA && !input.shortForkB)) return layout;
+  return layoutCardText({
+    ...input,
+    forkA: input.shortForkA ?? input.forkA,
+    forkB: input.shortForkB ?? input.forkB,
+  });
 }
 
 function escapeXml(text: string): string {

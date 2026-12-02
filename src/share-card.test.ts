@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import enCourse from "../content/packs/hedge-or-pledge/en-US/course.json";
 import zhCourse from "../content/packs/hedge-or-pledge/zh-CN/course.json";
+import packRegistry from "../content/packs/index.json";
 import type { Concept, Course } from "./domain";
 import { conceptOf } from "./flow";
 import {
@@ -12,6 +13,7 @@ import {
   type PairCardInput,
   wrapText,
 } from "./share-card";
+import { UI } from "./ui";
 
 const packs: Array<[string, Course]> = [
   ["zh-CN", zhCourse as Course],
@@ -26,15 +28,61 @@ function pairInput(course: Course, concept: Concept, unitLabel: string): PairCar
     kicker: `Kachi · ${unitLabel} ${concept.unit} · ${unit?.title ?? ""}`,
     termA: concept.term,
     forkA: concept.definition,
+    shortForkA: concept.caption,
     termB: sibling.term,
     forkB: sibling.definition,
+    shortForkB: sibling.caption,
     example: concept.example,
     artA: concept.id,
     artB: sibling.id,
   };
 }
 
+it("uses the course captions when full definitions exceed the share card budget", () => {
+  const input = {
+    kicker: "KACHI · Foundations · Stocks and bonds",
+    termA: "stock",
+    forkA: "A long definition on equity and its associated market and company risks. ".repeat(15),
+    shortForkA: "Company ownership.",
+    termB: "bond",
+    forkB: "A debt security with contractual payments.",
+    shortForkB: "Lend to an issuer under agreed repayment terms.",
+    example: "The investor bought a bond.",
+  };
+  expect(layoutPairCard({ ...input, shortForkA: undefined, shortForkB: undefined })).toBeNull();
+  expect(layoutPairCard(input)?.forkA.lines).toEqual(["Company ownership."]);
+  expect(buildPairCardSvg(input)).toContain("Company ownership.");
+});
+
 describe("pair card layout", () => {
+  it("fits all published editions with the card headings used in the app", () => {
+    const editions = import.meta.glob<Course>("../content/packs/*/*/course.json", {
+      eager: true,
+      import: "default",
+    });
+    const published = packRegistry.packs.filter((pack) => pack.status !== "planned");
+    for (const pack of published) {
+      for (const locale of ["en-US", "zh-CN"] as const) {
+        const course = editions[`../content/packs/${pack.id}/${locale}/course.json`];
+        for (const concept of course.concepts) {
+          const unit = course.units.find((item) => item.id === concept.unit);
+          const input = pairInput(course, concept, "");
+          const layout = layoutPairCard({
+            ...input,
+            kicker: UI[locale].share.kicker(pack.level, unit?.title ?? ""),
+          });
+          const label = `${pack.id}/${locale}/${concept.id}`;
+          if (!layout) throw new Error(`${label} does not fit`);
+          const { kicker, termA } = layout;
+          const lastKickerBaseline = kicker.firstBaseline + (kicker.lines.length - 1) * kicker.lineHeight;
+          expect(lastKickerBaseline + kicker.fontSize * 0.25, label).toBeLessThan(
+            termA.firstBaseline - termA.fontSize * 0.8,
+          );
+        }
+      }
+    }
+  });
+
   it.each(packs)("every concept pair in %s fits within the card budget", (locale, course) => {
     const unitLabel = locale === "zh-CN" ? "单元" : "Unit";
     for (const concept of course.concepts) {
