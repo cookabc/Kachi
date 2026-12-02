@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t1-finance-news",
-  "contentVersion": "2026.11.15-t1.3",
+  "contentVersion": "2026.12.02-t1.4",
   "locale": "en-US",
-  "generatedAt": "2026.11.15-t1.3",
+  "generatedAt": "2026.12.02-t1.4",
   "units": [
     {
       "id": 1,
@@ -46,8 +46,8 @@
       "id": "rally",
       "unit": 1,
       "term": "rally",
-      "caption": "Prices get bought up hard after a stretch of falling.",
-      "definition": "A sustained upward move in price after a period of decline.",
+      "caption": "Prices move noticeably higher over a stretch of trading.",
+      "definition": "A noticeable rise in the price of stocks, bonds, or other assets.",
       "example": "Oil prices rallied 4% after the supply cut was announced.",
       "mixUp": "selloff",
       "mixUpWhy": "A rally is buyers pushing prices up; a selloff is sellers pushing them down.",
@@ -56,6 +56,7 @@
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
+      "termZh": "明显上涨",
       "relations": [
         {
           "type": "sibling",
@@ -80,6 +81,7 @@
         "t1-src-forex-weekly",
         "t1-src-headlines-172"
       ],
+      "termZh": "抛售",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -88,16 +90,17 @@
       "id": "slump",
       "unit": 1,
       "term": "slump",
-      "caption": "A heavy fall, and it does not stop at one day.",
-      "definition": "A large decline in price or volume that usually persists.",
+      "caption": "A steep drop or the weak stretch that follows.",
+      "definition": "A steep decline in price or volume, or the period of weakness that follows.",
       "example": "India's 10-year bond fell for the 10th straight week in a record slump.",
       "mixUp": "rebound",
-      "mixUpWhy": "A slump keeps going down; a rebound bounces back up.",
+      "mixUpWhy": "A slump is a steep drop or a period of weakness. A rebound is a recovery after a drop.",
       "mixUpType": "opposite",
       "sourceIds": [
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
+      "termZh": "暴跌、低迷",
       "relations": [
         {
           "type": "sibling",
@@ -111,15 +114,16 @@
       "id": "rebound",
       "unit": 1,
       "term": "rebound",
-      "caption": "Prices bounce back up after hitting a bottom.",
-      "definition": "A recovery in price after a decline, usually short-lived.",
+      "caption": "Prices fall first, then regain some lost ground.",
+      "definition": "A price recovery after a decline that can erase part or all of the loss.",
       "example": "AI stocks rebounded after a bruising selloff.",
       "mixUp": "slump",
-      "mixUpWhy": "A rebound comes after a fall; a slump is still falling.",
+      "mixUpWhy": "A rebound emphasizes the recovery after a fall. A slump describes the steep decline or the depressed period that follows.",
       "mixUpType": "opposite",
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "回升、反弹",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -138,6 +142,7 @@
         "t1-src-banks-2026",
         "t1-src-headlines-172"
       ],
+      "termZh": "溃败式下跌",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -146,15 +151,16 @@
       "id": "profit-taking",
       "unit": 1,
       "term": "profit-taking",
-      "caption": "Winners start selling, so the price cools off.",
-      "definition": "Selling a position that is in profit, pulling the price down from a high.",
+      "caption": "Investors sell after a gain to turn paper profits into realized gains.",
+      "definition": "Selling a profitable position to realize the gain. A wave of such sales can push prices lower.",
       "example": "Copper hit a two-week low on profit-taking as supply concerns eased.",
       "mixUp": "selloff",
-      "mixUpWhy": "Profit-taking is voluntary cashing out; a selloff is panic or forced selling.",
-      "mixUpType": "opposite",
+      "mixUpWhy": "Profit-taking describes the seller's motive. A selloff describes heavy selling and falling prices. Profit-taking can contribute to a selloff.",
+      "mixUpType": "coexist",
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "获利了结",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -176,6 +182,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "供给",
       "relations": [
         {
           "type": "sibling",
@@ -203,6 +210,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "需求",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -222,6 +230,7 @@
         "t1-src-refining",
         "t1-src-aramco-q2"
       ],
+      "termZh": "产能",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -241,6 +250,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "产量",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -259,6 +269,7 @@
         "t1-src-results-roundup",
         "t1-src-aramco-q2"
       ],
+      "termZh": "库存",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -276,6 +287,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "过剩、顺差",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -293,6 +305,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "赤字、缺口",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -302,7 +315,7 @@
       "unit": 3,
       "term": "earnings",
       "caption": "The money a company actually made, usually per quarter.",
-      "definition": "Net profit after costs over a period, typically reported quarterly.",
+      "definition": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
       "example": "BHP posted better-than-expected annual earnings.",
       "mixUp": "revenue",
       "mixUpWhy": "Earnings are what is left after costs; revenue is the top line before costs.",
@@ -314,6 +327,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "盈利、业绩",
       "relations": [
         {
           "type": "sibling",
@@ -328,7 +342,7 @@
       "unit": 3,
       "term": "revenue",
       "caption": "Money taken in from sales, before any costs.",
-      "definition": "Total income from selling goods or services, before deducting costs.",
+      "definition": "Income a company earns from selling goods or services before deducting operating costs.",
       "example": "Randstad revenue exceeded expectations as labour markets improved.",
       "mixUp": "earnings",
       "mixUpWhy": "Revenue is the gross take; earnings are what survives the costs.",
@@ -336,6 +350,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "营收",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -358,6 +373,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "利润",
       "relations": [
         {
           "type": "prereq",
@@ -388,6 +404,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "利润率",
       "relations": [
         {
           "type": "prereq",
@@ -402,7 +419,7 @@
       "unit": 3,
       "term": "dividend",
       "caption": "A slice of profit paid out to shareholders.",
-      "definition": "A cash or stock distribution paid to shareholders out of profit.",
+      "definition": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
       "example": "BHP declared a final dividend of 99 cents per share.",
       "mixUp": "earnings",
       "mixUpWhy": "Earnings are what the company made; a dividend is the slice handed to shareholders.",
@@ -412,6 +429,7 @@
         "t1-src-bhp-fy26",
         "t1-src-headlines-172"
       ],
+      "termZh": "股息",
       "relations": [
         {
           "type": "prereq",
@@ -426,7 +444,7 @@
       "unit": 4,
       "term": "guidance",
       "caption": "The company's own official expectation, not a result.",
-      "definition": "Management's official expectation for future performance.",
+      "definition": "Management’s publicly communicated outlook for future company performance.",
       "example": "Santos trimmed the upper end of its production guidance.",
       "mixUp": "forecast",
       "mixUpWhy": "Guidance is the company's own official number; a forecast can come from anyone about anything.",
@@ -435,6 +453,7 @@
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
+      "termZh": "业绩指引",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -454,6 +473,7 @@
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
+      "termZh": "预测",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -463,7 +483,7 @@
       "unit": 4,
       "term": "consensus",
       "caption": "Many analysts' forecasts averaged into one number.",
-      "definition": "The average of analysts' estimates, used as the bar for beating or missing.",
+      "definition": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
       "example": "BHP surpassed the consensus estimate of $12.66 billion.",
       "mixUp": "estimate",
       "mixUpWhy": "Consensus is everyone blended together; an estimate is one person's number.",
@@ -472,6 +492,7 @@
         "t1-src-bhp-fy26",
         "t1-src-headlines-172"
       ],
+      "termZh": "市场一致预期",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -491,6 +512,7 @@
         "t1-src-bhp-fy26",
         "t1-src-headlines-172"
       ],
+      "termZh": "预估、估计值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -500,7 +522,7 @@
       "unit": 4,
       "term": "bond",
       "caption": "An IOU: you lend, they pay interest, you get principal back.",
-      "definition": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+      "definition": "A debt security with contractual payments and default and price risk.",
       "example": "Bond yields and prices move in opposite directions.",
       "mixUp": "yield",
       "mixUpWhy": "A bond is the certificate; yield is the return it pays at the price you bought it.",
@@ -511,6 +533,7 @@
         "t1-src-india-bonds",
         "t1-src-headlines-172"
       ],
+      "termZh": "债券",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -520,7 +543,7 @@
       "unit": 4,
       "term": "yield",
       "caption": "What an investment pays you each year, at your purchase price.",
-      "definition": "Investment return relative to price paid; bond yields rise when prices fall.",
+      "definition": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity.",
       "example": "The benchmark yield settled at 7.4427%.",
       "mixUp": "bond",
       "mixUpWhy": "Yield is a return rate; a bond is the instrument. Prices fall, yields rise.",
@@ -530,6 +553,7 @@
         "t1-src-india-bonds",
         "t1-src-headlines-172"
       ],
+      "termZh": "收益率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -539,7 +563,7 @@
       "unit": 5,
       "term": "inflation",
       "caption": "The same money buys less than it used to.",
-      "definition": "A sustained rise in the general price level, eroding purchasing power.",
+      "definition": "A sustained rise in the general price level that reduces the purchasing power of money.",
       "example": "September consumer inflation quickened to 5.54%.",
       "mixUp": "interest rate",
       "mixUpWhy": "Inflation is the problem itself — prices climbing; the interest rate is the tool used against it.",
@@ -550,6 +574,7 @@
         "t1-src-india-bonds",
         "t1-src-headlines-172"
       ],
+      "termZh": "通胀",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -559,7 +584,7 @@
       "unit": 5,
       "term": "interest rate",
       "caption": "The price of borrowing, and the central bank's main tool.",
-      "definition": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+      "definition": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
       "example": "All three central banks are expected to leave rates unchanged.",
       "mixUp": "yield",
       "mixUpWhy": "An interest rate is the price of borrowing; a yield is what you earn by holding an investment.",
@@ -568,6 +593,7 @@
         "t1-src-banks-2026",
         "t1-src-headlines-172"
       ],
+      "termZh": "利率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -586,6 +612,7 @@
         "t1-src-forex-weekly",
         "t1-src-headlines-172"
       ],
+      "termZh": "加息",
       "relations": [
         {
           "type": "prereq",
@@ -608,6 +635,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "降息",
       "relations": [
         {
           "type": "prereq",
@@ -633,6 +661,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "央行",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -642,7 +671,7 @@
       "unit": 5,
       "term": "currency",
       "caption": "The money a country or region circulates.",
-      "definition": "The means of payment issued and enforced by a government.",
+      "definition": "Money in general use in a country or region, such as the US dollar or euro.",
       "example": "The rupiah fell to a three-month low as Asian currencies struggled.",
       "mixUp": "exchange rate",
       "mixUpWhy": "Currency is the money itself; the exchange rate is the ratio between two of them.",
@@ -651,6 +680,7 @@
         "t1-src-aramco-q2",
         "t1-src-headlines-172"
       ],
+      "termZh": "货币",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -668,6 +698,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "汇率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -685,6 +716,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "贬值",
       "relations": [
         {
           "type": "prereq",
@@ -707,6 +739,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "升值",
       "relations": [
         {
           "type": "prereq",
@@ -720,8 +753,8 @@
       "id": "market cap",
       "unit": 6,
       "term": "market cap",
-      "caption": "What the whole company is worth on the stock market.",
-      "definition": "Share price multiplied by shares outstanding — the market's total price for the company.",
+      "caption": "The total market value of a company’s outstanding shares.",
+      "definition": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
       "example": "Its market cap makes it the largest listed mining company.",
       "mixUp": "valuation",
       "mixUpWhy": "Market cap is the price the market sets; valuation is the judgment of what it should be worth.",
@@ -729,6 +762,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "市值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -738,7 +772,7 @@
       "unit": 6,
       "term": "valuation",
       "caption": "What something is judged to be worth.",
-      "definition": "An assessment or calculation of an asset's or company's intrinsic worth.",
+      "definition": "An estimate of the value of an asset or a company, or the process of making that estimate.",
       "example": "Analysts flagged stretched valuations in the energy sector.",
       "mixUp": "market cap",
       "mixUpWhy": "Valuation is a judgement of worth; market cap is the total price the market currently assigns.",
@@ -748,6 +782,7 @@
         "t1-src-results-roundup",
         "t1-src-aramco-q2"
       ],
+      "termZh": "估值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -757,7 +792,7 @@
       "unit": 6,
       "term": "P/E",
       "caption": "The share price as a multiple of yearly profit per share.",
-      "definition": "Share price divided by earnings per share — what investors pay per dollar of profit.",
+      "definition": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
       "example": "Its P/E ratio is well above the sector average.",
       "mixUp": "market cap",
       "mixUpWhy": "P/E is a multiple tied to profit; market cap is a total tied to share count.",
@@ -765,6 +800,7 @@
       "sourceIds": [
         "t1-src-aramco-q2"
       ],
+      "termZh": "市盈率",
       "relations": [
         {
           "type": "prereq",
@@ -789,6 +825,7 @@
         "t1-src-india-bonds",
         "t1-src-headlines-172"
       ],
+      "termZh": "指数",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -806,6 +843,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "蓝筹股",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -815,7 +853,7 @@
       "unit": 7,
       "term": "auction",
       "caption": "Governments and companies sell bonds by competitive bidding.",
-      "definition": "A process of issuing or selling assets through competitive bids.",
+      "definition": "A sale or issuance conducted through competitive bidding.",
       "example": "Vietnam raised $371 million in a government bond auction.",
       "mixUp": "issuance",
       "mixUpWhy": "An auction is the bidding process; issuance is the act of bringing the securities out.",
@@ -823,6 +861,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "拍卖（发行）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -840,6 +879,7 @@
       "sourceIds": [
         "t1-src-headlines-172"
       ],
+      "termZh": "发行（量）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -858,6 +898,7 @@
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
+      "termZh": "关税",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -867,7 +908,7 @@
       "unit": 7,
       "term": "volatility",
       "caption": "How violently the price swings, up or down.",
-      "definition": "The magnitude and frequency of price swings over a period.",
+      "definition": "How much returns fluctuate, often measured by their standard deviation.",
       "example": "Greater foreign-exchange volatility is beginning to affect asset quality.",
       "mixUp": "selloff",
       "mixUpWhy": "Volatility is how much price swings either way; a selloff is a one-way fall.",
@@ -876,6 +917,7 @@
         "t1-src-banks-2026",
         "t1-src-headlines-172"
       ],
+      "termZh": "波动率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -899,7 +941,7 @@
           "stem": "What does rally mean?",
           "options": [
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
@@ -907,11 +949,11 @@
               "art": "selloff"
             },
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             },
             {
-              "text": "A recovery in price after a decline, usually short-lived.",
+              "text": "A price recovery after a decline that can erase part or all of the loss.",
               "art": "rebound"
             }
           ],
@@ -932,15 +974,15 @@
               "art": "selloff"
             },
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             },
             {
-              "text": "A recovery in price after a decline, usually short-lived.",
+              "text": "A price recovery after a decline that can erase part or all of the loss.",
               "art": "rebound"
             }
           ],
@@ -957,15 +999,15 @@
           "stem": "What does slump mean?",
           "options": [
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             },
             {
-              "text": "A recovery in price after a decline, usually short-lived.",
+              "text": "A price recovery after a decline that can erase part or all of the loss.",
               "art": "rebound"
             },
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
@@ -974,7 +1016,7 @@
             }
           ],
           "answer": 0,
-          "why": "A slump keeps going down; a rebound bounces back up."
+          "why": "A slump is a steep drop or a period of weakness. A rebound is a recovery after a drop."
         },
         {
           "id": "u1l1-rally-s",
@@ -983,7 +1025,7 @@
           "termIds": [
             "rally"
           ],
-          "story": "Prices get bought up hard after a stretch of falling.",
+          "story": "Prices move noticeably higher over a stretch of trading.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1004,7 +1046,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         },
         {
           "id": "u1l1-selloff-s",
@@ -1043,7 +1085,7 @@
           "termIds": [
             "slump"
           ],
-          "story": "A heavy fall, and it does not stop at one day.",
+          "story": "A steep drop or the weak stretch that follows.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1064,7 +1106,7 @@
             }
           ],
           "answer": 0,
-          "why": "slump: A large decline in price or volume that usually persists."
+          "why": "slump: A steep decline in price or volume, or the period of weakness that follows."
         },
         {
           "id": "u1l1-rally-t",
@@ -1073,9 +1115,9 @@
           "termIds": [
             "rally"
           ],
-          "stem": "rally means: Prices get bought up hard after a stretch of falling.",
+          "stem": "rally means: Prices move noticeably higher over a stretch of trading.",
           "answer": true,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         },
         {
           "id": "u1l1-selloff-t",
@@ -1084,7 +1126,7 @@
           "termIds": [
             "selloff"
           ],
-          "stem": "selloff means: Prices get bought up hard after a stretch of falling.",
+          "stem": "selloff means: Prices move noticeably higher over a stretch of trading.",
           "answer": false,
           "why": "A selloff drives prices down; a rally drives them up."
         },
@@ -1095,9 +1137,9 @@
           "termIds": [
             "slump"
           ],
-          "stem": "slump means: A heavy fall, and it does not stop at one day.",
+          "stem": "slump means: A steep drop or the weak stretch that follows.",
           "answer": true,
-          "why": "slump: A large decline in price or volume that usually persists."
+          "why": "slump: A steep decline in price or volume, or the period of weakness that follows."
         },
         {
           "id": "u1l1-rally-f",
@@ -1146,7 +1188,7 @@
             "selloff"
           ],
           "answer": "slump",
-          "why": "A slump keeps going down; a rebound bounces back up."
+          "why": "A slump is a steep drop or a period of weakness. A rebound is a recovery after a drop."
         },
         {
           "id": "u1l1-match",
@@ -1160,7 +1202,7 @@
             {
               "id": "rally",
               "left": "rally",
-              "right": "Prices get bought up hard after a stretch of falling."
+              "right": "Prices move noticeably higher over a stretch of trading."
             },
             {
               "id": "selloff",
@@ -1170,7 +1212,7 @@
             {
               "id": "slump",
               "left": "slump",
-              "right": "A heavy fall, and it does not stop at one day."
+              "right": "A steep drop or the weak stretch that follows."
             }
           ],
           "why": "Match each term to what it means."
@@ -1198,7 +1240,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         }
       ]
     },
@@ -1219,15 +1261,15 @@
           "stem": "What does rebound mean?",
           "options": [
             {
-              "text": "A recovery in price after a decline, usually short-lived.",
+              "text": "A price recovery after a decline that can erase part or all of the loss.",
               "art": "rebound"
             },
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             },
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
@@ -1236,7 +1278,7 @@
             }
           ],
           "answer": 0,
-          "why": "A rebound comes after a fall; a slump is still falling."
+          "why": "A rebound emphasizes the recovery after a fall. A slump describes the steep decline or the depressed period that follows."
         },
         {
           "id": "u1l2-rout-m",
@@ -1256,11 +1298,11 @@
               "art": "selloff"
             },
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             }
           ],
@@ -1277,7 +1319,7 @@
           "stem": "What does profit-taking mean?",
           "options": [
             {
-              "text": "Selling a position that is in profit, pulling the price down from a high.",
+              "text": "Selling a profitable position to realize the gain. A wave of such sales can push prices lower.",
               "art": "profit-taking"
             },
             {
@@ -1285,16 +1327,16 @@
               "art": "selloff"
             },
             {
-              "text": "A sustained upward move in price after a period of decline.",
+              "text": "A noticeable rise in the price of stocks, bonds, or other assets.",
               "art": "rally"
             },
             {
-              "text": "A large decline in price or volume that usually persists.",
+              "text": "A steep decline in price or volume, or the period of weakness that follows.",
               "art": "slump"
             }
           ],
           "answer": 0,
-          "why": "Profit-taking is voluntary cashing out; a selloff is panic or forced selling."
+          "why": "Profit-taking describes the seller's motive. A selloff describes heavy selling and falling prices. Profit-taking can contribute to a selloff."
         },
         {
           "id": "u1l2-rebound-s",
@@ -1303,7 +1345,7 @@
           "termIds": [
             "rebound"
           ],
-          "story": "Prices bounce back up after hitting a bottom.",
+          "story": "Prices fall first, then regain some lost ground.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1324,7 +1366,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound: A recovery in price after a decline, usually short-lived."
+          "why": "rebound: A price recovery after a decline that can erase part or all of the loss."
         },
         {
           "id": "u1l2-rout-s",
@@ -1363,7 +1405,7 @@
           "termIds": [
             "profit-taking"
           ],
-          "story": "Winners start selling, so the price cools off.",
+          "story": "Investors sell after a gain to turn paper profits into realized gains.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1384,7 +1426,7 @@
             }
           ],
           "answer": 0,
-          "why": "profit-taking: Selling a position that is in profit, pulling the price down from a high."
+          "why": "profit-taking: Selling a profitable position to realize the gain. A wave of such sales can push prices lower."
         },
         {
           "id": "u1l2-rebound-t",
@@ -1393,9 +1435,9 @@
           "termIds": [
             "rebound"
           ],
-          "stem": "rebound means: Prices bounce back up after hitting a bottom.",
+          "stem": "rebound means: Prices fall first, then regain some lost ground.",
           "answer": true,
-          "why": "rebound: A recovery in price after a decline, usually short-lived."
+          "why": "rebound: A price recovery after a decline that can erase part or all of the loss."
         },
         {
           "id": "u1l2-rout-t",
@@ -1415,9 +1457,9 @@
           "termIds": [
             "profit-taking"
           ],
-          "stem": "profit-taking means: Winners start selling, so the price cools off.",
+          "stem": "profit-taking means: Investors sell after a gain to turn paper profits into realized gains.",
           "answer": true,
-          "why": "profit-taking: Selling a position that is in profit, pulling the price down from a high."
+          "why": "profit-taking: Selling a profitable position to realize the gain. A wave of such sales can push prices lower."
         },
         {
           "id": "u1l2-rebound-f",
@@ -1434,7 +1476,7 @@
             "profit-taking"
           ],
           "answer": "rebound",
-          "why": "A rebound comes after a fall; a slump is still falling."
+          "why": "A rebound emphasizes the recovery after a fall. A slump describes the steep decline or the depressed period that follows."
         },
         {
           "id": "u1l2-rout-f",
@@ -1468,7 +1510,7 @@
             "rout"
           ],
           "answer": "profit-taking",
-          "why": "Profit-taking is voluntary cashing out; a selloff is panic or forced selling."
+          "why": "Profit-taking describes the seller's motive. A selloff describes heavy selling and falling prices. Profit-taking can contribute to a selloff."
         },
         {
           "id": "u1l2-match",
@@ -1482,7 +1524,7 @@
             {
               "id": "rebound",
               "left": "rebound",
-              "right": "Prices bounce back up after hitting a bottom."
+              "right": "Prices fall first, then regain some lost ground."
             },
             {
               "id": "rout",
@@ -1492,7 +1534,7 @@
             {
               "id": "profit-taking",
               "left": "profit-taking",
-              "right": "Winners start selling, so the price cools off."
+              "right": "Investors sell after a gain to turn paper profits into realized gains."
             }
           ],
           "why": "Match each term to what it means."
@@ -1520,7 +1562,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound: A recovery in price after a decline, usually short-lived."
+          "why": "rebound: A price recovery after a decline that can erase part or all of the loss."
         }
       ]
     },
@@ -1538,7 +1580,7 @@
             "rally",
             "selloff"
           ],
-          "story": "Oil prices staged a sharp ____ after three days of heavy selling, recovering 4%.",
+          "story": "Oil prices extended their ____ into a third day, adding 4% after a surprise production cut.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -1551,7 +1593,7 @@
             }
           ],
           "answer": 0,
-          "why": "“recovering 4%” is the bounce after a fall: a rally pushes prices up, a selloff slams them down."
+          "why": "“Adding 4%” means prices rose for a third day, extending the rally. A selloff would bring prices down."
         },
         {
           "id": "u1r-h-selloff-rally",
@@ -1573,7 +1615,7 @@
             }
           ],
           "answer": 0,
-          "why": "Yields at a decade high mean prices are falling: a selloff pushes prices down, a rally pushes yields down."
+          "why": "In this headline, government bond prices fell and drove yields higher, so the blank is selloff. A rally would lift bond prices."
         },
         {
           "id": "u1r-h-slump-rebound",
@@ -1595,7 +1637,7 @@
             }
           ],
           "answer": 0,
-          "why": "“Extended into a fourth week” means the decline continues: a slump keeps going down, a rebound bounces back."
+          "why": "“Extended into a fourth week” and weakening demand point to a prolonged slump. A rebound would require a recovery after the drop."
         },
         {
           "id": "u1r-h-rebound-slump",
@@ -1617,7 +1659,7 @@
             }
           ],
           "answer": 0,
-          "why": "“Clawing back losses” is recovery: a rebound bounces up, a slump deepens the loss."
+          "why": "“Clawing back part of Monday’s losses” describes a rebound after the previous session’s decline. A slump is a steep decline or a period of weakness."
         },
         {
           "id": "u1r-h-rout-selloff",
@@ -1648,7 +1690,7 @@
           "termIds": [
             "rally"
           ],
-          "story": "Prices get bought up hard after a stretch of falling.",
+          "story": "Prices move noticeably higher over a stretch of trading.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1669,7 +1711,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         },
         {
           "id": "u1r-selloff-s",
@@ -1708,7 +1750,7 @@
           "termIds": [
             "slump"
           ],
-          "story": "A heavy fall, and it does not stop at one day.",
+          "story": "A steep drop or the weak stretch that follows.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1729,7 +1771,7 @@
             }
           ],
           "answer": 0,
-          "why": "slump: A large decline in price or volume that usually persists."
+          "why": "slump: A steep decline in price or volume, or the period of weakness that follows."
         },
         {
           "id": "u1r-rebound-s",
@@ -1738,7 +1780,7 @@
           "termIds": [
             "rebound"
           ],
-          "story": "Prices bounce back up after hitting a bottom.",
+          "story": "Prices fall first, then regain some lost ground.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1759,7 +1801,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound: A recovery in price after a decline, usually short-lived."
+          "why": "rebound: A price recovery after a decline that can erase part or all of the loss."
         },
         {
           "id": "u1r-rout-s",
@@ -1798,7 +1840,7 @@
           "termIds": [
             "profit-taking"
           ],
-          "story": "Winners start selling, so the price cools off.",
+          "story": "Investors sell after a gain to turn paper profits into realized gains.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1819,7 +1861,7 @@
             }
           ],
           "answer": 0,
-          "why": "profit-taking: Selling a position that is in profit, pulling the price down from a high."
+          "why": "profit-taking: Selling a profitable position to realize the gain. A wave of such sales can push prices lower."
         },
         {
           "id": "u1r-rally-t",
@@ -1828,9 +1870,9 @@
           "termIds": [
             "rally"
           ],
-          "stem": "rally means: Prices get bought up hard after a stretch of falling.",
+          "stem": "rally means: Prices move noticeably higher over a stretch of trading.",
           "answer": true,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         },
         {
           "id": "u1r-selloff-t",
@@ -1839,7 +1881,7 @@
           "termIds": [
             "selloff"
           ],
-          "stem": "selloff means: Prices get bought up hard after a stretch of falling.",
+          "stem": "selloff means: Prices move noticeably higher over a stretch of trading.",
           "answer": false,
           "why": "A selloff drives prices down; a rally drives them up."
         },
@@ -1850,9 +1892,9 @@
           "termIds": [
             "slump"
           ],
-          "stem": "slump means: A heavy fall, and it does not stop at one day.",
+          "stem": "slump means: A steep drop or the weak stretch that follows.",
           "answer": true,
-          "why": "slump: A large decline in price or volume that usually persists."
+          "why": "slump: A steep decline in price or volume, or the period of weakness that follows."
         },
         {
           "id": "u1r-rebound-t",
@@ -1861,9 +1903,9 @@
           "termIds": [
             "rebound"
           ],
-          "stem": "rebound means: A heavy fall, and it does not stop at one day.",
+          "stem": "rebound means: A steep drop or the weak stretch that follows.",
           "answer": false,
-          "why": "A rebound comes after a fall; a slump is still falling."
+          "why": "A rebound emphasizes the recovery after a fall. A slump describes the steep decline or the depressed period that follows."
         },
         {
           "id": "u1r-rout-t",
@@ -1885,7 +1927,7 @@
           ],
           "stem": "profit-taking means: Everyone sells at once and prices get slammed.",
           "answer": false,
-          "why": "Profit-taking is voluntary cashing out; a selloff is panic or forced selling."
+          "why": "Profit-taking describes the seller's motive. A selloff describes heavy selling and falling prices. Profit-taking can contribute to a selloff."
         },
         {
           "id": "u1r-match",
@@ -1902,7 +1944,7 @@
             {
               "id": "rally",
               "left": "rally",
-              "right": "Prices get bought up hard after a stretch of falling."
+              "right": "Prices move noticeably higher over a stretch of trading."
             },
             {
               "id": "selloff",
@@ -1912,12 +1954,12 @@
             {
               "id": "slump",
               "left": "slump",
-              "right": "A heavy fall, and it does not stop at one day."
+              "right": "A steep drop or the weak stretch that follows."
             },
             {
               "id": "rebound",
               "left": "rebound",
-              "right": "Prices bounce back up after hitting a bottom."
+              "right": "Prices fall first, then regain some lost ground."
             },
             {
               "id": "rout",
@@ -1927,7 +1969,7 @@
             {
               "id": "profit-taking",
               "left": "profit-taking",
-              "right": "Winners start selling, so the price cools off."
+              "right": "Investors sell after a gain to turn paper profits into realized gains."
             }
           ],
           "why": "Match each term to what it means."
@@ -1959,7 +2001,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally: A sustained upward move in price after a period of decline."
+          "why": "rally: A noticeable rise in the price of stocks, bonds, or other assets."
         }
       ]
     },
@@ -3046,11 +3088,11 @@
               "art": "surplus"
             },
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, before deducting costs.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
@@ -3067,11 +3109,11 @@
           "stem": "What does earnings mean?",
           "options": [
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, before deducting costs.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             },
             {
@@ -3096,11 +3138,11 @@
           "stem": "What does revenue mean?",
           "options": [
             {
-              "text": "Total income from selling goods or services, before deducting costs.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             },
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
@@ -3173,7 +3215,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after costs over a period, typically reported quarterly."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u3l1-revenue-s",
@@ -3203,7 +3245,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue: Total income from selling goods or services, before deducting costs."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u3l1-deficit-t",
@@ -3236,7 +3278,7 @@
           ],
           "stem": "revenue means: Money taken in from sales, before any costs.",
           "answer": true,
-          "why": "revenue: Total income from selling goods or services, before deducting costs."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u3l1-deficit-f",
@@ -3370,7 +3412,7 @@
               "art": "deficit"
             },
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             }
           ],
@@ -3399,7 +3441,7 @@
               "art": "deficit"
             },
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             }
           ],
@@ -3416,11 +3458,11 @@
           "stem": "What does dividend mean?",
           "options": [
             {
-              "text": "A cash or stock distribution paid to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
-              "text": "Net profit after costs over a period, typically reported quarterly.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
@@ -3428,7 +3470,7 @@
               "art": "deficit"
             },
             {
-              "text": "Total income from selling goods or services, before deducting costs.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
@@ -3523,7 +3565,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution paid to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u3l2-profit-t",
@@ -3556,7 +3598,7 @@
           ],
           "stem": "dividend means: A slice of profit paid out to shareholders.",
           "answer": true,
-          "why": "dividend: A cash or stock distribution paid to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u3l2-profit-f",
@@ -3836,7 +3878,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after costs over a period, typically reported quarterly."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u3r-revenue-s",
@@ -3866,7 +3908,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue: Total income from selling goods or services, before deducting costs."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u3r-profit-s",
@@ -3956,7 +3998,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution paid to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u3r-deficit-t",
@@ -3989,7 +4031,7 @@
           ],
           "stem": "revenue means: Money taken in from sales, before any costs.",
           "answer": true,
-          "why": "revenue: Total income from selling goods or services, before deducting costs."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u3r-profit-t",
@@ -4117,7 +4159,7 @@
           "stem": "What does guidance mean?",
           "options": [
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -4125,7 +4167,7 @@
               "art": "forecast"
             },
             {
-              "text": "The average of analysts' estimates, used as the bar for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -4150,11 +4192,11 @@
               "art": "forecast"
             },
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
-              "text": "The average of analysts' estimates, used as the bar for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -4175,7 +4217,7 @@
           "stem": "What does consensus mean?",
           "options": [
             {
-              "text": "The average of analysts' estimates, used as the bar for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -4183,7 +4225,7 @@
               "art": "estimate"
             },
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -4222,7 +4264,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u4l1-forecast-s",
@@ -4282,7 +4324,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analysts' estimates, used as the bar for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u4l1-guidance-t",
@@ -4293,7 +4335,7 @@
           ],
           "stem": "guidance means: The company's own official expectation, not a result.",
           "answer": true,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u4l1-forecast-t",
@@ -4315,7 +4357,7 @@
           ],
           "stem": "consensus means: Many analysts' forecasts averaged into one number.",
           "answer": true,
-          "why": "consensus: The average of analysts' estimates, used as the bar for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u4l1-guidance-f",
@@ -4416,7 +4458,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         }
       ]
     },
@@ -4441,11 +4483,11 @@
               "art": "estimate"
             },
             {
-              "text": "The average of analysts' estimates, used as the bar for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -4466,15 +4508,15 @@
           "stem": "What does bond mean?",
           "options": [
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "Investment return relative to price paid; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity.",
               "art": "yield"
             },
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -4495,15 +4537,15 @@
           "stem": "What does yield mean?",
           "options": [
             {
-              "text": "Investment return relative to price paid; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity.",
               "art": "yield"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "Management's official expectation for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -4572,7 +4614,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u4l2-yield-s",
@@ -4602,7 +4644,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Investment return relative to price paid; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity."
         },
         {
           "id": "u4l2-estimate-t",
@@ -4635,7 +4677,7 @@
           ],
           "stem": "yield means: What an investment pays you each year, at your purchase price.",
           "answer": true,
-          "why": "yield: Investment return relative to price paid; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity."
         },
         {
           "id": "u4l2-estimate-f",
@@ -4841,7 +4883,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u4r-forecast-s",
@@ -4901,7 +4943,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analysts' estimates, used as the bar for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u4r-estimate-s",
@@ -4961,7 +5003,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u4r-yield-s",
@@ -4991,7 +5033,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Investment return relative to price paid; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity."
         },
         {
           "id": "u4r-guidance-t",
@@ -5002,7 +5044,7 @@
           ],
           "stem": "guidance means: The company's own official expectation, not a result.",
           "answer": true,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u4r-forecast-t",
@@ -5024,7 +5066,7 @@
           ],
           "stem": "consensus means: Many analysts' forecasts averaged into one number.",
           "answer": true,
-          "why": "consensus: The average of analysts' estimates, used as the bar for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u4r-estimate-t",
@@ -5046,7 +5088,7 @@
           ],
           "stem": "bond means: An IOU: you lend, they pay interest, you get principal back.",
           "answer": true,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u4r-yield-t",
@@ -5131,7 +5173,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official expectation for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         }
       ]
     },
@@ -5152,11 +5194,11 @@
           "stem": "What does inflation mean?",
           "options": [
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             },
             {
@@ -5181,15 +5223,15 @@
           "stem": "What does interest rate mean?",
           "options": [
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             },
             {
-              "text": "Investment return relative to price paid; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. For a bond with fixed cash flows, a lower price means a higher yield to maturity.",
               "art": "yield"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -5218,11 +5260,11 @@
               "art": "rate cut"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             }
           ],
@@ -5257,7 +5299,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5l1-interest rate-s",
@@ -5287,7 +5329,7 @@
             }
           ],
           "answer": 0,
-          "why": "interest rate: The cost of borrowing as a percentage of principal, steered by the policy rate."
+          "why": "interest rate: Interest expressed as a percentage of principal for a specified period, commonly a year."
         },
         {
           "id": "u5l1-rate hike-s",
@@ -5328,7 +5370,7 @@
           ],
           "stem": "inflation means: The same money buys less than it used to.",
           "answer": true,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5l1-interest rate-t",
@@ -5452,7 +5494,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         }
       ]
     },
@@ -5481,11 +5523,11 @@
               "art": "rate hike"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             }
           ],
@@ -5506,11 +5548,11 @@
               "art": "central bank"
             },
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -5531,7 +5573,7 @@
           "stem": "What does currency mean?",
           "options": [
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -5539,11 +5581,11 @@
               "art": "exchange rate"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
-              "text": "The cost of borrowing as a percentage of principal, steered by the policy rate.",
+              "text": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
               "art": "interest rate"
             }
           ],
@@ -5638,7 +5680,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u5l2-rate cut-t",
@@ -5671,7 +5713,7 @@
           ],
           "stem": "currency means: The money a country or region circulates.",
           "answer": true,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u5l2-rate cut-f",
@@ -5857,7 +5899,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5r-interest rate-s",
@@ -5887,7 +5929,7 @@
             }
           ],
           "answer": 0,
-          "why": "interest rate: The cost of borrowing as a percentage of principal, steered by the policy rate."
+          "why": "interest rate: Interest expressed as a percentage of principal for a specified period, commonly a year."
         },
         {
           "id": "u5r-rate hike-s",
@@ -6007,7 +6049,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u5r-inflation-t",
@@ -6018,7 +6060,7 @@
           ],
           "stem": "inflation means: The same money buys less than it used to.",
           "answer": true,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5r-interest rate-t",
@@ -6147,7 +6189,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         }
       ]
     },
@@ -6172,7 +6214,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -6209,7 +6251,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "Share price multiplied by shares outstanding — the market's total price for the company.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             }
           ],
@@ -6238,7 +6280,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "Share price multiplied by shares outstanding — the market's total price for the company.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             }
           ],
@@ -6488,11 +6530,11 @@
           "stem": "What does market cap mean?",
           "options": [
             {
-              "text": "Share price multiplied by shares outstanding — the market's total price for the company.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of an asset's or company's intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             },
             {
@@ -6517,11 +6559,11 @@
           "stem": "What does valuation mean?",
           "options": [
             {
-              "text": "An assessment or calculation of an asset's or company's intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             },
             {
-              "text": "Share price multiplied by shares outstanding — the market's total price for the company.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
@@ -6546,11 +6588,11 @@
           "stem": "What does P/E mean?",
           "options": [
             {
-              "text": "Share price divided by earnings per share — what investors pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             },
             {
-              "text": "Share price multiplied by shares outstanding — the market's total price for the company.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
@@ -6572,7 +6614,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "What the whole company is worth on the stock market.",
+          "story": "The total market value of a company’s outstanding shares.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -6593,7 +6635,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price multiplied by shares outstanding — the market's total price for the company."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u6l2-valuation-s",
@@ -6623,7 +6665,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation: An assessment or calculation of an asset's or company's intrinsic worth."
+          "why": "valuation: An estimate of the value of an asset or a company, or the process of making that estimate."
         },
         {
           "id": "u6l2-p/e-s",
@@ -6653,7 +6695,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E: Share price divided by earnings per share — what investors pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u6l2-market cap-t",
@@ -6662,9 +6704,9 @@
           "termIds": [
             "market cap"
           ],
-          "stem": "market cap means: What the whole company is worth on the stock market.",
+          "stem": "market cap means: The total market value of a company’s outstanding shares.",
           "answer": true,
-          "why": "market cap: Share price multiplied by shares outstanding — the market's total price for the company."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u6l2-valuation-t",
@@ -6673,7 +6715,7 @@
           "termIds": [
             "valuation"
           ],
-          "stem": "valuation means: What the whole company is worth on the stock market.",
+          "stem": "valuation means: The total market value of a company’s outstanding shares.",
           "answer": false,
           "why": "Valuation is a judgement of worth; market cap is the total price the market currently assigns."
         },
@@ -6686,7 +6728,7 @@
           ],
           "stem": "P/E means: The share price as a multiple of yearly profit per share.",
           "answer": true,
-          "why": "P/E: Share price divided by earnings per share — what investors pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u6l2-market cap-f",
@@ -6748,7 +6790,7 @@
             {
               "id": "market cap",
               "left": "market cap",
-              "right": "What the whole company is worth on the stock market."
+              "right": "The total market value of a company’s outstanding shares."
             },
             {
               "id": "valuation",
@@ -6786,7 +6828,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price multiplied by shares outstanding — the market's total price for the company."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         }
       ]
     },
@@ -6960,7 +7002,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "What the whole company is worth on the stock market.",
+          "story": "The total market value of a company’s outstanding shares.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -6981,7 +7023,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price multiplied by shares outstanding — the market's total price for the company."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u6r-valuation-s",
@@ -7011,7 +7053,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation: An assessment or calculation of an asset's or company's intrinsic worth."
+          "why": "valuation: An estimate of the value of an asset or a company, or the process of making that estimate."
         },
         {
           "id": "u6r-p/e-s",
@@ -7041,7 +7083,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E: Share price divided by earnings per share — what investors pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u6r-exchange rate-t",
@@ -7096,7 +7138,7 @@
           ],
           "stem": "valuation means: What something is judged to be worth.",
           "answer": true,
-          "why": "valuation: An assessment or calculation of an asset's or company's intrinsic worth."
+          "why": "valuation: An estimate of the value of an asset or a company, or the process of making that estimate."
         },
         {
           "id": "u6r-p/e-t",
@@ -7105,7 +7147,7 @@
           "termIds": [
             "p/e"
           ],
-          "stem": "P/E means: What the whole company is worth on the stock market.",
+          "stem": "P/E means: The total market value of a company’s outstanding shares.",
           "answer": false,
           "why": "P/E is a multiple tied to profit; market cap is a total tied to share count."
         },
@@ -7139,7 +7181,7 @@
             {
               "id": "market cap",
               "left": "market cap",
-              "right": "What the whole company is worth on the stock market."
+              "right": "The total market value of a company’s outstanding shares."
             },
             {
               "id": "valuation",
@@ -7210,7 +7252,7 @@
               "art": "blue chip"
             },
             {
-              "text": "A process of issuing or selling assets through competitive bids.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -7239,7 +7281,7 @@
               "art": "index"
             },
             {
-              "text": "A process of issuing or selling assets through competitive bids.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -7260,7 +7302,7 @@
           "stem": "What does auction mean?",
           "options": [
             {
-              "text": "A process of issuing or selling assets through competitive bids.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -7367,7 +7409,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: A process of issuing or selling assets through competitive bids."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u7l1-index-t",
@@ -7400,7 +7442,7 @@
           ],
           "stem": "auction means: Governments and companies sell bonds by competitive bidding.",
           "answer": true,
-          "why": "auction: A process of issuing or selling assets through competitive bids."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u7l1-index-f",
@@ -7526,7 +7568,7 @@
               "art": "issuance"
             },
             {
-              "text": "A process of issuing or selling assets through competitive bids.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -7580,7 +7622,7 @@
           "stem": "What does volatility mean?",
           "options": [
             {
-              "text": "The magnitude and frequency of price swings over a period.",
+              "text": "How much returns fluctuate, often measured by their standard deviation.",
               "art": "volatility"
             },
             {
@@ -7687,7 +7729,7 @@
             }
           ],
           "answer": 0,
-          "why": "volatility: The magnitude and frequency of price swings over a period."
+          "why": "volatility: How much returns fluctuate, often measured by their standard deviation."
         },
         {
           "id": "u7l2-issuance-t",
@@ -7720,7 +7762,7 @@
           ],
           "stem": "volatility means: How violently the price swings, up or down.",
           "answer": true,
-          "why": "volatility: The magnitude and frequency of price swings over a period."
+          "why": "volatility: How much returns fluctuate, often measured by their standard deviation."
         },
         {
           "id": "u7l2-issuance-f",
@@ -7966,7 +8008,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: A process of issuing or selling assets through competitive bids."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u7r-issuance-s",
@@ -8056,7 +8098,7 @@
             }
           ],
           "answer": 0,
-          "why": "volatility: The magnitude and frequency of price swings over a period."
+          "why": "volatility: How much returns fluctuate, often measured by their standard deviation."
         },
         {
           "id": "u7r-index-t",
@@ -8089,7 +8131,7 @@
           ],
           "stem": "auction means: Governments and companies sell bonds by competitive bidding.",
           "answer": true,
-          "why": "auction: A process of issuing or selling assets through competitive bids."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u7r-issuance-t",

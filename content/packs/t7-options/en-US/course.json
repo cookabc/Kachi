@@ -35,12 +35,12 @@
         "call options"
       ],
       "learning": {
-        "workedExample": "Hypothetical: with the stock at 80, a 70-strike call holds at least 10 of intrinsic value; bought for 2, it breaks even above 72.",
+        "workedExample": "Hypothetical: a call with a strike of 70 and a premium of 2 breaks even at a stock price of 72 at expiration. At 80, its payoff is 10 and its profit is 8 per share, before fees.",
         "application": "For any call, ask three things first: the underlying, the strike, and the expiration. The premium already prices all three.",
         "misconception": "Buying a call is not buying the stock; an out-of-the-money call can expire worthless, and the premium is the most you can lose."
       },
-      "caption": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
-      "definition": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+      "caption": "The right to buy at an agreed price.",
+      "definition": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
       "example": "She bought a call option to bet on the stock rising without buying the shares.",
       "mixUp": "put option",
       "mixUpWhy": "A call option is the right to buy at the strike, betting on gains; a put option is the right to sell at the strike, betting on declines.",
@@ -49,6 +49,7 @@
         "t7-sec-options-bulletin",
         "t7-finra-options"
       ],
+      "termZh": "看涨期权",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -61,12 +62,12 @@
         "put options"
       ],
       "learning": {
-        "workedExample": "Hypothetical: with the stock at 60, a 70-strike put holds at least 10 of intrinsic value; the deeper the stock falls, the more it is worth.",
+        "workedExample": "Hypothetical: with the stock at 60, a 70-strike put has 10 of intrinsic value per share. If the stock closes at 55 at expiration, the payoff is 15 per share before the premium and fees.",
         "application": "Holders buy puts as insurance on stock they own; when reading a put quote, ask which price level it protects.",
         "misconception": "A put buyer loses at most the premium; a put seller who is assigned must buy the stock at the strike no matter how far it fell."
       },
-      "caption": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
-      "definition": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+      "caption": "The right to sell at an agreed price.",
+      "definition": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
       "example": "He bought a put option to protect his shares from a possible slide.",
       "mixUp": "call option",
       "mixUpWhy": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains.",
@@ -75,6 +76,7 @@
         "t7-sec-options-bulletin",
         "t7-finra-options"
       ],
+      "termZh": "看跌期权",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -103,6 +105,7 @@
         "t7-oic-terms",
         "t7-sifma-primer"
       ],
+      "termZh": "行权价",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -127,6 +130,7 @@
         "t7-sec-options-bulletin",
         "t7-cboe-glossary"
       ],
+      "termZh": "现价",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -154,6 +158,7 @@
         "t7-finra-options",
         "t7-sifma-primer"
       ],
+      "termZh": "到期日",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -181,6 +186,7 @@
         "t7-cboe-glossary",
         "t7-sifma-primer"
       ],
+      "termZh": "行权",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -194,7 +200,7 @@
         "application": "Before selling an option, especially naked, know how much cash and how many shares assignment requires; notices process after the close and cannot be refused intraday.",
         "misconception": "Assignment is allocated randomly, so it can be neither predicted nor refused; an American-style short option can be assigned on any day of its life."
       },
-      "caption": "The letter sellers dread: the buyer exercised, so you must perform.",
+      "caption": "The short option holder is notified that they must fulfill the contract after an exercise.",
       "definition": "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
       "example": "Her short put took an assignment, forcing her to buy the stock at 70.",
       "mixUp": "exercise",
@@ -204,6 +210,7 @@
         "t7-sec-options-bulletin",
         "t7-finra-options"
       ],
+      "termZh": "被指派",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -232,6 +239,7 @@
         "t7-finra-options",
         "t7-oic-terms"
       ],
+      "termZh": "实值",
       "relations": [
         {
           "type": "prereq",
@@ -267,6 +275,7 @@
       "sourceIds": [
         "t7-sec-options-bulletin"
       ],
+      "termZh": "虚值",
       "relations": [
         {
           "type": "prereq",
@@ -300,6 +309,7 @@
         "t7-oic-terms",
         "t7-cboe-glossary"
       ],
+      "termZh": "内在价值",
       "relations": [
         {
           "type": "prereq",
@@ -317,19 +327,20 @@
         "extrinsic value"
       ],
       "learning": {
-        "workedExample": "Hypothetical: an at-the-money option loses premium with the stock standing still, because both sides pay for the 30 days of chance left.",
-        "application": "Buyers pay time value and sellers collect it; near expiration the seller has the edge, which is why time decay works against buyers.",
-        "misconception": "Time value does not leak evenly: it evaporates faster near expiration, fastest for at-the-money options."
+        "workedExample": "Hypothetical: the stock finishes at the strike. The option’s time value and payoff are both zero at expiration.",
+        "application": "When assessing time decay, hold the stock price and implied volatility constant. Moves in either can outweigh the effect of time passing.",
+        "misconception": "Time decay is often steepest near expiry for at-the-money options. The pattern can differ for strikes far from the stock price."
       },
       "caption": "The part paid for what might still happen. It leaks away with time.",
-      "definition": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+      "definition": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
       "example": "The option's time value melted in the final week before expiration.",
       "mixUp": "intrinsic value",
-      "mixUpWhy": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value.",
+      "mixUpWhy": "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t7-oic-terms"
       ],
+      "termZh": "时间价值",
       "relations": [
         {
           "type": "prereq",
@@ -361,6 +372,7 @@
         "t7-oic-terms",
         "t7-chain-iv"
       ],
+      "termZh": "隐含波动率",
       "relations": [
         {
           "type": "prereq",
@@ -379,7 +391,7 @@
       ],
       "learning": {
         "workedExample": "Hypothetical: the past 30 days realized 15% while options imply 30%; if reality keeps under-running the forecast, the buyer's extra premium leaks away.",
-        "application": "Treat realized volatility as the baseline: IV persistently above it means options are systematically rich and sellers hold the edge.",
+        "application": "Compare annualized measures over similar horizons. A gap can reflect event risk or a volatility risk premium, and by itself says little about the profit of a trade.",
         "misconception": "Low realized volatility is not future safety; around events the two can swap places violently."
       },
       "caption": "How much the finished tape actually moved.",
@@ -392,6 +404,7 @@
         "t7-cboe-glossary",
         "t7-chain-iv"
       ],
+      "termZh": "实际波动率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -417,6 +430,7 @@
         "t7-oic-terms",
         "t7-chain-iv"
       ],
+      "termZh": "权利金",
       "relations": [
         {
           "type": "prereq",
@@ -447,6 +461,7 @@
       "sourceIds": [
         "t7-chain-iv"
       ],
+      "termZh": "期权链",
       "relations": [
         {
           "type": "prereq",
@@ -478,6 +493,7 @@
       "sourceIds": [
         "t7-cboe-glossary"
       ],
+      "termZh": "备兑开仓",
       "relations": [
         {
           "type": "prereq",
@@ -512,6 +528,7 @@
       "sourceIds": [
         "t7-cboe-glossary"
       ],
+      "termZh": "保护性看跌",
       "relations": [
         {
           "type": "prereq",
@@ -547,6 +564,7 @@
         "t7-cboe-glossary",
         "t7-chain-iv"
       ],
+      "termZh": "看涨价差",
       "relations": [
         {
           "type": "prereq",
@@ -577,6 +595,7 @@
       "sourceIds": [
         "t7-cboe-glossary"
       ],
+      "termZh": "看跌价差",
       "relations": [
         {
           "type": "prereq",
@@ -594,9 +613,9 @@
         "OI"
       ],
       "learning": {
-        "workedExample": "Hypothetical: 5,000 contracts open at a strike with 6,000 traded today — volume above open interest flags same-day new positioning.",
-        "application": "Use OI on the chain to find where positioning concentrates; contracts with tiny OI quote wide spreads and cost you on both entry and exit.",
-        "misconception": "High open interest is neither bullish nor bearish — every contract has a buyer and a seller; it only marks where trading concentrates."
+        "workedExample": "Hypothetical: the prior settlement shows 5,000 open contracts and 6,000 trade today. Contracts can change hands repeatedly, so volume alone cannot show the net change in open interest.",
+        "application": "Use open interest to see where outstanding contracts are concentrated. Check the current bid–ask spread and quoted size to assess trading liquidity.",
+        "misconception": "Each open contract has a long and a short side. Open interest alone gives no directional signal."
       },
       "caption": "Contracts still open, counted once a day.",
       "definition": "The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated.",
@@ -607,6 +626,7 @@
       "sourceIds": [
         "t7-chain-iv"
       ],
+      "termZh": "未平仓量",
       "relations": [
         {
           "type": "prereq",
@@ -622,9 +642,9 @@
       "term": "volume",
       "sense": "option-contracts-traded",
       "learning": {
-        "workedExample": "Hypothetical: open interest 5,000 at the open with 8,000 traded by noon flags at least 3,000 new positions and fresh money entering.",
-        "application": "Unusual volume clusters before events; pair it with OI changes to tell old positions churning from new positions opening.",
-        "misconception": "Heavy volume is not the same as good liquidity: the spread width is your real cost, and volume is only an activity signal."
+        "workedExample": "Hypothetical: prior open interest is 5,000, today’s volume is 8,000 and open interest after settlement is 5,200. The net increase in open contracts is 200.",
+        "application": "Compare volume with changes in open interest after settlement. Volume measures trading activity, while the change in open interest measures the net change in outstanding contracts.",
+        "misconception": "Volume measures completed trades. When assessing a new order, also check the current spread, quoted size and potential slippage."
       },
       "caption": "Contracts traded so far today, ticking up all session.",
       "definition": "The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity.",
@@ -635,6 +655,7 @@
       "sourceIds": [
         "t7-chain-iv"
       ],
+      "termZh": "成交量",
       "relations": [
         {
           "type": "prereq",
@@ -668,6 +689,7 @@
         "t7-cboe-glossary",
         "t7-sifma-primer"
       ],
+      "termZh": "美式期权",
       "relations": [
         {
           "type": "prereq",
@@ -695,7 +717,7 @@
       },
       "caption": "Exercisable only on the expiration day itself.",
       "definition": "An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life.",
-      "example": "Most broad index options are european-style, exercisable only at expiration.",
+      "example": "The contract is a European-style option and permits exercise only at expiration.",
       "mixUp": "american-style option",
       "mixUpWhy": "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life.",
       "mixUpType": "coexist",
@@ -704,6 +726,7 @@
         "t7-cboe-glossary",
         "t7-sifma-primer"
       ],
+      "termZh": "欧式期权",
       "relations": [
         {
           "type": "prereq",
@@ -736,11 +759,11 @@
           "stem": "What does call option mean?",
           "options": [
             {
-              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
               "art": "call option"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
               "art": "put option"
             },
             {
@@ -765,11 +788,11 @@
           "stem": "What does put option mean?",
           "options": [
             {
-              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
               "art": "put option"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
               "art": "call option"
             },
             {
@@ -791,7 +814,7 @@
           "termIds": [
             "call option"
           ],
-          "story": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "story": "The right to buy at an agreed price.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -812,7 +835,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         },
         {
           "id": "u1l1-put option-s",
@@ -821,7 +844,7 @@
           "termIds": [
             "put option"
           ],
-          "story": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
+          "story": "The right to sell at an agreed price.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -842,7 +865,7 @@
             }
           ],
           "answer": 0,
-          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration."
+          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value."
         },
         {
           "id": "u1l1-call option-t",
@@ -851,9 +874,9 @@
           "termIds": [
             "call option"
           ],
-          "stem": "call option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "call option means: The right to buy at an agreed price.",
           "answer": true,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         },
         {
           "id": "u1l1-put option-t",
@@ -862,7 +885,7 @@
           "termIds": [
             "put option"
           ],
-          "stem": "put option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "put option means: The right to buy at an agreed price.",
           "answer": false,
           "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
         },
@@ -907,12 +930,12 @@
             {
               "id": "call option",
               "left": "call option",
-              "right": "A ticket that lets you buy later at a locked price. It gains when prices rise."
+              "right": "The right to buy at an agreed price."
             },
             {
               "id": "put option",
               "left": "put option",
-              "right": "A ticket that lets you sell later at a locked price. It gains when prices fall."
+              "right": "The right to sell at an agreed price."
             }
           ],
           "why": "Match each term to what it means."
@@ -936,7 +959,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         }
       ]
     },
@@ -965,11 +988,11 @@
               "art": "spot price"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
               "art": "call option"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
               "art": "put option"
             }
           ],
@@ -994,11 +1017,11 @@
               "art": "strike price"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
               "art": "call option"
             },
             {
-              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+              "text": "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
               "art": "put option"
             }
           ],
@@ -1175,7 +1198,7 @@
           "termIds": [
             "call option"
           ],
-          "story": "A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "story": "The right to buy at an agreed price.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1196,7 +1219,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         },
         {
           "id": "u1r-put option-s",
@@ -1205,7 +1228,7 @@
           "termIds": [
             "put option"
           ],
-          "story": "A ticket that lets you sell later at a locked price. It gains when prices fall.",
+          "story": "The right to sell at an agreed price.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1226,7 +1249,7 @@
             }
           ],
           "answer": 0,
-          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration."
+          "why": "put option: A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value."
         },
         {
           "id": "u1r-strike price-s",
@@ -1295,9 +1318,9 @@
           "termIds": [
             "call option"
           ],
-          "stem": "call option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "call option means: The right to buy at an agreed price.",
           "answer": true,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         },
         {
           "id": "u1r-put option-t",
@@ -1306,7 +1329,7 @@
           "termIds": [
             "put option"
           ],
-          "stem": "put option means: A ticket that lets you buy later at a locked price. It gains when prices rise.",
+          "stem": "put option means: The right to buy at an agreed price.",
           "answer": false,
           "why": "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains."
         },
@@ -1345,12 +1368,12 @@
             {
               "id": "call option",
               "left": "call option",
-              "right": "A ticket that lets you buy later at a locked price. It gains when prices rise."
+              "right": "The right to buy at an agreed price."
             },
             {
               "id": "put option",
               "left": "put option",
-              "right": "A ticket that lets you sell later at a locked price. It gains when prices fall."
+              "right": "The right to sell at an agreed price."
             },
             {
               "id": "strike price",
@@ -1392,7 +1415,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration."
+          "why": "call option: A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value."
         }
       ]
     },
@@ -1557,7 +1580,7 @@
           "termIds": [
             "assignment"
           ],
-          "story": "The letter sellers dread: the buyer exercised, so you must perform.",
+          "story": "The short option holder is notified that they must fulfill the contract after an exercise.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1598,7 +1621,7 @@
           "termIds": [
             "exercise"
           ],
-          "stem": "exercise means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "exercise means: The short option holder is notified that they must fulfill the contract after an exercise.",
           "answer": false,
           "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
         },
@@ -1609,7 +1632,7 @@
           "termIds": [
             "assignment"
           ],
-          "stem": "assignment means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "assignment means: The short option holder is notified that they must fulfill the contract after an exercise.",
           "answer": true,
           "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
         },
@@ -1683,7 +1706,7 @@
             {
               "id": "assignment",
               "left": "assignment",
-              "right": "The letter sellers dread: the buyer exercised, so you must perform."
+              "right": "The short option holder is notified that they must fulfill the contract after an exercise."
             }
           ],
           "why": "Match each term to what it means."
@@ -2010,7 +2033,7 @@
           "termIds": [
             "assignment"
           ],
-          "story": "The letter sellers dread: the buyer exercised, so you must perform.",
+          "story": "The short option holder is notified that they must fulfill the contract after an exercise.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -2111,7 +2134,7 @@
           "termIds": [
             "exercise"
           ],
-          "stem": "exercise means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "exercise means: The short option holder is notified that they must fulfill the contract after an exercise.",
           "answer": false,
           "why": "Exercise is the buyer acting on the right; assignment is the seller being notified and forced to perform. Two sides of one event: someone exercises, someone is assigned."
         },
@@ -2122,7 +2145,7 @@
           "termIds": [
             "assignment"
           ],
-          "stem": "assignment means: The letter sellers dread: the buyer exercised, so you must perform.",
+          "stem": "assignment means: The short option holder is notified that they must fulfill the contract after an exercise.",
           "answer": true,
           "why": "assignment: The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put)."
         },
@@ -2172,7 +2195,7 @@
             {
               "id": "assignment",
               "left": "assignment",
-              "right": "The letter sellers dread: the buyer exercised, so you must perform."
+              "right": "The short option holder is notified that they must fulfill the contract after an exercise."
             },
             {
               "id": "in the money",
@@ -2239,7 +2262,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
               "art": "time value"
             },
             {
@@ -2264,7 +2287,7 @@
           "stem": "What does time value mean?",
           "options": [
             {
-              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
               "art": "time value"
             },
             {
@@ -2281,7 +2304,7 @@
             }
           ],
           "answer": 0,
-          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+          "why": "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point."
         },
         {
           "id": "u3l1-implied volatility-m",
@@ -2305,7 +2328,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
               "art": "time value"
             }
           ],
@@ -2370,7 +2393,7 @@
             }
           ],
           "answer": 0,
-          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day."
+          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration."
         },
         {
           "id": "u3l1-implied volatility-s",
@@ -2422,7 +2445,7 @@
           ],
           "stem": "time value means: The gap you could pocket by exercising right now.",
           "answer": false,
-          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+          "why": "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point."
         },
         {
           "id": "u3l1-implied volatility-t",
@@ -2465,7 +2488,7 @@
             "implied volatility"
           ],
           "answer": "time value",
-          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+          "why": "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point."
         },
         {
           "id": "u3l1-implied volatility-f",
@@ -2567,7 +2590,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
               "art": "time value"
             }
           ],
@@ -2596,7 +2619,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+              "text": "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
               "art": "time value"
             }
           ],
@@ -2826,7 +2849,7 @@
             }
           ],
           "answer": 0,
-          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day."
+          "why": "time value: The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration."
         },
         {
           "id": "u3r-implied volatility-s",
@@ -2938,7 +2961,7 @@
           ],
           "stem": "time value means: The gap you could pocket by exercising right now.",
           "answer": false,
-          "why": "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value."
+          "why": "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point."
         },
         {
           "id": "u3r-implied volatility-t",
@@ -3900,7 +3923,7 @@
           "termIds": [
             "european-style option"
           ],
-          "story": "Most broad index options are european-style, exercisable only at expiration. (the word here is ____)",
+          "story": "The contract is a ____ and permits exercise only at expiration.",
           "bank": [
             "european-style option",
             "american-style option",

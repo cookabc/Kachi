@@ -13,18 +13,18 @@ Layers follow _what you are reading_, not _which discipline a word belongs to_.
 Each layer has one explicit acceptance sentence: what you can read when it is
 done.
 
-| Pack                                       | Concepts | Lessons | Acceptance                                                                 |
-| ------------------------------------------ | -------: | ------: | -------------------------------------------------------------------------- |
-| Foundation · Investment products and funds |       15 |      12 | Distinguish products, fund types, NAV and costs                            |
-| T1 · Read the finance front page           |       42 |      21 | Open any finance app's first screen and understand every headline          |
-| T2 · Read an earnings release              |       48 |      21 | Read a quarterly earnings bulletin and know whether it is good or bad news |
-| T3 · Bonds and rates                       |       38 |      21 | Follow bond-market news — yields, auctions, maturities                     |
-| T4 · FX and macro                          |       37 |      21 | Understand news about exchange rates, central banks and policy             |
-| T5 · Research and quant                    |       32 |      18 | Spot where a backtest conclusion does not hold up                          |
-| T6 · Borrow and hedge                      |       40 |      23 | Read private-bank and structured-product material                          |
-| T7 · Read an options quote                 |       23 |      12 | Follow the option chain and basic strategy terms                           |
+| Pack                                        | Concepts | Lessons | Acceptance                                                                 |
+| ------------------------------------------- | -------: | ------: | -------------------------------------------------------------------------- |
+| Foundation · Investment products and orders |       21 |      15 | Distinguish products, fund costs, stock quotes, and order types            |
+| T1 · Read the finance front page            |       42 |      21 | Open any finance app's first screen and understand every headline          |
+| T2 · Read an earnings release               |       48 |      21 | Read a quarterly earnings bulletin and know whether it is good or bad news |
+| T3 · Bonds and rates                        |       38 |      21 | Follow bond-market news — yields, auctions, maturities                     |
+| T4 · FX and macro                           |       37 |      21 | Understand news about exchange rates, central banks and policy             |
+| T5 · Research and quant                     |       32 |      18 | Spot where a backtest conclusion does not hold up                          |
+| T6 · Borrow and hedge                       |       40 |      23 | Read private-bank and structured-product material                          |
+| T7 · Read an options quote                  |       23 |      12 | Follow the option chain and basic strategy terms                           |
 
-**275 course entries / 238 distinct meanings / 8 packs / 149 lessons.**
+**281 course entries / 244 distinct meanings / 8 packs / 152 lessons.**
 
 Word lists live in `content/packs/<id>/source.mjs` under `UNITS` and `CONCEPTS`.
 Read them there rather than here; a copy in prose goes stale.
@@ -59,7 +59,7 @@ the label directly, so an unlisted value would otherwise render nothing.
 
 ## 3. Cross-pack deduplication
 
-The 275 entries contain 238 distinct concept ids and 37 cross-pack repeats.
+The 281 entries contain 244 distinct concept ids and 37 cross-pack repeats.
 Different meanings must not share an id just because their spelling matches.
 
 Rules:
@@ -121,9 +121,9 @@ The identity gate rejects conflicting senses under one id and competing ids for 
 
 `src/vocabulary.ts` migrates old local and imported progress once. XP, streaks, completed lessons, event ids and answer results remain intact. Only concept references change. Old collateral exercises are distinguished from profit exercises; duplicate alias mastery keeps the latest evidence rather than adding streaks. A seen-only margin record without identifiable context does not award either meaning.
 
-## 7. Investment products and funds
+## 7. Investment products and orders
 
-`content/packs/investing-basics/source.mjs` authors 4 units, 15 concepts (including the existing bond identity), 12 lessons and 112 prompts in both languages. Optional `learning.workedExample`, `learning.application` and `learning.misconception` fields expand in teach cards and pair details. Numerical examples are hypothetical.
+`content/packs/investing-basics/source.mjs` authors 5 units, 21 concepts (including the existing bond identity), 15 lessons and 154 prompts in both languages. Optional `learning.workedExample`, `learning.application` and `learning.misconception` fields expand in teach cards and pair details. The stock-order scenarios use hypothetical quotes and fills to distinguish price limits, triggers, and actual fills.
 
 Short attributable Investor.gov excerpts in `content/corpus/investing-basics/` establish terminology. `SOURCES` holds the source URLs and `CITES` records conceptual coverage. All lesson prose is original. US open-end mutual-fund usage is labelled with jurisdiction and review dates.
 

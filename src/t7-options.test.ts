@@ -50,7 +50,8 @@ describe("t7 options", () => {
         ).toBe(true);
       }
       if (course.locale === "en-US") {
-        expect(/[\u4e00-\u9fff]/.test(JSON.stringify(course))).toBe(false);
+        const displayContent = JSON.stringify(course, (key, value) => (key === "termZh" ? undefined : value));
+        expect(/[\u4e00-\u9fff]/.test(displayContent)).toBe(false);
       }
     });
   }

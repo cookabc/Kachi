@@ -1143,6 +1143,60 @@
         "en-US": "Samantha (English (US))",
         "en-GB": "Daniel (English (UK))"
       }
+    },
+    "bid": {
+      "us": "/audio/bid-us.mp3",
+      "gb": "/audio/bid-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "ask": {
+      "us": "/audio/ask-us.mp3",
+      "gb": "/audio/ask-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "market order": {
+      "us": "/audio/market-order-us.mp3",
+      "gb": "/audio/market-order-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "limit order": {
+      "us": "/audio/limit-order-us.mp3",
+      "gb": "/audio/limit-order-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "stop order": {
+      "us": "/audio/stop-order-us.mp3",
+      "gb": "/audio/stop-order-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
+    },
+    "stop-limit order": {
+      "us": "/audio/stop-limit-order-us.mp3",
+      "gb": "/audio/stop-limit-order-gb.mp3",
+      "provider": "macOS say",
+      "voices": {
+        "en-US": "Samantha (English (US))",
+        "en-GB": "Daniel (English (UK))"
+      }
     }
   }
 }

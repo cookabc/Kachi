@@ -17,8 +17,8 @@ export const HEADLINE_DRILLS = [
     b: "yield",
     text: "The bond pays a fixed 3% ____ on its face value no matter where it trades.",
     answer: "coupon",
-    why: "按面值固定支付、不随价格变的是 coupon；yield 会随你买入的价格浮动。",
-    whyEn: "A fixed payment on face value that ignores the trading price is the coupon; yield moves with the price you paid.",
+    why: "题中的 3% 按面值计算，是固定利率债券的 coupon。yield 的计算会用到债券价格。",
+    whyEn: "The 3% applied to face value is the coupon rate on this fixed-rate bond. The bond’s price enters the yield calculation.",
   },
   {
     id: "h-maturity-duration",
@@ -53,8 +53,8 @@ export const HEADLINE_DRILLS = [
     b: "investment grade",
     text: "Struggling retailer pays 11% on a new ____ rated CCC by S&P.",
     answer: "junk bond",
-    why: "CCC 级、11% 的高利率，是 junk bond；investment grade 是 BBB- 及以上、利率低得多。",
-    whyEn: "A CCC rating and an 11% coupon mark a junk bond; investment grade starts at BBB- and pays far less.",
+    why: "标普 CCC 级低于 BBB− 的投资级门槛，因此是 junk bond。investment grade 由信用评级决定。",
+    whyEn: "The S&P rating of CCC falls below BBB−, so this is a junk bond. The credit rating sets the investment grade threshold.",
   },
   {
     id: "h-widening-tightening",

@@ -47,7 +47,8 @@ describe("investment products and funds", () => {
       expect(findConcept(course, "share")?.id).toBe("stock");
       expect(findConcept(course, "equity fund")?.id).toBe("stock fund");
       if (course.locale === "en-US") {
-        expect(/[\u4e00-\u9fff]/.test(JSON.stringify(course))).toBe(false);
+        const displayContent = JSON.stringify(course, (key, value) => (key === "termZh" ? undefined : value));
+        expect(/[\u4e00-\u9fff]/.test(displayContent)).toBe(false);
       }
     });
   }

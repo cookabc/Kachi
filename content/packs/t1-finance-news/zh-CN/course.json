@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t1-finance-news",
-  "contentVersion": "2026.11.15-t1.3",
+  "contentVersion": "2026.12.02-t1.4",
   "locale": "zh-CN",
-  "generatedAt": "2026.11.15-t1.3",
+  "generatedAt": "2026.12.02-t1.4",
   "units": [
     {
       "id": 1,
@@ -46,8 +46,8 @@
       "id": "rally",
       "unit": 1,
       "term": "rally",
-      "caption": "价格跌了一段之后，突然被买起来。",
-      "definition": "价格在一段时间下跌后出现的持续上涨。",
+      "caption": "价格在一段时间内明显走高。",
+      "definition": "股票、债券或其他资产的价格出现明显上涨。",
       "example": "Oil prices rallied 4% after the supply cut was announced.",
       "mixUp": "selloff",
       "mixUpWhy": "rally 是买盘涌入把价格推高；selloff 是卖盘涌出把价格砸低。方向相反。",
@@ -56,7 +56,7 @@
         "t1-src-results-roundup",
         "t1-src-headlines-172"
       ],
-      "termZh": "反弹、上涨",
+      "termZh": "明显上涨",
       "relations": [
         {
           "type": "sibling",
@@ -90,11 +90,11 @@
       "id": "slump",
       "unit": 1,
       "term": "slump",
-      "caption": "跌得很重，而且不是一下就完。",
-      "definition": "价格或销量大幅下跌，通常持续一段时期。",
+      "caption": "大幅下跌，或跌后持续低迷。",
+      "definition": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
       "example": "India's 10-year bond fell for the 10th consecutive week in a record slump.",
       "mixUp": "rebound",
-      "mixUpWhy": "slump 是持续走低；rebound 是触底之后弹回来。",
+      "mixUpWhy": "slump 描述大幅下跌或随后的低迷。rebound 描述下跌后的回升。",
       "mixUpType": "opposite",
       "sourceIds": [
         "t1-src-results-roundup",
@@ -114,11 +114,11 @@
       "id": "rebound",
       "unit": 1,
       "term": "rebound",
-      "caption": "跌到底之后弹回来一点。",
-      "definition": "价格下跌后出现回升，通常指短期。",
+      "caption": "价格先跌了一段，随后收复部分失地。",
+      "definition": "价格在下跌后回升，可以收复部分或全部跌幅。",
       "example": "AI stocks rebounded after a bruising selloff.",
       "mixUp": "slump",
-      "mixUpWhy": "rebound 是跌完回升；slump 是还在往下走。",
+      "mixUpWhy": "rebound 强调下跌后的回升。slump 描述大幅下跌或随后的低迷。",
       "mixUpType": "opposite",
       "sourceIds": [
         "t1-src-headlines-172"
@@ -151,12 +151,12 @@
       "id": "profit-taking",
       "unit": 1,
       "term": "profit-taking",
-      "caption": "赚了钱的人开始卖，价格因此回落。",
-      "definition": "投资者卖出已获利头寸，导致价格从高位回落。",
+      "caption": "投资者卖出已上涨的资产，把浮盈变成实际收益。",
+      "definition": "投资者卖出已经盈利的持仓以兑现收益。集中卖出可能压低价格。",
       "example": "Copper hit a two-week low on profit-taking as supply concerns eased.",
       "mixUp": "selloff",
-      "mixUpWhy": "profit-taking 是赚钱后主动兑现；selloff 是恐慌或被动的抛售。",
-      "mixUpType": "opposite",
+      "mixUpWhy": "profit-taking 描述卖出的动机。selloff 描述集中卖出和价格下跌的现象。获利了结可能引发抛售。",
+      "mixUpType": "coexist",
       "sourceIds": [
         "t1-src-headlines-172"
       ],
@@ -315,7 +315,7 @@
       "unit": 3,
       "term": "earnings",
       "caption": "公司赚到的钱，通常按季度公布。",
-      "definition": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+      "definition": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
       "example": "BHP posted better-than-expected annual earnings.",
       "mixUp": "revenue",
       "mixUpWhy": "earnings 是扣完成本剩下的；revenue 是还没扣成本的销售总额。",
@@ -342,7 +342,7 @@
       "unit": 3,
       "term": "revenue",
       "caption": "卖东西收进来的钱，还没扣成本。",
-      "definition": "公司销售商品或服务获得的总收入，未扣除成本。",
+      "definition": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
       "example": "Randstad revenue exceeded expectations as labour markets improved.",
       "mixUp": "earnings",
       "mixUpWhy": "revenue 是收入总额；earnings 是扣完成本后的利润。",
@@ -419,7 +419,7 @@
       "unit": 3,
       "term": "dividend",
       "caption": "公司把赚到的钱分一部分给股东。",
-      "definition": "公司从利润中按股分配给股东的现金或股票。",
+      "definition": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
       "example": "BHP declared a final dividend of 99 cents per share.",
       "mixUp": "earnings",
       "mixUpWhy": "earnings 是公司赚到的；dividend 是从利润里分给股东的那部分。不是所有盈利都发股息。",
@@ -444,7 +444,7 @@
       "unit": 4,
       "term": "guidance",
       "caption": "公司自己对未来的预测，不是已经发生的事。",
-      "definition": "公司管理层对未来业绩给出的官方预期。",
+      "definition": "公司管理层对未来业绩公开发布的预期。",
       "example": "Santos trimmed the upper end of its production guidance.",
       "mixUp": "forecast",
       "mixUpWhy": "guidance 专指公司自己给的官方预期；forecast 可以是任何人对任何事的预测。",
@@ -483,7 +483,7 @@
       "unit": 4,
       "term": "consensus",
       "caption": "一群分析师的预测取平均。",
-      "definition": "多位分析师预测的平均值，作为衡量业绩是否超预期的基准。",
+      "definition": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
       "example": "BHP surpassed the consensus estimate of $12.66 billion.",
       "mixUp": "estimate",
       "mixUpWhy": "consensus 是所有人预测的合体；estimate 是单个人给出的一个数。",
@@ -522,7 +522,7 @@
       "unit": 4,
       "term": "bond",
       "caption": "一张借条：你把钱借出去，对方按期付息。",
-      "definition": "政府或企业发行的债务凭证，承诺按期付息并在到期时偿还本金。",
+      "definition": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
       "example": "Bond yields and prices move in opposite directions.",
       "mixUp": "yield",
       "mixUpWhy": "bond 是那张凭证本身；yield 是这张凭证按你买入价格算出的回报率。",
@@ -543,7 +543,7 @@
       "unit": 4,
       "term": "yield",
       "caption": "按你买入的价格算，这笔投资每年给你多少。",
-      "definition": "投资收益相对于投入价格的比率，债券价格下跌时收益率上升。",
+      "definition": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。",
       "example": "The benchmark yield settled at 7.4427%.",
       "mixUp": "bond",
       "mixUpWhy": "yield 是回报率，bond 是凭证。债券价格跌，yield 反而升。",
@@ -563,7 +563,7 @@
       "unit": 5,
       "term": "inflation",
       "caption": "同样的钱，买到的东西变少了。",
-      "definition": "整体物价水平持续上涨，货币购买力下降。",
+      "definition": "整体物价水平持续上涨，货币购买力随之下降。",
       "example": "September consumer inflation quickened to 5.54%.",
       "mixUp": "interest rate",
       "mixUpWhy": "inflation 是问题本身——物价在涨；interest rate 是央行用来压它的工具。",
@@ -584,7 +584,7 @@
       "unit": 5,
       "term": "interest rate",
       "caption": "借钱要付的价，也是央行最常用的工具。",
-      "definition": "借款成本占本金的比率，由央行政策利率引导。",
+      "definition": "一定期间内的利息占本金的百分比，通常按年表示。",
       "example": "All three central banks are expected to leave rates unchanged.",
       "mixUp": "yield",
       "mixUpWhy": "interest rate 是借钱的价格；yield 是你买入投资后拿到的回报率。",
@@ -671,7 +671,7 @@
       "unit": 5,
       "term": "currency",
       "caption": "一个国家或地区流通的钱。",
-      "definition": "一国政府发行并强制流通的支付手段。",
+      "definition": "一个国家或地区通用的货币，例如美元或欧元。",
       "example": "The rupiah fell to a three-month low as Asian currencies struggled.",
       "mixUp": "exchange rate",
       "mixUpWhy": "currency 是那种钱本身；exchange rate 是两种钱之间的兑换比例。",
@@ -753,8 +753,8 @@
       "id": "market cap",
       "unit": 6,
       "term": "market cap",
-      "caption": "整个公司在股市里一共值多少钱。",
-      "definition": "公司股价乘以总股本，代表市场对公司的整体估值。",
+      "caption": "公司所有在外流通股份的总市值。",
+      "definition": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
       "example": "Its market cap makes it the largest listed mining company.",
       "mixUp": "valuation",
       "mixUpWhy": "market cap 是市场价格算出的总价值；valuation 是对它值多少的判断或估算。",
@@ -772,7 +772,7 @@
       "unit": 6,
       "term": "valuation",
       "caption": "这东西值多少，可以是算出来的也可以是判断出来的。",
-      "definition": "对资产或公司内在价值的判断与估算。",
+      "definition": "对资产或公司价值的估算，也可指估算出的价值。",
       "example": "Analysts flagged stretched valuations in the energy sector.",
       "mixUp": "market cap",
       "mixUpWhy": "valuation 是判断出来的价值；market cap 是市场当下给出的价格总和。",
@@ -792,7 +792,7 @@
       "unit": 6,
       "term": "P/E",
       "caption": "股价是每股利润的多少倍。",
-      "definition": "股价除以每股收益，衡量投资者愿意为每块钱利润付多少钱。",
+      "definition": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
       "example": "Its P/E ratio is well above the sector average.",
       "mixUp": "market cap",
       "mixUpWhy": "P/E 是倍数、和盈利挂钩；market cap 是总市值、和股本挂钩。",
@@ -853,7 +853,7 @@
       "unit": 7,
       "term": "auction",
       "caption": "政府或公司按竞价方式卖债券。",
-      "definition": "通过投标竞价方式发行或出售资产的过程。",
+      "definition": "通过竞价进行的出售或发行。",
       "example": "Vietnam raised $371 million in a government bond auction.",
       "mixUp": "issuance",
       "mixUpWhy": "auction 是发行时用的竞价方式；issuance 是发行这件事本身。",
@@ -908,7 +908,7 @@
       "unit": 7,
       "term": "volatility",
       "caption": "价格上下摆动的剧烈程度。",
-      "definition": "资产价格在一定时期内波动的幅度与频率。",
+      "definition": "收益率波动的程度，常用一定时期内收益率的标准差衡量。",
       "example": "Greater foreign-exchange volatility is beginning to affect asset quality.",
       "mixUp": "selloff",
       "mixUpWhy": "volatility 是摆动的剧烈程度，可以涨也可以跌；selloff 是单向的下跌。",
@@ -941,7 +941,7 @@
           "stem": "rally 是什么意思？",
           "options": [
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
@@ -949,11 +949,11 @@
               "art": "selloff"
             },
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             },
             {
-              "text": "价格下跌后出现回升，通常指短期。",
+              "text": "价格在下跌后回升，可以收复部分或全部跌幅。",
               "art": "rebound"
             }
           ],
@@ -974,15 +974,15 @@
               "art": "selloff"
             },
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             },
             {
-              "text": "价格下跌后出现回升，通常指短期。",
+              "text": "价格在下跌后回升，可以收复部分或全部跌幅。",
               "art": "rebound"
             }
           ],
@@ -999,15 +999,15 @@
           "stem": "slump 是什么意思？",
           "options": [
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             },
             {
-              "text": "价格下跌后出现回升，通常指短期。",
+              "text": "价格在下跌后回升，可以收复部分或全部跌幅。",
               "art": "rebound"
             },
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
@@ -1016,7 +1016,7 @@
             }
           ],
           "answer": 0,
-          "why": "slump 是持续走低；rebound 是触底之后弹回来。"
+          "why": "slump 描述大幅下跌或随后的低迷。rebound 描述下跌后的回升。"
         },
         {
           "id": "u1l1-rally-s",
@@ -1025,7 +1025,7 @@
           "termIds": [
             "rally"
           ],
-          "story": "价格跌了一段之后，突然被买起来。",
+          "story": "价格在一段时间内明显走高。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1046,7 +1046,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally：价格在一段时间下跌后出现的持续上涨。"
+          "why": "rally：股票、债券或其他资产的价格出现明显上涨。"
         },
         {
           "id": "u1l1-selloff-s",
@@ -1085,7 +1085,7 @@
           "termIds": [
             "slump"
           ],
-          "story": "跌得很重，而且不是一下就完。",
+          "story": "大幅下跌，或跌后持续低迷。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1106,7 +1106,7 @@
             }
           ],
           "answer": 0,
-          "why": "slump：价格或销量大幅下跌，通常持续一段时期。"
+          "why": "slump：价格或销量大幅下降，也可指下跌后的一段低迷期。"
         },
         {
           "id": "u1l1-rally-t",
@@ -1115,9 +1115,9 @@
           "termIds": [
             "rally"
           ],
-          "stem": "rally：反弹、上涨",
+          "stem": "rally：明显上涨",
           "answer": true,
-          "why": "rally 确实是「反弹、上涨」。"
+          "why": "rally 确实是「明显上涨」。"
         },
         {
           "id": "u1l1-selloff-t",
@@ -1126,9 +1126,9 @@
           "termIds": [
             "selloff"
           ],
-          "stem": "selloff 就是 反弹、上涨。",
+          "stem": "selloff 就是 明显上涨。",
           "answer": false,
-          "why": "selloff 是「抛售」，不是「反弹、上涨」。"
+          "why": "selloff 是「抛售」，不是「明显上涨」。"
         },
         {
           "id": "u1l1-slump-t",
@@ -1188,7 +1188,7 @@
             "selloff"
           ],
           "answer": "slump",
-          "why": "slump 是持续走低；rebound 是触底之后弹回来。"
+          "why": "slump 描述大幅下跌或随后的低迷。rebound 描述下跌后的回升。"
         },
         {
           "id": "u1l1-match",
@@ -1202,7 +1202,7 @@
             {
               "id": "rally",
               "left": "rally",
-              "right": "反弹、上涨"
+              "right": "明显上涨"
             },
             {
               "id": "selloff",
@@ -1240,7 +1240,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally：价格在一段时间下跌后出现的持续上涨。"
+          "why": "rally：股票、债券或其他资产的价格出现明显上涨。"
         }
       ]
     },
@@ -1261,15 +1261,15 @@
           "stem": "rebound 是什么意思？",
           "options": [
             {
-              "text": "价格下跌后出现回升，通常指短期。",
+              "text": "价格在下跌后回升，可以收复部分或全部跌幅。",
               "art": "rebound"
             },
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             },
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
@@ -1278,7 +1278,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound 是跌完回升；slump 是还在往下走。"
+          "why": "rebound 强调下跌后的回升。slump 描述大幅下跌或随后的低迷。"
         },
         {
           "id": "u1l2-rout-m",
@@ -1298,11 +1298,11 @@
               "art": "selloff"
             },
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             }
           ],
@@ -1319,7 +1319,7 @@
           "stem": "profit-taking 是什么意思？",
           "options": [
             {
-              "text": "投资者卖出已获利头寸，导致价格从高位回落。",
+              "text": "投资者卖出已经盈利的持仓以兑现收益。集中卖出可能压低价格。",
               "art": "profit-taking"
             },
             {
@@ -1327,16 +1327,16 @@
               "art": "selloff"
             },
             {
-              "text": "价格在一段时间下跌后出现的持续上涨。",
+              "text": "股票、债券或其他资产的价格出现明显上涨。",
               "art": "rally"
             },
             {
-              "text": "价格或销量大幅下跌，通常持续一段时期。",
+              "text": "价格或销量大幅下降，也可指下跌后的一段低迷期。",
               "art": "slump"
             }
           ],
           "answer": 0,
-          "why": "profit-taking 是赚钱后主动兑现；selloff 是恐慌或被动的抛售。"
+          "why": "profit-taking 描述卖出的动机。selloff 描述集中卖出和价格下跌的现象。获利了结可能引发抛售。"
         },
         {
           "id": "u1l2-rebound-s",
@@ -1345,7 +1345,7 @@
           "termIds": [
             "rebound"
           ],
-          "story": "跌到底之后弹回来一点。",
+          "story": "价格先跌了一段，随后收复部分失地。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1366,7 +1366,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound：价格下跌后出现回升，通常指短期。"
+          "why": "rebound：价格在下跌后回升，可以收复部分或全部跌幅。"
         },
         {
           "id": "u1l2-rout-s",
@@ -1405,7 +1405,7 @@
           "termIds": [
             "profit-taking"
           ],
-          "story": "赚了钱的人开始卖，价格因此回落。",
+          "story": "投资者卖出已上涨的资产，把浮盈变成实际收益。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1426,7 +1426,7 @@
             }
           ],
           "answer": 0,
-          "why": "profit-taking：投资者卖出已获利头寸，导致价格从高位回落。"
+          "why": "profit-taking：投资者卖出已经盈利的持仓以兑现收益。集中卖出可能压低价格。"
         },
         {
           "id": "u1l2-rebound-t",
@@ -1476,7 +1476,7 @@
             "profit-taking"
           ],
           "answer": "rebound",
-          "why": "rebound 是跌完回升；slump 是还在往下走。"
+          "why": "rebound 强调下跌后的回升。slump 描述大幅下跌或随后的低迷。"
         },
         {
           "id": "u1l2-rout-f",
@@ -1510,7 +1510,7 @@
             "rout"
           ],
           "answer": "profit-taking",
-          "why": "profit-taking 是赚钱后主动兑现；selloff 是恐慌或被动的抛售。"
+          "why": "profit-taking 描述卖出的动机。selloff 描述集中卖出和价格下跌的现象。获利了结可能引发抛售。"
         },
         {
           "id": "u1l2-match",
@@ -1562,7 +1562,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound：价格下跌后出现回升，通常指短期。"
+          "why": "rebound：价格在下跌后回升，可以收复部分或全部跌幅。"
         }
       ]
     },
@@ -1580,7 +1580,7 @@
             "rally",
             "selloff"
           ],
-          "story": "Oil prices staged a sharp ____ after three days of heavy selling, recovering 4%.",
+          "story": "Oil prices extended their ____ into a third day, adding 4% after a surprise production cut.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -1593,7 +1593,7 @@
             }
           ],
           "answer": 0,
-          "why": "「recovering 4%」是跌完之后的回升；rally 推高价格，selloff 把价格砸下去。"
+          "why": "「adding 4%」表示油价又涨了 4%，涨势已经延续到第三天，因此用 rally。selloff 指集中卖出带来的价格下跌。"
         },
         {
           "id": "u1r-h-selloff-rally",
@@ -1615,7 +1615,7 @@
             }
           ],
           "answer": 0,
-          "why": "收益率创高意味着价格在跌：selloff 压低价格，rally 把价格推高、压低收益率。"
+          "why": "这则标题说政府债券价格下跌，推动收益率上升，因此用 selloff。债券价格明显上涨时可用 rally。"
         },
         {
           "id": "u1r-h-slump-rebound",
@@ -1637,7 +1637,7 @@
             }
           ],
           "answer": 0,
-          "why": "「extended into a fourth week」是延续下跌：slump 一直往下走，rebound 是跌完弹回来。"
+          "why": "「extended into a fourth week」说明铜价已低迷数周，需求仍在走弱。这里用 slump。若价格在下跌后回升，才用 rebound。"
         },
         {
           "id": "u1r-h-rebound-slump",
@@ -1659,7 +1659,7 @@
             }
           ],
           "answer": 0,
-          "why": "「clawing back losses」是收复失地：rebound 弹回来，slump 让亏损继续扩大。"
+          "why": "「clawing back part of Monday’s losses」表示收复部分跌幅，因此这里用 rebound。slump 描述大跌或低迷期。"
         },
         {
           "id": "u1r-h-rout-selloff",
@@ -1690,7 +1690,7 @@
           "termIds": [
             "rally"
           ],
-          "story": "价格跌了一段之后，突然被买起来。",
+          "story": "价格在一段时间内明显走高。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1711,7 +1711,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally：价格在一段时间下跌后出现的持续上涨。"
+          "why": "rally：股票、债券或其他资产的价格出现明显上涨。"
         },
         {
           "id": "u1r-selloff-s",
@@ -1750,7 +1750,7 @@
           "termIds": [
             "slump"
           ],
-          "story": "跌得很重，而且不是一下就完。",
+          "story": "大幅下跌，或跌后持续低迷。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1771,7 +1771,7 @@
             }
           ],
           "answer": 0,
-          "why": "slump：价格或销量大幅下跌，通常持续一段时期。"
+          "why": "slump：价格或销量大幅下降，也可指下跌后的一段低迷期。"
         },
         {
           "id": "u1r-rebound-s",
@@ -1780,7 +1780,7 @@
           "termIds": [
             "rebound"
           ],
-          "story": "跌到底之后弹回来一点。",
+          "story": "价格先跌了一段，随后收复部分失地。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1801,7 +1801,7 @@
             }
           ],
           "answer": 0,
-          "why": "rebound：价格下跌后出现回升，通常指短期。"
+          "why": "rebound：价格在下跌后回升，可以收复部分或全部跌幅。"
         },
         {
           "id": "u1r-rout-s",
@@ -1840,7 +1840,7 @@
           "termIds": [
             "profit-taking"
           ],
-          "story": "赚了钱的人开始卖，价格因此回落。",
+          "story": "投资者卖出已上涨的资产，把浮盈变成实际收益。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1861,7 +1861,7 @@
             }
           ],
           "answer": 0,
-          "why": "profit-taking：投资者卖出已获利头寸，导致价格从高位回落。"
+          "why": "profit-taking：投资者卖出已经盈利的持仓以兑现收益。集中卖出可能压低价格。"
         },
         {
           "id": "u1r-rally-t",
@@ -1870,9 +1870,9 @@
           "termIds": [
             "rally"
           ],
-          "stem": "rally：反弹、上涨",
+          "stem": "rally：明显上涨",
           "answer": true,
-          "why": "rally 确实是「反弹、上涨」。"
+          "why": "rally 确实是「明显上涨」。"
         },
         {
           "id": "u1r-selloff-t",
@@ -1881,9 +1881,9 @@
           "termIds": [
             "selloff"
           ],
-          "stem": "selloff 就是 反弹、上涨。",
+          "stem": "selloff 就是 明显上涨。",
           "answer": false,
-          "why": "selloff 是「抛售」，不是「反弹、上涨」。"
+          "why": "selloff 是「抛售」，不是「明显上涨」。"
         },
         {
           "id": "u1r-slump-t",
@@ -1944,7 +1944,7 @@
             {
               "id": "rally",
               "left": "rally",
-              "right": "反弹、上涨"
+              "right": "明显上涨"
             },
             {
               "id": "selloff",
@@ -2001,7 +2001,7 @@
             }
           ],
           "answer": 0,
-          "why": "rally：价格在一段时间下跌后出现的持续上涨。"
+          "why": "rally：股票、债券或其他资产的价格出现明显上涨。"
         }
       ]
     },
@@ -3088,11 +3088,11 @@
               "art": "surplus"
             },
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，未扣除成本。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -3109,11 +3109,11 @@
           "stem": "earnings 是什么意思？",
           "options": [
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，未扣除成本。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             },
             {
@@ -3138,11 +3138,11 @@
           "stem": "revenue 是什么意思？",
           "options": [
             {
-              "text": "公司销售商品或服务获得的总收入，未扣除成本。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             },
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
@@ -3215,7 +3215,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一定时期内扣除成本后的净利润，常按季度报告。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         },
         {
           "id": "u3l1-revenue-s",
@@ -3245,7 +3245,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue：公司销售商品或服务获得的总收入，未扣除成本。"
+          "why": "revenue：公司销售商品或提供服务获得的收入，尚未扣除经营成本。"
         },
         {
           "id": "u3l1-deficit-t",
@@ -3412,7 +3412,7 @@
               "art": "deficit"
             },
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             }
           ],
@@ -3441,7 +3441,7 @@
               "art": "deficit"
             },
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             }
           ],
@@ -3458,11 +3458,11 @@
           "stem": "dividend 是什么意思？",
           "options": [
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
-              "text": "公司在一定时期内扣除成本后的净利润，常按季度报告。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
@@ -3470,7 +3470,7 @@
               "art": "deficit"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，未扣除成本。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -3565,7 +3565,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         },
         {
           "id": "u3l2-profit-t",
@@ -3878,7 +3878,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一定时期内扣除成本后的净利润，常按季度报告。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         },
         {
           "id": "u3r-revenue-s",
@@ -3908,7 +3908,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue：公司销售商品或服务获得的总收入，未扣除成本。"
+          "why": "revenue：公司销售商品或提供服务获得的收入，尚未扣除经营成本。"
         },
         {
           "id": "u3r-profit-s",
@@ -3998,7 +3998,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         },
         {
           "id": "u3r-deficit-t",
@@ -4159,7 +4159,7 @@
           "stem": "guidance 是什么意思？",
           "options": [
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -4167,7 +4167,7 @@
               "art": "forecast"
             },
             {
-              "text": "多位分析师预测的平均值，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -4192,11 +4192,11 @@
               "art": "forecast"
             },
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
-              "text": "多位分析师预测的平均值，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -4217,7 +4217,7 @@
           "stem": "consensus 是什么意思？",
           "options": [
             {
-              "text": "多位分析师预测的平均值，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -4225,7 +4225,7 @@
               "art": "estimate"
             },
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -4264,7 +4264,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：公司管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         },
         {
           "id": "u4l1-forecast-s",
@@ -4324,7 +4324,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均值，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         },
         {
           "id": "u4l1-guidance-t",
@@ -4458,7 +4458,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：公司管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         }
       ]
     },
@@ -4483,11 +4483,11 @@
               "art": "estimate"
             },
             {
-              "text": "多位分析师预测的平均值，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -4508,15 +4508,15 @@
           "stem": "bond 是什么意思？",
           "options": [
             {
-              "text": "政府或企业发行的债务凭证，承诺按期付息并在到期时偿还本金。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             },
             {
-              "text": "投资收益相对于投入价格的比率，债券价格下跌时收益率上升。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。",
               "art": "yield"
             },
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -4537,15 +4537,15 @@
           "stem": "yield 是什么意思？",
           "options": [
             {
-              "text": "投资收益相对于投入价格的比率，债券价格下跌时收益率上升。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。",
               "art": "yield"
             },
             {
-              "text": "政府或企业发行的债务凭证，承诺按期付息并在到期时偿还本金。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             },
             {
-              "text": "公司管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -4614,7 +4614,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond：政府或企业发行的债务凭证，承诺按期付息并在到期时偿还本金。"
+          "why": "bond：由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。"
         },
         {
           "id": "u4l2-yield-s",
@@ -4644,7 +4644,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield：投资收益相对于投入价格的比率，债券价格下跌时收益率上升。"
+          "why": "yield：用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。"
         },
         {
           "id": "u4l2-estimate-t",
@@ -4883,7 +4883,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：公司管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         },
         {
           "id": "u4r-forecast-s",
@@ -4943,7 +4943,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均值，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         },
         {
           "id": "u4r-estimate-s",
@@ -5003,7 +5003,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond：政府或企业发行的债务凭证，承诺按期付息并在到期时偿还本金。"
+          "why": "bond：由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。"
         },
         {
           "id": "u4r-yield-s",
@@ -5033,7 +5033,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield：投资收益相对于投入价格的比率，债券价格下跌时收益率上升。"
+          "why": "yield：用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。"
         },
         {
           "id": "u4r-guidance-t",
@@ -5173,7 +5173,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：公司管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         }
       ]
     },
@@ -5194,11 +5194,11 @@
           "stem": "inflation 是什么意思？",
           "options": [
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             },
             {
@@ -5223,15 +5223,15 @@
           "stem": "interest rate 是什么意思？",
           "options": [
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             },
             {
-              "text": "投资收益相对于投入价格的比率，债券价格下跌时收益率上升。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。同一只固定现金流债券的价格越低，到期收益率越高。",
               "art": "yield"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -5260,11 +5260,11 @@
               "art": "rate cut"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             }
           ],
@@ -5299,7 +5299,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         },
         {
           "id": "u5l1-interest rate-s",
@@ -5329,7 +5329,7 @@
             }
           ],
           "answer": 0,
-          "why": "interest rate：借款成本占本金的比率，由央行政策利率引导。"
+          "why": "interest rate：一定期间内的利息占本金的百分比，通常按年表示。"
         },
         {
           "id": "u5l1-rate hike-s",
@@ -5494,7 +5494,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         }
       ]
     },
@@ -5523,11 +5523,11 @@
               "art": "rate hike"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             }
           ],
@@ -5548,11 +5548,11 @@
               "art": "central bank"
             },
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -5573,7 +5573,7 @@
           "stem": "currency 是什么意思？",
           "options": [
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -5581,11 +5581,11 @@
               "art": "exchange rate"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
-              "text": "借款成本占本金的比率，由央行政策利率引导。",
+              "text": "一定期间内的利息占本金的百分比，通常按年表示。",
               "art": "interest rate"
             }
           ],
@@ -5680,7 +5680,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         },
         {
           "id": "u5l2-rate cut-t",
@@ -5899,7 +5899,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         },
         {
           "id": "u5r-interest rate-s",
@@ -5929,7 +5929,7 @@
             }
           ],
           "answer": 0,
-          "why": "interest rate：借款成本占本金的比率，由央行政策利率引导。"
+          "why": "interest rate：一定期间内的利息占本金的百分比，通常按年表示。"
         },
         {
           "id": "u5r-rate hike-s",
@@ -6049,7 +6049,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         },
         {
           "id": "u5r-inflation-t",
@@ -6189,7 +6189,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         }
       ]
     },
@@ -6214,7 +6214,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -6251,7 +6251,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "公司股价乘以总股本，代表市场对公司的整体估值。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             }
           ],
@@ -6280,7 +6280,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "公司股价乘以总股本，代表市场对公司的整体估值。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             }
           ],
@@ -6530,11 +6530,11 @@
           "stem": "market cap 是什么意思？",
           "options": [
             {
-              "text": "公司股价乘以总股本，代表市场对公司的整体估值。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             },
             {
@@ -6559,11 +6559,11 @@
           "stem": "valuation 是什么意思？",
           "options": [
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             },
             {
-              "text": "公司股价乘以总股本，代表市场对公司的整体估值。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
@@ -6588,11 +6588,11 @@
           "stem": "P/E 是什么意思？",
           "options": [
             {
-              "text": "股价除以每股收益，衡量投资者愿意为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             },
             {
-              "text": "公司股价乘以总股本，代表市场对公司的整体估值。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
@@ -6614,7 +6614,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "整个公司在股市里一共值多少钱。",
+          "story": "公司所有在外流通股份的总市值。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -6635,7 +6635,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：公司股价乘以总股本，代表市场对公司的整体估值。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         },
         {
           "id": "u6l2-valuation-s",
@@ -6665,7 +6665,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation：对资产或公司内在价值的判断与估算。"
+          "why": "valuation：对资产或公司价值的估算，也可指估算出的价值。"
         },
         {
           "id": "u6l2-p/e-s",
@@ -6695,7 +6695,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E：股价除以每股收益，衡量投资者愿意为每块钱利润付多少钱。"
+          "why": "P/E：股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。"
         },
         {
           "id": "u6l2-market cap-t",
@@ -6828,7 +6828,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：公司股价乘以总股本，代表市场对公司的整体估值。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         }
       ]
     },
@@ -7002,7 +7002,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "整个公司在股市里一共值多少钱。",
+          "story": "公司所有在外流通股份的总市值。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -7023,7 +7023,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：公司股价乘以总股本，代表市场对公司的整体估值。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         },
         {
           "id": "u6r-valuation-s",
@@ -7053,7 +7053,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation：对资产或公司内在价值的判断与估算。"
+          "why": "valuation：对资产或公司价值的估算，也可指估算出的价值。"
         },
         {
           "id": "u6r-p/e-s",
@@ -7083,7 +7083,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E：股价除以每股收益，衡量投资者愿意为每块钱利润付多少钱。"
+          "why": "P/E：股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。"
         },
         {
           "id": "u6r-exchange rate-t",
@@ -7252,7 +7252,7 @@
               "art": "blue chip"
             },
             {
-              "text": "通过投标竞价方式发行或出售资产的过程。",
+              "text": "通过竞价进行的出售或发行。",
               "art": "auction"
             },
             {
@@ -7281,7 +7281,7 @@
               "art": "index"
             },
             {
-              "text": "通过投标竞价方式发行或出售资产的过程。",
+              "text": "通过竞价进行的出售或发行。",
               "art": "auction"
             },
             {
@@ -7302,7 +7302,7 @@
           "stem": "auction 是什么意思？",
           "options": [
             {
-              "text": "通过投标竞价方式发行或出售资产的过程。",
+              "text": "通过竞价进行的出售或发行。",
               "art": "auction"
             },
             {
@@ -7409,7 +7409,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction：通过投标竞价方式发行或出售资产的过程。"
+          "why": "auction：通过竞价进行的出售或发行。"
         },
         {
           "id": "u7l1-index-t",
@@ -7568,7 +7568,7 @@
               "art": "issuance"
             },
             {
-              "text": "通过投标竞价方式发行或出售资产的过程。",
+              "text": "通过竞价进行的出售或发行。",
               "art": "auction"
             },
             {
@@ -7622,7 +7622,7 @@
           "stem": "volatility 是什么意思？",
           "options": [
             {
-              "text": "资产价格在一定时期内波动的幅度与频率。",
+              "text": "收益率波动的程度，常用一定时期内收益率的标准差衡量。",
               "art": "volatility"
             },
             {
@@ -7729,7 +7729,7 @@
             }
           ],
           "answer": 0,
-          "why": "volatility：资产价格在一定时期内波动的幅度与频率。"
+          "why": "volatility：收益率波动的程度，常用一定时期内收益率的标准差衡量。"
         },
         {
           "id": "u7l2-issuance-t",
@@ -8008,7 +8008,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction：通过投标竞价方式发行或出售资产的过程。"
+          "why": "auction：通过竞价进行的出售或发行。"
         },
         {
           "id": "u7r-issuance-s",
@@ -8098,7 +8098,7 @@
             }
           ],
           "answer": 0,
-          "why": "volatility：资产价格在一定时期内波动的幅度与频率。"
+          "why": "volatility：收益率波动的程度，常用一定时期内收益率的标准差衡量。"
         },
         {
           "id": "u7r-index-t",

@@ -50,6 +50,7 @@
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "回测",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -67,6 +68,7 @@
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "样本内",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -84,6 +86,7 @@
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "样本外",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -101,6 +104,7 @@
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "滚动验证",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -118,6 +122,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "基准",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -135,6 +140,7 @@
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "过拟合",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -152,6 +158,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "未来函数",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -169,6 +176,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "幸存者偏差",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -181,11 +189,12 @@
       "definition": "Testing hypotheses repeatedly on the same data until a statistically significant result appears by chance, then treating it as a finding.",
       "example": "Data snooping appears if we try many variants and report the best.",
       "mixUp": "multiple testing",
-      "mixUpWhy": "Data snooping is the habit of hunting; multiple testing is the statistical consequence that produces the false positives.",
+      "mixUpWhy": "Data snooping is repeated searching on the same data. Multiple testing creates more opportunities for false positives.",
       "mixUpType": "coexist",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "数据挖掘（诱导）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -194,15 +203,16 @@
       "id": "multiple testing",
       "unit": 2,
       "term": "multiple testing",
-      "caption": "Run many tests and false positives show up on schedule.",
-      "definition": "The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset.",
-      "example": "At a 5% level, twenty independent tests produce roughly one false positive by construction.",
+      "caption": "Testing many hypotheses creates more chances for a false positive.",
+      "definition": "Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive.",
+      "example": "With multiple testing, 20 independent tests of true nulls at the 5% level give about a 64% chance of at least one false positive.",
       "mixUp": "data snooping",
-      "mixUpWhy": "Multiple testing is the statistical fact; data snooping is how that fact gets exploited.",
+      "mixUpWhy": "Multiple testing examines a family of hypotheses. Data snooping uses repeated searches on the same data to select results that look promising.",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "多重检验",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -212,14 +222,15 @@
       "unit": 3,
       "term": "sharpe ratio",
       "caption": "Return earned per unit of the bumpiness endured.",
-      "definition": "Excess return divided by return volatility — the reward per unit of risk taken.",
+      "definition": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
       "example": "In-sample the strategy produces a Sharpe ratio of 1.4.",
       "mixUp": "max drawdown",
-      "mixUpWhy": "Sharpe looks at average volatility (how smooth the ride was); max drawdown looks at the single worst fall. A high Sharpe can still hide a deep drawdown.",
+      "mixUpWhy": "Sharpe ratio relates average excess return to volatility. Max drawdown measures the largest observed peak-to-trough fall. A high Sharpe ratio can coexist with a deep drawdown.",
       "mixUpType": "coexist",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
       ],
+      "termZh": "夏普比",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -237,6 +248,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "最大回撤",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -254,6 +266,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "胜率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -266,11 +279,12 @@
       "definition": "The expected profit or loss per trade: win rate times average win, minus loss rate times average loss.",
       "example": "The expectancy per trade is 0.6%.",
       "mixUp": "hit rate",
-      "mixUpWhy": "Expectancy is weighted by size; hit rate only counts frequency.",
+      "mixUpWhy": "Expectancy weights average gains and losses by how often they occur. Hit rate measures the share of trades that win.",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "期望收益",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -280,14 +294,15 @@
       "unit": 3,
       "term": "alpha",
       "caption": "The part left over after the market's contribution is removed.",
-      "definition": "Risk-adjusted excess return over a benchmark — the strategy's own contribution.",
+      "definition": "Return beyond what a specified benchmark model predicts for the measured risk exposures.",
       "example": "Alpha against the benchmark is 4.2% a year.",
       "mixUp": "beta",
-      "mixUpWhy": "Alpha is the excess over the benchmark (skill); beta is how much of the market you carry (exposure).",
+      "mixUpWhy": "Alpha is the model-adjusted residual return. Beta measures sensitivity to the benchmark. An alpha estimate alone cannot establish skill.",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "阿尔法（超额收益）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -298,13 +313,14 @@
       "term": "beta",
       "caption": "How much you move when the market moves one percent.",
       "definition": "An asset's systematic exposure to the market, measuring sensitivity to market moves.",
-      "example": "With a beta of 0.35, most of the return is not explained by market exposure.",
+      "example": "An estimated beta of 0.35 means a one-point rise in benchmark excess return corresponds to a 0.35-point rise in fitted fund excess return.",
       "mixUp": "alpha",
       "mixUpWhy": "Beta is exposure (how much you ride the market); alpha is what is left after that exposure is accounted for.",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "贝塔（市场敏感度）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -322,6 +338,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "跟踪误差",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -339,6 +356,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "标的池",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -356,6 +374,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "再平衡",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -373,6 +392,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "仓位管理",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -390,6 +410,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "换手率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -407,6 +428,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "相关性",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -424,6 +446,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "敞口",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -441,6 +464,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "交易成本",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -458,6 +482,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "滑点",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -475,6 +500,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "容量约束",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -492,6 +518,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "流动性约束",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -509,6 +536,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "压力测试",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -526,6 +554,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "情景分析",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -535,14 +564,15 @@
       "unit": 6,
       "term": "value at risk",
       "caption": "The loss you should not exceed on a given share of days.",
-      "definition": "The maximum expected loss over a holding period at a given confidence level.",
+      "definition": "A quantile of the modeled loss distribution for a specified holding period and confidence level.",
       "example": "Value at risk at the 95% level is 2.1% daily.",
       "mixUp": "max drawdown",
-      "mixUpWhy": "VaR is a threshold not exceeded 95% of the time; max drawdown is the deepest fall that actually happened. VaR routinely understates tail risk.",
+      "mixUpWhy": "A 95% VaR marks a loss threshold that about 5% of outcomes exceed in a continuous model. It gives no size for those losses. Max drawdown measures the deepest observed peak-to-trough decline.",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "风险价值（VaR）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -560,6 +590,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "敏感性",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -577,6 +608,7 @@
       "sourceIds": [
         "hull-derivatives-11e-2021"
       ],
+      "termZh": "稳健性",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -1986,7 +2018,7 @@
               "art": "data snooping"
             },
             {
-              "text": "The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset.",
+              "text": "Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive.",
               "art": "multiple testing"
             },
             {
@@ -1999,7 +2031,7 @@
             }
           ],
           "answer": 0,
-          "why": "Data snooping is the habit of hunting; multiple testing is the statistical consequence that produces the false positives."
+          "why": "Data snooping is repeated searching on the same data. Multiple testing creates more opportunities for false positives."
         },
         {
           "id": "u2l2-multiple testing-m",
@@ -2011,7 +2043,7 @@
           "stem": "What does multiple testing mean?",
           "options": [
             {
-              "text": "The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset.",
+              "text": "Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive.",
               "art": "multiple testing"
             },
             {
@@ -2028,7 +2060,7 @@
             }
           ],
           "answer": 0,
-          "why": "Multiple testing is the statistical fact; data snooping is how that fact gets exploited."
+          "why": "Multiple testing examines a family of hypotheses. Data snooping uses repeated searches on the same data to select results that look promising."
         },
         {
           "id": "u2l2-data snooping-s",
@@ -2067,7 +2099,7 @@
           "termIds": [
             "multiple testing"
           ],
-          "story": "Run many tests and false positives show up on schedule.",
+          "story": "Testing many hypotheses creates more chances for a false positive.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -2088,7 +2120,7 @@
             }
           ],
           "answer": 0,
-          "why": "multiple testing: The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset."
+          "why": "multiple testing: Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive."
         },
         {
           "id": "u2l2-data snooping-t",
@@ -2110,7 +2142,7 @@
           ],
           "stem": "multiple testing means: Rummaging through one dataset until something looks significant.",
           "answer": false,
-          "why": "Multiple testing is the statistical fact; data snooping is how that fact gets exploited."
+          "why": "Multiple testing examines a family of hypotheses. Data snooping uses repeated searches on the same data to select results that look promising."
         },
         {
           "id": "u2l2-data snooping-f",
@@ -2125,7 +2157,7 @@
             "multiple testing"
           ],
           "answer": "data snooping",
-          "why": "Data snooping is the habit of hunting; multiple testing is the statistical consequence that produces the false positives."
+          "why": "Data snooping is repeated searching on the same data. Multiple testing creates more opportunities for false positives."
         },
         {
           "id": "u2l2-multiple testing-f",
@@ -2140,7 +2172,7 @@
             "data snooping"
           ],
           "answer": "multiple testing",
-          "why": "Multiple testing is the statistical fact; data snooping is how that fact gets exploited."
+          "why": "Multiple testing examines a family of hypotheses. Data snooping uses repeated searches on the same data to select results that look promising."
         },
         {
           "id": "u2l2-data snooping-a",
@@ -2184,7 +2216,7 @@
             {
               "id": "multiple testing",
               "left": "multiple testing",
-              "right": "Run many tests and false positives show up on schedule."
+              "right": "Testing many hypotheses creates more chances for a false positive."
             }
           ],
           "why": "Match each term to what it means."
@@ -2400,7 +2432,7 @@
           "termIds": [
             "multiple testing"
           ],
-          "story": "Run many tests and false positives show up on schedule.",
+          "story": "Testing many hypotheses creates more chances for a false positive.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -2421,7 +2453,7 @@
             }
           ],
           "answer": 0,
-          "why": "multiple testing: The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset."
+          "why": "multiple testing: Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive."
         },
         {
           "id": "u2r-overfitting-t",
@@ -2463,9 +2495,9 @@
           "termIds": [
             "data snooping"
           ],
-          "stem": "data snooping means: Run many tests and false positives show up on schedule.",
+          "stem": "data snooping means: Testing many hypotheses creates more chances for a false positive.",
           "answer": false,
-          "why": "Data snooping is the habit of hunting; multiple testing is the statistical consequence that produces the false positives."
+          "why": "Data snooping is repeated searching on the same data. Multiple testing creates more opportunities for false positives."
         },
         {
           "id": "u2r-multiple testing-t",
@@ -2474,9 +2506,9 @@
           "termIds": [
             "multiple testing"
           ],
-          "stem": "multiple testing means: Run many tests and false positives show up on schedule.",
+          "stem": "multiple testing means: Testing many hypotheses creates more chances for a false positive.",
           "answer": true,
-          "why": "multiple testing: The statistical fact that the chance of at least one false positive rises with the number of tests run on one dataset."
+          "why": "multiple testing: Testing a family of hypotheses. With independent tests of true null hypotheses, more tests at the same significance level raise the chance of at least one false positive."
         },
         {
           "id": "u2r-match",
@@ -2512,7 +2544,7 @@
             {
               "id": "multiple testing",
               "left": "multiple testing",
-              "right": "Run many tests and false positives show up on schedule."
+              "right": "Testing many hypotheses creates more chances for a false positive."
             }
           ],
           "why": "Match each term to what it means."
@@ -2565,7 +2597,7 @@
           "stem": "What does sharpe ratio mean?",
           "options": [
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -2582,7 +2614,7 @@
             }
           ],
           "answer": 0,
-          "why": "Sharpe looks at average volatility (how smooth the ride was); max drawdown looks at the single worst fall. A high Sharpe can still hide a deep drawdown."
+          "why": "Sharpe ratio relates average excess return to volatility. Max drawdown measures the largest observed peak-to-trough fall. A high Sharpe ratio can coexist with a deep drawdown."
         },
         {
           "id": "u3l1-max drawdown-m",
@@ -2598,11 +2630,11 @@
               "art": "max drawdown"
             },
             {
-              "text": "The maximum expected loss over a holding period at a given confidence level.",
+              "text": "A quantile of the modeled loss distribution for a specified holding period and confidence level.",
               "art": "value at risk"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -2631,7 +2663,7 @@
               "art": "expectancy"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -2660,7 +2692,7 @@
               "art": "hit rate"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -2669,7 +2701,7 @@
             }
           ],
           "answer": 0,
-          "why": "Expectancy is weighted by size; hit rate only counts frequency."
+          "why": "Expectancy weights average gains and losses by how often they occur. Hit rate measures the share of trades that win."
         },
         {
           "id": "u3l1-sharpe ratio-s",
@@ -2699,7 +2731,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         },
         {
           "id": "u3l1-max drawdown-s",
@@ -2800,7 +2832,7 @@
           ],
           "stem": "sharpe ratio means: Return earned per unit of the bumpiness endured.",
           "answer": true,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         },
         {
           "id": "u3l1-max drawdown-t",
@@ -2833,7 +2865,7 @@
           ],
           "stem": "expectancy means: How many trades made money, as a share of all trades.",
           "answer": false,
-          "why": "Expectancy is weighted by size; hit rate only counts frequency."
+          "why": "Expectancy weights average gains and losses by how often they occur. Hit rate measures the share of trades that win."
         },
         {
           "id": "u3l1-sharpe ratio-f",
@@ -2850,7 +2882,7 @@
             "expectancy"
           ],
           "answer": "sharpe ratio",
-          "why": "Sharpe looks at average volatility (how smooth the ride was); max drawdown looks at the single worst fall. A high Sharpe can still hide a deep drawdown."
+          "why": "Sharpe ratio relates average excess return to volatility. Max drawdown measures the largest observed peak-to-trough fall. A high Sharpe ratio can coexist with a deep drawdown."
         },
         {
           "id": "u3l1-max drawdown-f",
@@ -2901,7 +2933,7 @@
             "max drawdown"
           ],
           "answer": "expectancy",
-          "why": "Expectancy is weighted by size; hit rate only counts frequency."
+          "why": "Expectancy weights average gains and losses by how often they occur. Hit rate measures the share of trades that win."
         },
         {
           "id": "u3l1-sharpe ratio-a",
@@ -3041,7 +3073,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         }
       ]
     },
@@ -3062,7 +3094,7 @@
           "stem": "What does alpha mean?",
           "options": [
             {
-              "text": "Risk-adjusted excess return over a benchmark — the strategy's own contribution.",
+              "text": "Return beyond what a specified benchmark model predicts for the measured risk exposures.",
               "art": "alpha"
             },
             {
@@ -3070,7 +3102,7 @@
               "art": "beta"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -3079,7 +3111,7 @@
             }
           ],
           "answer": 0,
-          "why": "Alpha is the excess over the benchmark (skill); beta is how much of the market you carry (exposure)."
+          "why": "Alpha is the model-adjusted residual return. Beta measures sensitivity to the benchmark. An alpha estimate alone cannot establish skill."
         },
         {
           "id": "u3l2-beta-m",
@@ -3095,11 +3127,11 @@
               "art": "beta"
             },
             {
-              "text": "Risk-adjusted excess return over a benchmark — the strategy's own contribution.",
+              "text": "Return beyond what a specified benchmark model predicts for the measured risk exposures.",
               "art": "alpha"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -3124,11 +3156,11 @@
               "art": "tracking error"
             },
             {
-              "text": "Risk-adjusted excess return over a benchmark — the strategy's own contribution.",
+              "text": "Return beyond what a specified benchmark model predicts for the measured risk exposures.",
               "art": "alpha"
             },
             {
-              "text": "Excess return divided by return volatility — the reward per unit of risk taken.",
+              "text": "Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period.",
               "art": "sharpe ratio"
             },
             {
@@ -3167,7 +3199,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha: Risk-adjusted excess return over a benchmark — the strategy's own contribution."
+          "why": "alpha: Return beyond what a specified benchmark model predicts for the measured risk exposures."
         },
         {
           "id": "u3l2-beta-s",
@@ -3238,7 +3270,7 @@
           ],
           "stem": "alpha means: The part left over after the market's contribution is removed.",
           "answer": true,
-          "why": "alpha: Risk-adjusted excess return over a benchmark — the strategy's own contribution."
+          "why": "alpha: Return beyond what a specified benchmark model predicts for the measured risk exposures."
         },
         {
           "id": "u3l2-beta-t",
@@ -3276,7 +3308,7 @@
             "tracking error"
           ],
           "answer": "alpha",
-          "why": "Alpha is the excess over the benchmark (skill); beta is how much of the market you carry (exposure)."
+          "why": "Alpha is the model-adjusted residual return. Beta measures sensitivity to the benchmark. An alpha estimate alone cannot establish skill."
         },
         {
           "id": "u3l2-beta-f",
@@ -3285,7 +3317,7 @@
           "termIds": [
             "beta"
           ],
-          "story": "With a ____ of 0.35, most of the return is not explained by market exposure.",
+          "story": "An estimated ____ of 0.35 means a one-point rise in benchmark excess return corresponds to a 0.35-point rise in fitted fund excess return.",
           "bank": [
             "beta",
             "alpha",
@@ -3386,7 +3418,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha: Risk-adjusted excess return over a benchmark — the strategy's own contribution."
+          "why": "alpha: Return beyond what a specified benchmark model predicts for the measured risk exposures."
         }
       ]
     },
@@ -3479,7 +3511,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         },
         {
           "id": "u3r-max drawdown-s",
@@ -3599,7 +3631,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha: Risk-adjusted excess return over a benchmark — the strategy's own contribution."
+          "why": "alpha: Return beyond what a specified benchmark model predicts for the measured risk exposures."
         },
         {
           "id": "u3r-beta-s",
@@ -3670,7 +3702,7 @@
           ],
           "stem": "sharpe ratio means: Return earned per unit of the bumpiness endured.",
           "answer": true,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         },
         {
           "id": "u3r-max drawdown-t",
@@ -3703,7 +3735,7 @@
           ],
           "stem": "expectancy means: How many trades made money, as a share of all trades.",
           "answer": false,
-          "why": "Expectancy is weighted by size; hit rate only counts frequency."
+          "why": "Expectancy weights average gains and losses by how often they occur. Hit rate measures the share of trades that win."
         },
         {
           "id": "u3r-alpha-t",
@@ -3714,7 +3746,7 @@
           ],
           "stem": "alpha means: The part left over after the market's contribution is removed.",
           "answer": true,
-          "why": "alpha: Risk-adjusted excess return over a benchmark — the strategy's own contribution."
+          "why": "alpha: Return beyond what a specified benchmark model predicts for the measured risk exposures."
         },
         {
           "id": "u3r-beta-t",
@@ -3816,7 +3848,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio: Excess return divided by return volatility — the reward per unit of risk taken."
+          "why": "sharpe ratio: Mean excess return over the risk-free rate divided by the standard deviation of excess returns, measured over a consistent period."
         }
       ]
     },
@@ -5811,7 +5843,7 @@
               "art": "scenario analysis"
             },
             {
-              "text": "The maximum expected loss over a holding period at a given confidence level.",
+              "text": "A quantile of the modeled loss distribution for a specified holding period and confidence level.",
               "art": "value at risk"
             },
             {
@@ -5840,7 +5872,7 @@
               "art": "stress test"
             },
             {
-              "text": "The maximum expected loss over a holding period at a given confidence level.",
+              "text": "A quantile of the modeled loss distribution for a specified holding period and confidence level.",
               "art": "value at risk"
             },
             {
@@ -5861,7 +5893,7 @@
           "stem": "What does value at risk mean?",
           "options": [
             {
-              "text": "The maximum expected loss over a holding period at a given confidence level.",
+              "text": "A quantile of the modeled loss distribution for a specified holding period and confidence level.",
               "art": "value at risk"
             },
             {
@@ -5878,7 +5910,7 @@
             }
           ],
           "answer": 0,
-          "why": "VaR is a threshold not exceeded 95% of the time; max drawdown is the deepest fall that actually happened. VaR routinely understates tail risk."
+          "why": "A 95% VaR marks a loss threshold that about 5% of outcomes exceed in a continuous model. It gives no size for those losses. Max drawdown measures the deepest observed peak-to-trough decline."
         },
         {
           "id": "u6l1-stress test-s",
@@ -5968,7 +6000,7 @@
             }
           ],
           "answer": 0,
-          "why": "value at risk: The maximum expected loss over a holding period at a given confidence level."
+          "why": "value at risk: A quantile of the modeled loss distribution for a specified holding period and confidence level."
         },
         {
           "id": "u6l1-stress test-t",
@@ -6001,7 +6033,7 @@
           ],
           "stem": "value at risk means: The loss you should not exceed on a given share of days.",
           "answer": true,
-          "why": "value at risk: The maximum expected loss over a holding period at a given confidence level."
+          "why": "value at risk: A quantile of the modeled loss distribution for a specified holding period and confidence level."
         },
         {
           "id": "u6l1-stress test-f",
@@ -6050,7 +6082,7 @@
             "scenario analysis"
           ],
           "answer": "value at risk",
-          "why": "VaR is a threshold not exceeded 95% of the time; max drawdown is the deepest fall that actually happened. VaR routinely understates tail risk."
+          "why": "A 95% VaR marks a loss threshold that about 5% of outcomes exceed in a continuous model. It gives no size for those losses. Max drawdown measures the deepest observed peak-to-trough decline."
         },
         {
           "id": "u6l1-stress test-a",
@@ -6581,7 +6613,7 @@
             }
           ],
           "answer": 0,
-          "why": "value at risk: The maximum expected loss over a holding period at a given confidence level."
+          "why": "value at risk: A quantile of the modeled loss distribution for a specified holding period and confidence level."
         },
         {
           "id": "u6r-sensitivity-s",
@@ -6674,7 +6706,7 @@
           ],
           "stem": "value at risk means: The loss you should not exceed on a given share of days.",
           "answer": true,
-          "why": "value at risk: The maximum expected loss over a holding period at a given confidence level."
+          "why": "value at risk: A quantile of the modeled loss distribution for a specified holding period and confidence level."
         },
         {
           "id": "u6r-sensitivity-t",

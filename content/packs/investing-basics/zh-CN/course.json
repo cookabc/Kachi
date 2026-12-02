@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "investing-basics",
-  "contentVersion": "2026.11.15-basics.1",
+  "contentVersion": "2026.12.02-basics.2",
   "locale": "zh-CN",
-  "generatedAt": "2026.11.15-basics.1",
+  "generatedAt": "2026.12.02-basics.2",
   "units": [
     {
       "id": 1,
@@ -24,6 +24,11 @@
       "id": 4,
       "title": "看懂净值、价格和费用",
       "blurb": "同一只基金，账面值、成交价和收费口径各不相同。"
+    },
+    {
+      "id": 5,
+      "title": "读懂美股报价与下单",
+      "blurb": "先辨认买卖报价，再看订单何时生效、按什么条件成交。"
     }
   ],
   "concepts": [
@@ -65,7 +70,7 @@
         "misconception": "债券有到期日，也可能违约；提前卖出的价格可能低于买入价。"
       },
       "caption": "把钱借给发行人，拿到约定偿付的凭证。",
-      "definition": "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+      "definition": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
       "example": "The bond promises repayment at maturity rather than ownership of the issuer.",
       "mixUp": "stock",
       "mixUpWhy": "bond 的持有人是债权人；stock 的持有人是股东。还本付息是合同义务，不是无风险保证。",
@@ -437,6 +442,157 @@
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
+    },
+    {
+      "id": "bid",
+      "unit": 5,
+      "term": "bid",
+      "aliases": [
+        "bid price"
+      ],
+      "learning": {
+        "workedExample": "教学假设中，买方最高报 24.90 美元，卖方最低报 25.10 美元。两边报价相差 0.20 美元。",
+        "application": "读报价时同时看价格和挂单数量。市价卖单如果吃完最优买价的挂单，剩余数量可能以更低价成交。",
+        "misconception": "挂在报价栏里的价格会变，成交回报里的价格才说明实际卖了多少钱。"
+      },
+      "caption": "报价栏里，买方目前报出的最高价格。",
+      "definition": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+      "example": "The bid rose to $24.90 after a buyer offered to pay more.",
+      "mixUp": "ask",
+      "mixUpWhy": "bid 来自买方，ask 来自卖方。想立即卖出时，先看买方报价和挂单数量。",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "basics-quote"
+      ],
+      "termZh": "买方报价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "ask",
+      "unit": 5,
+      "term": "ask",
+      "aliases": [
+        "ask price",
+        "offer price"
+      ],
+      "learning": {
+        "workedExample": "教学假设中，最优卖价 25.10 美元只有 100 股。买入 150 股时，其余 50 股可能要以更高价成交。",
+        "application": "把卖方报价和最近成交价分开读。最近一笔成交的价格可能已经低于当前最低卖价。",
+        "misconception": "买方下单时看到的最低卖价只对应当时可供成交的一定数量。"
+      },
+      "caption": "报价栏里，卖方目前报出的最低价格。",
+      "definition": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+      "example": "The ask rose to $25.15 after sellers withdrew their cheaper offers.",
+      "mixUp": "bid",
+      "mixUpWhy": "ask 来自卖方，bid 来自买方。想立即买入时，先看卖方报价和挂单数量。",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "basics-quote"
+      ],
+      "termZh": "卖方报价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "market order",
+      "unit": 5,
+      "term": "market order",
+      "learning": {
+        "workedExample": "教学假设中，150 股买单分成 100 股按 25.10 美元、50 股按 25.15 美元成交。按股数加权，平均成交价约为 25.12 美元。",
+        "application": "核对成交回报的成交股数和均价。报价在提交订单和成交之间可能已经变化。",
+        "misconception": "下单前看到的最近成交价只记录上一笔交易。"
+      },
+      "caption": "按市场当时可成交的价格尽快买卖。",
+      "definition": "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+      "example": "The market order had no price cap and filled above the last traded price.",
+      "mixUp": "limit order",
+      "mixUpWhy": "市价单优先尽快成交。限价单提供价格边界，等待符合价格条件的对手盘。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "市价单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "limit order",
+      "unit": 5,
+      "term": "limit order",
+      "learning": {
+        "workedExample": "教学假设中，买入限价为 24.95 美元。有对手盘时可以在 24.93 美元成交，25.00 美元则超出限价。",
+        "application": "读订单时先看买卖方向，再看限价和已成交股数。",
+        "misconception": "即使最新成交价触及限价，排队顺序和可成交数量也会影响自己的订单能否成交。"
+      },
+      "caption": "买入设最高价，卖出设最低价。",
+      "definition": "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+      "example": "The limit order could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.",
+      "mixUp": "market order",
+      "mixUpWhy": "限价单约束成交价格。市价单按当时可获得的价格成交，订单本身没有指定限价。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "限价单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "stop order",
+      "unit": 5,
+      "term": "stop order",
+      "aliases": [
+        "stop-loss order"
+      ],
+      "learning": {
+        "workedExample": "教学假设中，卖单触发价是 24.00 美元。价格跳空后按 23.60 美元成交，每股比触发价低 0.40 美元。",
+        "application": "查看券商使用成交价还是报价作为触发依据，再从成交回报核对实际价格。",
+        "misconception": "触发价决定订单何时生效。跳空或流动性不足时，成交价可能明显偏离触发价。"
+      },
+      "caption": "到达触发价后，转为市价单。",
+      "definition": "满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。",
+      "example": "The sell stop order waited for the trigger and then sought a fill at any available price.",
+      "mixUp": "stop-limit order",
+      "mixUpWhy": "两者都要先触发。止损单触发后转为市价单，止损限价单触发后转为限价单。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "止损单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "stop-limit order",
+      "unit": 5,
+      "term": "stop-limit order",
+      "aliases": [
+        "stop limit order"
+      ],
+      "learning": {
+        "workedExample": "教学假设中，卖单以 24.00 美元为触发价、23.90 美元为限价。触发后如最高买价只有 23.60 美元，订单会继续等待。",
+        "application": "在订单详情中分别找出触发价和限价，再看状态是已触发、部分成交还是已全部成交。",
+        "misconception": "「已触发」表示限价单已生效，能否成交还取决于报价和可成交数量。"
+      },
+      "caption": "到达触发价后，转为限价单。",
+      "definition": "满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。",
+      "example": "The sell stop-limit order activated but stayed open because bids were below its minimum sell price.",
+      "mixUp": "stop order",
+      "mixUpWhy": "止损限价单触发后仍有价格边界。普通止损单触发后按市场当时可获得的价格执行。",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "止损限价单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
     }
   ],
   "lessons": [
@@ -461,7 +617,7 @@
               "art": "stock"
             },
             {
-              "text": "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             },
             {
@@ -486,7 +642,7 @@
           "stem": "bond 是什么意思？",
           "options": [
             {
-              "text": "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             },
             {
@@ -512,7 +668,7 @@
           "termIds": [
             "stock"
           ],
-          "story": "买下一家公司的部分所有权。",
+          "story": "只区分所有权和债权，不判断具体股份类别。哪一类证券代表对公司的所有权？",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -563,7 +719,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond：发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。"
+          "why": "bond：由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。"
         },
         {
           "id": "u1l1-stock-t",
@@ -690,7 +846,7 @@
               "art": "stock"
             },
             {
-              "text": "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             }
           ],
@@ -719,7 +875,7 @@
               "art": "stock"
             },
             {
-              "text": "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+              "text": "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
               "art": "bond"
             }
           ],
@@ -896,7 +1052,7 @@
           "termIds": [
             "stock"
           ],
-          "story": "买下一家公司的部分所有权。",
+          "story": "只区分所有权和债权，不判断具体股份类别。哪一类证券代表对公司的所有权？",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -947,7 +1103,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond：发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。"
+          "why": "bond：由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。"
         },
         {
           "id": "u1r-common stock-s",
@@ -2969,6 +3125,975 @@
           "why": "NAV：基金资产减去负债得到净资产值；除以流通份额数得到单位净值。基金报价中的 NAV 常指每份数值，应确认口径。"
         }
       ]
+    },
+    {
+      "id": "u5l1",
+      "unit": 5,
+      "title": "读懂美股报价与下单",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u5l1-bid-m",
+          "type": "meaning",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "bid 是什么意思？",
+          "options": [
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            },
+            {
+              "text": "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+              "art": "market order"
+            },
+            {
+              "text": "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid 来自买方，ask 来自卖方。想立即卖出时，先看买方报价和挂单数量。"
+        },
+        {
+          "id": "u5l1-ask-m",
+          "type": "meaning",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "ask 是什么意思？",
+          "options": [
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            },
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+              "art": "market order"
+            },
+            {
+              "text": "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "ask 来自卖方，bid 来自买方。想立即买入时，先看卖方报价和挂单数量。"
+        },
+        {
+          "id": "u5l1-market order-m",
+          "type": "meaning",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "market order 是什么意思？",
+          "options": [
+            {
+              "text": "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+              "art": "market order"
+            },
+            {
+              "text": "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+              "art": "limit order"
+            },
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "市价单优先尽快成交。限价单提供价格边界，等待符合价格条件的对手盘。"
+        },
+        {
+          "id": "u5l1-bid-s",
+          "type": "scenario",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "报价栏显示 24.90 和 25.10 美元。24.90 美元是买家目前愿意支付的最高价。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid：在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。"
+        },
+        {
+          "id": "u5l1-ask-s",
+          "type": "scenario",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "报价栏显示 24.90 和 25.10 美元。25.10 美元是卖家目前愿意接受的最低价。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "ask：在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。"
+        },
+        {
+          "id": "u5l1-market order-s",
+          "type": "scenario",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "买单从提交时立即生效，没有触发条件，也没有最高买价。成交回报显示，100 股以 25.10 美元成交，另 50 股以 25.15 美元成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "market order：按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。"
+        },
+        {
+          "id": "u5l1-bid-t",
+          "type": "truefalse",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "bid：买方报价",
+          "answer": true,
+          "why": "bid 确实是「买方报价」。"
+        },
+        {
+          "id": "u5l1-ask-t",
+          "type": "truefalse",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "ask 就是 买方报价。",
+          "answer": false,
+          "why": "ask 是「卖方报价」，不是「买方报价」。"
+        },
+        {
+          "id": "u5l1-market order-t",
+          "type": "truefalse",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "market order：市价单",
+          "answer": true,
+          "why": "market order 确实是「市价单」。"
+        },
+        {
+          "id": "u5l1-bid-f",
+          "type": "fill",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "The ____ rose to $24.90 after a buyer offered to pay more.",
+          "bank": [
+            "bid",
+            "ask",
+            "market order"
+          ],
+          "answer": "bid",
+          "why": "bid 来自买方，ask 来自卖方。想立即卖出时，先看买方报价和挂单数量。"
+        },
+        {
+          "id": "u5l1-ask-f",
+          "type": "fill",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "The ____ rose to $25.15 after sellers withdrew their cheaper offers.",
+          "bank": [
+            "ask",
+            "bid",
+            "market order"
+          ],
+          "answer": "ask",
+          "why": "ask 来自卖方，bid 来自买方。想立即买入时，先看卖方报价和挂单数量。"
+        },
+        {
+          "id": "u5l1-market order-f",
+          "type": "fill",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "The ____ had no price cap and filled above the last traded price.",
+          "bank": [
+            "market order",
+            "limit order",
+            "bid",
+            "ask"
+          ],
+          "answer": "market order",
+          "why": "市价单优先尽快成交。限价单提供价格边界，等待符合价格条件的对手盘。"
+        },
+        {
+          "id": "u5l1-match",
+          "type": "match",
+          "termIds": [
+            "bid",
+            "ask",
+            "market order"
+          ],
+          "pairs": [
+            {
+              "id": "bid",
+              "left": "bid",
+              "right": "买方报价"
+            },
+            {
+              "id": "ask",
+              "left": "ask",
+              "right": "卖方报价"
+            },
+            {
+              "id": "market order",
+              "left": "market order",
+              "right": "市价单"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u5l1-listen",
+          "type": "listen",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid：在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。"
+        }
+      ]
+    },
+    {
+      "id": "u5l2",
+      "unit": 5,
+      "title": "读懂美股报价与下单（续）",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u5l2-limit order-m",
+          "type": "meaning",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "limit order 是什么意思？",
+          "options": [
+            {
+              "text": "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+              "art": "limit order"
+            },
+            {
+              "text": "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+              "art": "market order"
+            },
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "限价单约束成交价格。市价单按当时可获得的价格成交，订单本身没有指定限价。"
+        },
+        {
+          "id": "u5l2-stop order-m",
+          "type": "meaning",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "stop order 是什么意思？",
+          "options": [
+            {
+              "text": "满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。",
+              "art": "stop order"
+            },
+            {
+              "text": "满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "两者都要先触发。止损单触发后转为市价单，止损限价单触发后转为限价单。"
+        },
+        {
+          "id": "u5l2-stop-limit order-m",
+          "type": "meaning",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "stop-limit order 是什么意思？",
+          "options": [
+            {
+              "text": "满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。",
+              "art": "stop order"
+            },
+            {
+              "text": "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+              "art": "bid"
+            },
+            {
+              "text": "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "止损限价单触发后仍有价格边界。普通止损单触发后按市场当时可获得的价格执行。"
+        },
+        {
+          "id": "u5l2-limit order-s",
+          "type": "scenario",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "买单最多接受每股 24.95 美元。当前卖家至少要 25.10 美元，所以订单仍未成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order：只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。"
+        },
+        {
+          "id": "u5l2-stop order-s",
+          "type": "scenario",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "一张卖单设有 24.00 美元的触发价。价格跳空下跌，订单触发后按当时可得价格执行，以 23.60 美元成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop order：满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。"
+        },
+        {
+          "id": "u5l2-stop-limit order-s",
+          "type": "scenario",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "一张卖单设有 24.00 美元的触发价和 23.90 美元的最低卖价。触发后，买方最高只报 23.60 美元，订单仍未成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop-limit order：满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。"
+        },
+        {
+          "id": "u5l2-limit order-t",
+          "type": "truefalse",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "limit order：限价单",
+          "answer": true,
+          "why": "limit order 确实是「限价单」。"
+        },
+        {
+          "id": "u5l2-stop order-t",
+          "type": "truefalse",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "stop order 就是 止损限价单。",
+          "answer": false,
+          "why": "stop order 是「止损单」，不是「止损限价单」。"
+        },
+        {
+          "id": "u5l2-stop-limit order-t",
+          "type": "truefalse",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "stop-limit order：止损限价单",
+          "answer": true,
+          "why": "stop-limit order 确实是「止损限价单」。"
+        },
+        {
+          "id": "u5l2-limit order-f",
+          "type": "fill",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "The ____ could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.",
+          "bank": [
+            "limit order",
+            "market order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "answer": "limit order",
+          "why": "限价单约束成交价格。市价单按当时可获得的价格成交，订单本身没有指定限价。"
+        },
+        {
+          "id": "u5l2-stop order-f",
+          "type": "fill",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "The sell ____ waited for the trigger and then sought a fill at any available price.",
+          "bank": [
+            "stop order",
+            "stop-limit order",
+            "limit order"
+          ],
+          "answer": "stop order",
+          "why": "两者都要先触发。止损单触发后转为市价单，止损限价单触发后转为限价单。"
+        },
+        {
+          "id": "u5l2-stop-limit order-f",
+          "type": "fill",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "The sell ____ activated but stayed open because bids were below its minimum sell price.",
+          "bank": [
+            "stop-limit order",
+            "stop order",
+            "limit order"
+          ],
+          "answer": "stop-limit order",
+          "why": "止损限价单触发后仍有价格边界。普通止损单触发后按市场当时可获得的价格执行。"
+        },
+        {
+          "id": "u5l2-match",
+          "type": "match",
+          "termIds": [
+            "limit order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "pairs": [
+            {
+              "id": "limit order",
+              "left": "limit order",
+              "right": "限价单"
+            },
+            {
+              "id": "stop order",
+              "left": "stop order",
+              "right": "止损单"
+            },
+            {
+              "id": "stop-limit order",
+              "left": "stop-limit order",
+              "right": "止损限价单"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u5l2-listen",
+          "type": "listen",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order：只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。"
+        }
+      ]
+    },
+    {
+      "id": "u5r",
+      "unit": 5,
+      "title": "读懂美股报价与下单 · 回顾",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u5r-bid-s",
+          "type": "scenario",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "想立即卖出时，交易界面显示对手方最多愿意付 48.80 美元。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid：在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。"
+        },
+        {
+          "id": "u5r-ask-s",
+          "type": "scenario",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "最新成交价为 49.00 美元，目前最便宜的卖单报 49.20 美元。题目问当前最低卖价这一栏。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "ask：在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。"
+        },
+        {
+          "id": "u5r-market order-s",
+          "type": "scenario",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "交易回报显示一张卖单按当时的可得价格立即成交，提交时没有设最低卖价，也无须等待触发。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "market order：按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。"
+        },
+        {
+          "id": "u5r-limit order-s",
+          "type": "scenario",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "一张卖单从提交起就接受每股 49.20 美元或更高的价格。后来部分股票以 49.25 美元成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order：只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。"
+        },
+        {
+          "id": "u5r-stop order-s",
+          "type": "scenario",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "一张买单在价格上涨至 50.00 美元时触发，随后接受当时可得的价格，最后以 50.30 美元成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop order：满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。"
+        },
+        {
+          "id": "u5r-stop-limit order-s",
+          "type": "scenario",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "一张买单在价格上涨至 50.00 美元时触发，但最高接受 50.10 美元。最低卖价升至 50.30 美元时，订单仍未成交。",
+          "stem": "这说的是哪个词？",
+          "options": [
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop-limit order：满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。"
+        },
+        {
+          "id": "u5r-bid-t",
+          "type": "truefalse",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "bid：买方报价",
+          "answer": true,
+          "why": "bid 确实是「买方报价」。"
+        },
+        {
+          "id": "u5r-ask-t",
+          "type": "truefalse",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "ask 就是 买方报价。",
+          "answer": false,
+          "why": "ask 是「卖方报价」，不是「买方报价」。"
+        },
+        {
+          "id": "u5r-market order-t",
+          "type": "truefalse",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "market order：市价单",
+          "answer": true,
+          "why": "market order 确实是「市价单」。"
+        },
+        {
+          "id": "u5r-limit order-t",
+          "type": "truefalse",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "limit order 就是 市价单。",
+          "answer": false,
+          "why": "limit order 是「限价单」，不是「市价单」。"
+        },
+        {
+          "id": "u5r-stop order-t",
+          "type": "truefalse",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "stop order：止损单",
+          "answer": true,
+          "why": "stop order 确实是「止损单」。"
+        },
+        {
+          "id": "u5r-stop-limit order-t",
+          "type": "truefalse",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "stop-limit order 就是 止损单。",
+          "answer": false,
+          "why": "stop-limit order 是「止损限价单」，不是「止损单」。"
+        },
+        {
+          "id": "u5r-match",
+          "type": "match",
+          "termIds": [
+            "bid",
+            "ask",
+            "market order",
+            "limit order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "pairs": [
+            {
+              "id": "bid",
+              "left": "bid",
+              "right": "买方报价"
+            },
+            {
+              "id": "ask",
+              "left": "ask",
+              "right": "卖方报价"
+            },
+            {
+              "id": "market order",
+              "left": "market order",
+              "right": "市价单"
+            },
+            {
+              "id": "limit order",
+              "left": "limit order",
+              "right": "限价单"
+            },
+            {
+              "id": "stop order",
+              "left": "stop order",
+              "right": "止损单"
+            },
+            {
+              "id": "stop-limit order",
+              "left": "stop-limit order",
+              "right": "止损限价单"
+            }
+          ],
+          "why": "把每个词和它的意思对上。"
+        },
+        {
+          "id": "u5r-listen",
+          "type": "listen",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "你听到的是哪个词？",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid：在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。"
+        }
+      ]
     }
   ],
   "sources": [
@@ -3068,6 +4193,24 @@
       "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
       "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/sales-charge-or-load",
       "accessedAt": "2026-11-15",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "basics-quote",
+      "title": "Bid Price",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-price",
+      "accessedAt": "2026-12-02",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "basics-order-types",
+      "title": "Understanding Order Types – Investor Bulletin",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14",
+      "accessedAt": "2026-12-02",
       "kind": "primary",
       "rightsBasis": "facts-only"
     }

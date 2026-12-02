@@ -35,12 +35,12 @@
         "call options"
       ],
       "learning": {
-        "workedExample": "教学假设：股价 80 元，行权价 70 元的看涨期权至少值 10 元内在价值；花 2 元权利金买入，涨过 72 元才回本。",
+        "workedExample": "假设行权价为 70 元，权利金为每股 2 元。到期股价为 72 元时盈亏平衡。到期股价为 80 元时，每股行权所得为 10 元，扣除权利金后盈利 8 元，未计交易费用。",
         "application": "看到 call 就先问三件事：标的、行权价、到期日；权利金里已经包含了这三件事的定价。",
         "misconception": "买看涨期权不是买股票；到期时虚值期权会一文不值，损失上限是全部权利金。"
       },
-      "caption": "一张「以后能按约定价买入」的票。涨了它值钱。",
-      "definition": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+      "caption": "按约定价格买入股票的权利。",
+      "definition": "赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。",
       "example": "She bought a call option to bet on the stock rising without buying the shares.",
       "mixUp": "put option",
       "mixUpWhy": "call option 是按约定价买入的权利，赌上涨；put option 是按约定价卖出的权利，赌下跌。方向相反的一对。",
@@ -62,12 +62,12 @@
         "put options"
       ],
       "learning": {
-        "workedExample": "教学假设：股价 60 元，行权价 70 元的看跌期权至少值 10 元内在价值；股价跌得越深，这张票越值钱。",
+        "workedExample": "假设股价为 60 元，行权价为 70 元，看跌期权的内在价值为每股 10 元。若到期股价为 55 元，每股行权所得为 15 元，未扣除权利金和交易费用。",
         "application": "持仓者买 put option 是给股票买保险；看到 put 报价先想「这保的是哪个价位」。",
         "misconception": "put option 的买方最多亏权利金；卖方被指派时必须按行权价买入股票，跌多深都要接。"
       },
-      "caption": "一张「以后能按约定价卖出」的票。跌了它值钱。",
-      "definition": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+      "caption": "按约定价格卖出股票的权利。",
+      "definition": "赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。",
       "example": "He bought a put option to protect his shares from a possible slide.",
       "mixUp": "call option",
       "mixUpWhy": "put option 是按约定价卖出的权利，跌了才能高价卖；call option 是按约定价买入的权利，涨了才能低价买。方向相反的一对。",
@@ -327,15 +327,15 @@
         "extrinsic value"
       ],
       "learning": {
-        "workedExample": "教学假设：平值期权即使股价一动不动，权利金也会随时间减少——买卖双方都在为「还有 30 天机会」付钱。",
-        "application": "买方付时间价值，卖方收时间价值；临近到期时卖方占优，这被称为时间损耗对买方不利。",
-        "misconception": "时间价值不是均匀流失的：临近到期加速蒸发，平值期权损耗最快。"
+        "workedExample": "假设到期股价等于行权价。到期时，期权的时间价值和行权所得都为零。",
+        "application": "判断时间损耗时，可以先假设股价和隐含波动率保持不变。两者的变动都可能盖过时间流逝对期权价格的影响。",
+        "misconception": "平值期权临近到期时，时间损耗往往加快。行权价远离现价的期权可能呈现不同的变化。"
       },
       "caption": "为「未来还有可能」多付的那部分，随时间漏走。",
-      "definition": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+      "definition": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
       "example": "The option's time value melted in the final week before expiration.",
       "mixUp": "intrinsic value",
-      "mixUpWhy": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。",
+      "mixUpWhy": "time value 是权利金中超出内在价值的部分。期权到期时的行权所得等于当时的 intrinsic value。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t7-oic-terms"
@@ -391,7 +391,7 @@
       ],
       "learning": {
         "workedExample": "教学假设：过去 30 天实际波动 15%，而期权隐含 30%——若实际继续小于预期，买方为预期多付的钱会漏掉。",
-        "application": "把 realized volatility 当基准线：IV 长期高于它意味着期权系统性偏贵，卖方策略在该环境占优。",
+        "application": "比较相近时间跨度的年化波动率。差距可能反映事件风险或波动率风险溢价，单凭差距无法判断交易盈亏。",
         "misconception": "实际波动率低不代表未来安全；事件落地前后两者可以剧烈换位。"
       },
       "caption": "已经走完的行情实际波动了多少。",
@@ -613,9 +613,9 @@
         "OI"
       ],
       "learning": {
-        "workedExample": "教学假设：某行权价未平仓 5,000 张、今日成交 6,000 张——量大于仓，说明大量新仓当日开立。",
-        "application": "看期权链时用 OI 判断哪些行权价是「主战场」；OI 极低的合约买卖价差大，进出都吃亏。",
-        "misconception": "未平仓量高不代表看涨或看跌——它一半是买方一半是卖方；只说明那里交易集中。"
+        "workedExample": "假设上一结算日未平仓量为 5,000 张，今天成交 6,000 张。当天可以反复换手，单凭成交量无法算出净增多少未平仓合约。",
+        "application": "用 OI 查看未平仓合约集中在哪些行权价和到期日。评估下单时的流动性还要看报价价差和可成交数量。",
+        "misconception": "每张未平仓合约都有一个多头和一个空头。仅凭未平仓量无法判断市场方向。"
       },
       "caption": "还没平掉或行权的合约总数，每天更新一次。",
       "definition": "某行权价、某到期日尚未平仓或行权的期权合约总量，反映市场在该价位沉淀的持仓兴趣。",
@@ -642,9 +642,9 @@
       "term": "volume",
       "sense": "option-contracts-traded",
       "learning": {
-        "workedExample": "教学假设：开盘 OI 5,000、盘中 volume 已 8,000——当天新开仓至少 3,000 张，资金在进场。",
-        "application": "异常放量常出现在事件前；配合 OI 变化区分「老仓换手」和「新仓进场」。",
-        "misconception": "成交量大不等于流动性好：价差宽度才是进出成本，量只是活跃度信号。"
+        "workedExample": "假设上一结算日未平仓量为 5,000 张，当天成交 8,000 张，收盘结算后未平仓量为 5,200 张。当天成交 8,000 张，未平仓量净增 200 张。",
+        "application": "同时看成交量和结算后未平仓量的变化。前者衡量交易活动，后者显示仍在存续的合约净增或净减。",
+        "misconception": "成交量反映已经发生的交易。评估下一笔交易时，还要看当前价差、报价数量和潜在滑点。"
       },
       "caption": "今天已经成交的合约张数，盘中实时累计。",
       "definition": "当日成交的期权合约数量，盘中持续累加、开盘清零；用来衡量当日交易活跃度。",
@@ -717,7 +717,7 @@
       },
       "caption": "只能在到期日那天行权的合约。",
       "definition": "买方只能在到期日行权的期权；美股市场的宽基指数期权多为欧式，存续期内卖方没有提前指派风险。",
-      "example": "Most broad index options are european-style, exercisable only at expiration.",
+      "example": "The contract is a European-style option and permits exercise only at expiration.",
       "mixUp": "american-style option",
       "mixUpWhy": "european-style 锁死在到期日行权；american-style 全程开放。对卖方而言，欧式消除了存续期内的提前指派风险。",
       "mixUpType": "coexist",
@@ -759,11 +759,11 @@
           "stem": "call option 是什么意思？",
           "options": [
             {
-              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "text": "赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。",
               "art": "call option"
             },
             {
-              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "text": "赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。",
               "art": "put option"
             },
             {
@@ -788,11 +788,11 @@
           "stem": "put option 是什么意思？",
           "options": [
             {
-              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "text": "赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。",
               "art": "put option"
             },
             {
-              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "text": "赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。",
               "art": "call option"
             },
             {
@@ -814,7 +814,7 @@
           "termIds": [
             "call option"
           ],
-          "story": "一张「以后能按约定价买入」的票。涨了它值钱。",
+          "story": "按约定价格买入股票的权利。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -835,7 +835,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+          "why": "call option：赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。"
         },
         {
           "id": "u1l1-put option-s",
@@ -844,7 +844,7 @@
           "termIds": [
             "put option"
           ],
-          "story": "一张「以后能按约定价卖出」的票。跌了它值钱。",
+          "story": "按约定价格卖出股票的权利。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -865,7 +865,7 @@
             }
           ],
           "answer": 0,
-          "why": "put option：给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。"
+          "why": "put option：赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。"
         },
         {
           "id": "u1l1-call option-t",
@@ -959,7 +959,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+          "why": "call option：赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。"
         }
       ]
     },
@@ -988,11 +988,11 @@
               "art": "spot price"
             },
             {
-              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "text": "赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。",
               "art": "call option"
             },
             {
-              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "text": "赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。",
               "art": "put option"
             }
           ],
@@ -1017,11 +1017,11 @@
               "art": "strike price"
             },
             {
-              "text": "给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。",
+              "text": "赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。",
               "art": "call option"
             },
             {
-              "text": "给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。",
+              "text": "赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。",
               "art": "put option"
             }
           ],
@@ -1198,7 +1198,7 @@
           "termIds": [
             "call option"
           ],
-          "story": "一张「以后能按约定价买入」的票。涨了它值钱。",
+          "story": "按约定价格买入股票的权利。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1219,7 +1219,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+          "why": "call option：赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。"
         },
         {
           "id": "u1r-put option-s",
@@ -1228,7 +1228,7 @@
           "termIds": [
             "put option"
           ],
-          "story": "一张「以后能按约定价卖出」的票。跌了它值钱。",
+          "story": "按约定价格卖出股票的权利。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -1249,7 +1249,7 @@
             }
           ],
           "answer": 0,
-          "why": "put option：给买方按行权价卖出标的股票的权利（不是义务）的合约；到期前标的越跌越值钱。"
+          "why": "put option：赋予买方按行权价卖出标的股票的权利。其他条件相同，股价下跌通常会提高看跌期权的价值。"
         },
         {
           "id": "u1r-strike price-s",
@@ -1415,7 +1415,7 @@
             }
           ],
           "answer": 0,
-          "why": "call option：给买方按行权价买入标的股票的权利（不是义务）的合约；到期前标的越涨越值钱。"
+          "why": "call option：赋予买方按行权价买入标的股票的权利。其他条件相同，股价上涨通常会提高看涨期权的价值。"
         }
       ]
     },
@@ -2262,7 +2262,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
               "art": "time value"
             },
             {
@@ -2287,7 +2287,7 @@
           "stem": "time value 是什么意思？",
           "options": [
             {
-              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
               "art": "time value"
             },
             {
@@ -2304,7 +2304,7 @@
             }
           ],
           "answer": 0,
-          "why": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。"
+          "why": "time value 是权利金中超出内在价值的部分。期权到期时的行权所得等于当时的 intrinsic value。"
         },
         {
           "id": "u3l1-implied volatility-m",
@@ -2328,7 +2328,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
               "art": "time value"
             }
           ],
@@ -2393,7 +2393,7 @@
             }
           ],
           "answer": 0,
-          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。"
+          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。"
         },
         {
           "id": "u3l1-implied volatility-s",
@@ -2488,7 +2488,7 @@
             "implied volatility"
           ],
           "answer": "time value",
-          "why": "time value 是机会的价格，到期必然归零；intrinsic value 是当下的差额，到期后仍然保留。买期权支付的主要是时间价值。"
+          "why": "time value 是权利金中超出内在价值的部分。期权到期时的行权所得等于当时的 intrinsic value。"
         },
         {
           "id": "u3l1-implied volatility-f",
@@ -2590,7 +2590,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
               "art": "time value"
             }
           ],
@@ -2619,7 +2619,7 @@
               "art": "intrinsic value"
             },
             {
-              "text": "权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。",
+              "text": "权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。",
               "art": "time value"
             }
           ],
@@ -2849,7 +2849,7 @@
             }
           ],
           "answer": 0,
-          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格还能变动的机会；随到期临近加速衰减，到期日归零。"
+          "why": "time value：权利金中超出内在价值的部分，反映到期前标的价格变动的可能性。时间价值在到期时归零。"
         },
         {
           "id": "u3r-implied volatility-s",
@@ -3923,7 +3923,7 @@
           "termIds": [
             "european-style option"
           ],
-          "story": "Most broad index options are european-style, exercisable only at expiration. (这里的词是 ____)",
+          "story": "The contract is a ____ and permits exercise only at expiration.",
           "bank": [
             "european-style option",
             "american-style option",

@@ -47,7 +47,7 @@
       "unit": 1,
       "term": "currency",
       "caption": "一个国家或地区流通的钱。",
-      "definition": "一国政府发行并强制流通的支付手段。",
+      "definition": "一个国家或地区通用的货币，例如美元或欧元。",
       "example": "The rupiah fell to a three-month low as Asian currencies struggled.",
       "mixUp": "exchange rate",
       "mixUpWhy": "currency 是那种钱本身；exchange rate 是两种钱之间的兑换比例。",
@@ -353,9 +353,9 @@
       "term": "hawkish",
       "caption": "倾向收紧、更担心通胀的那种态度。",
       "definition": "货币政策取向上偏向收紧、优先压制通胀的立场。",
-      "example": "A hawkish surprise strengthens a currency.",
+      "example": "The currency rose after a hawkish surprise from the central bank.",
       "mixUp": "dovish",
-      "mixUpWhy": "hawkish 偏收紧、利好该货币；dovish 偏宽松、利空该货币。",
+      "mixUpWhy": "hawkish 偏向收紧，dovish 偏向宽松。汇率反应取决于政策信号与市场原先预期的差异等因素。",
       "mixUpType": "opposite",
       "sourceIds": [
         "t4-src-headlines",
@@ -372,9 +372,9 @@
       "term": "dovish",
       "caption": "倾向宽松、更担心增长的那种态度。",
       "definition": "货币政策取向上偏向宽松、优先支持增长的立场。",
-      "example": "A dovish surprise weakens a currency.",
+      "example": "The currency fell after a dovish surprise from the central bank.",
       "mixUp": "hawkish",
-      "mixUpWhy": "dovish 偏宽松、通常利空该货币；hawkish 偏收紧。",
+      "mixUpWhy": "dovish 偏向宽松，hawkish 偏向收紧。",
       "mixUpType": "opposite",
       "sourceIds": [
         "t4-src-forex-weekly"
@@ -461,7 +461,7 @@
       "unit": 4,
       "term": "quantitative easing",
       "caption": "央行大规模买债往市场里灌钱。",
-      "definition": "央行通过大规模购买资产向金融体系注入流动性的非常规政策。",
+      "definition": "央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。",
       "example": "Quantitative easing pushed yield-seeking capital into emerging markets.",
       "mixUp": "tightening",
       "mixUpWhy": "QE 是注入流动性（宽松）；tightening 是收回流动性。方向相反。",
@@ -516,7 +516,7 @@
       "unit": 5,
       "term": "inflation",
       "caption": "同样的钱，买到的东西变少了。",
-      "definition": "整体物价水平持续上涨，货币购买力下降。",
+      "definition": "整体物价水平持续上涨，货币购买力随之下降。",
       "example": "Annual core consumer inflation exceeded the central bank's 2% target.",
       "mixUp": "deflation",
       "mixUpWhy": "inflation 是物价上涨；deflation 是物价下跌。",
@@ -590,10 +590,10 @@
       "unit": 6,
       "term": "current account",
       "caption": "货物、服务、收入加起来的对外收支。",
-      "definition": "一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。",
+      "definition": "一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。",
       "example": "Countries running a current account deficit depend on capital inflows.",
       "mixUp": "trade balance",
-      "mixUpWhy": "current account 范围更宽（含服务与收入转移）；trade balance 只算货物贸易。",
+      "mixUpWhy": "本课的 trade balance 指货物贸易差额。current account 还包括服务贸易、初次收入和二次收入。",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "t4-src-forex-weekly"
@@ -611,7 +611,7 @@
       "definition": "一国货物出口与进口之差，是经常账户的一部分。",
       "example": "A trade balance that swings into deficit adds to the pressure.",
       "mixUp": "current account",
-      "mixUpWhy": "trade balance 只算货物；current account 还包括服务、投资收益和转移支付。",
+      "mixUpWhy": "trade balance 在这里指货物贸易差额。有些统计口径也把服务贸易计入。current account 还包括初次收入和二次收入。",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "t4-src-forex-weekly"
@@ -647,7 +647,7 @@
       "definition": "投资者资金跨越国境的流入与流出，包括直接投资、证券投资与其他投资。",
       "example": "Emerging markets depend on capital inflows to fund a current account deficit.",
       "mixUp": "current account",
-      "mixUpWhy": "capital flow 是资金的进出（融资侧）；current account 是贸易与收入的差额（实体侧）。两者互为镜像。",
+      "mixUpWhy": "capital flow 描述跨境投资资金流动。current account 记录货物、服务和收入的对外净收支。国际收支核算还包括资本账户、金融账户及统计误差。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t4-src-forex-weekly"
@@ -718,7 +718,7 @@
       "unit": 7,
       "term": "carry trade",
       "caption": "借低息货币、买高息资产，赚利差。",
-      "definition": "借入低利率货币并投资于高利率资产以赚取利差的交易策略。",
+      "definition": "借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。",
       "example": "The carry trade has become less attractive as rate differentials narrow.",
       "mixUp": "intervention",
       "mixUpWhy": "carry trade 是市场参与者的策略（赚利差）；intervention 是央行的操作（影响汇率）。",
@@ -750,7 +750,7 @@
           "stem": "currency 是什么意思？",
           "options": [
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -783,7 +783,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -816,7 +816,7 @@
               "art": "euro"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -855,7 +855,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         },
         {
           "id": "u1l1-exchange rate-s",
@@ -1049,7 +1049,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         }
       ]
     },
@@ -1078,7 +1078,7 @@
               "art": "dollar"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -1107,7 +1107,7 @@
               "art": "yuan"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -1136,7 +1136,7 @@
               "art": "yen"
             },
             {
-              "text": "一国政府发行并强制流通的支付手段。",
+              "text": "一个国家或地区通用的货币，例如美元或欧元。",
               "art": "currency"
             },
             {
@@ -1387,7 +1387,7 @@
             "exchange rate",
             "currency"
           ],
-          "story": "The ____ slipped past 7.3 yuan per dollar as exporters sold dollars.",
+          "story": "The ____ moved from 7.30 to 7.25 yuan per dollar as exporters sold dollars.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -1400,7 +1400,7 @@
             }
           ],
           "answer": 0,
-          "why": "「7.3 元兑 1 美元」是两种货币之间的比率，就是 exchange rate；currency 是货币本身。"
+          "why": "「每美元兑换多少人民币」表示 exchange rate。currency 指参与兑换的货币，例如人民币或美元。"
         },
         {
           "id": "u1r-h-yen-yuan",
@@ -1452,7 +1452,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         },
         {
           "id": "u1r-exchange rate-s",
@@ -1742,7 +1742,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency：一国政府发行并强制流通的支付手段。"
+          "why": "currency：一个国家或地区通用的货币，例如美元或欧元。"
         }
       ]
     },
@@ -2499,7 +2499,7 @@
             "depreciate",
             "appreciate"
           ],
-          "story": "The lira could ____ further as inflation stays above 40%, analysts say.",
+          "story": "The lira could ____ further against the dollar, with analysts expecting a dollar to buy more lira by year-end.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -2512,7 +2512,7 @@
             }
           ],
           "answer": 0,
-          "why": "高通胀会让货币越来越不值钱：depreciate 是贬值，appreciate 是升值。"
+          "why": "如果 1 美元能换到更多里拉，里拉相对美元就是在 depreciate。里拉相对美元 appreciate 时，1 美元能换到的里拉会减少。"
         },
         {
           "id": "u2r-h-strengthen-weaken",
@@ -2521,7 +2521,7 @@
             "strengthen",
             "weaken"
           ],
-          "story": "The dollar is set to ____ for a fifth week as US data keeps surprising to the upside.",
+          "story": "The dollar is set to ____ for a fifth week after climbing to a new three-month high.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -2534,7 +2534,7 @@
             }
           ],
           "answer": 0,
-          "why": "数据好于预期、连涨五周，是 strengthen；weaken 是走弱。"
+          "why": "美元升至三个月新高，对应 strengthen。weaken 指美元相对于比较对象走弱。"
         },
         {
           "id": "u2r-sterling-s",
@@ -3026,7 +3026,7 @@
             }
           ],
           "answer": 0,
-          "why": "hawkish 偏收紧、利好该货币；dovish 偏宽松、利空该货币。"
+          "why": "hawkish 偏向收紧，dovish 偏向宽松。汇率反应取决于政策信号与市场原先预期的差异等因素。"
         },
         {
           "id": "u3l1-central bank-s",
@@ -3250,7 +3250,7 @@
           "termIds": [
             "hawkish"
           ],
-          "story": "A ____ surprise strengthens a currency.",
+          "story": "The currency rose after a ____ surprise from the central bank.",
           "bank": [
             "hawkish",
             "dovish",
@@ -3258,7 +3258,7 @@
             "rate hike"
           ],
           "answer": "hawkish",
-          "why": "hawkish 偏收紧、利好该货币；dovish 偏宽松、利空该货币。"
+          "why": "hawkish 偏向收紧，dovish 偏向宽松。汇率反应取决于政策信号与市场原先预期的差异等因素。"
         },
         {
           "id": "u3l1-match",
@@ -3358,7 +3358,7 @@
             }
           ],
           "answer": 0,
-          "why": "dovish 偏宽松、通常利空该货币；hawkish 偏收紧。"
+          "why": "dovish 偏向宽松，hawkish 偏向收紧。"
         },
         {
           "id": "u3l2-forward guidance-m",
@@ -3548,7 +3548,7 @@
           "termIds": [
             "dovish"
           ],
-          "story": "A ____ surprise weakens a currency.",
+          "story": "The currency fell after a ____ surprise from the central bank.",
           "bank": [
             "dovish",
             "hawkish",
@@ -3556,7 +3556,7 @@
             "tapering"
           ],
           "answer": "dovish",
-          "why": "dovish 偏宽松、通常利空该货币；hawkish 偏收紧。"
+          "why": "dovish 偏向宽松，hawkish 偏向收紧。"
         },
         {
           "id": "u3l2-forward guidance-f",
@@ -4090,7 +4090,7 @@
               "art": "fiscal policy"
             },
             {
-              "text": "央行通过大规模购买资产向金融体系注入流动性的非常规政策。",
+              "text": "央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。",
               "art": "quantitative easing"
             },
             {
@@ -4119,7 +4119,7 @@
               "art": "monetary policy"
             },
             {
-              "text": "央行通过大规模购买资产向金融体系注入流动性的非常规政策。",
+              "text": "央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。",
               "art": "quantitative easing"
             },
             {
@@ -4140,7 +4140,7 @@
           "stem": "quantitative easing 是什么意思？",
           "options": [
             {
-              "text": "央行通过大规模购买资产向金融体系注入流动性的非常规政策。",
+              "text": "央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。",
               "art": "quantitative easing"
             },
             {
@@ -4247,7 +4247,7 @@
             }
           ],
           "answer": 0,
-          "why": "quantitative easing：央行通过大规模购买资产向金融体系注入流动性的非常规政策。"
+          "why": "quantitative easing：央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。"
         },
         {
           "id": "u4l1-monetary policy-t",
@@ -4745,7 +4745,7 @@
             }
           ],
           "answer": 0,
-          "why": "quantitative easing：央行通过大规模购买资产向金融体系注入流动性的非常规政策。"
+          "why": "quantitative easing：央行通过大规模购买资产放松金融条件的政策，往往旨在压低较长期限的收益率。"
         },
         {
           "id": "u4r-tightening-s",
@@ -4949,7 +4949,7 @@
           "stem": "inflation 是什么意思？",
           "options": [
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -4982,7 +4982,7 @@
               "art": "deflation"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -5025,7 +5025,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         },
         {
           "id": "u5l1-deflation-s",
@@ -5149,7 +5149,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         }
       ]
     },
@@ -5178,7 +5178,7 @@
               "art": "soft landing"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -5207,7 +5207,7 @@
               "art": "stagflation"
             },
             {
-              "text": "整体物价水平持续上涨，货币购买力下降。",
+              "text": "整体物价水平持续上涨，货币购买力随之下降。",
               "art": "inflation"
             },
             {
@@ -5453,7 +5453,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         },
         {
           "id": "u5r-deflation-s",
@@ -5649,7 +5649,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation：整体物价水平持续上涨，货币购买力下降。"
+          "why": "inflation：整体物价水平持续上涨，货币购买力随之下降。"
         }
       ]
     },
@@ -5670,7 +5670,7 @@
           "stem": "current account 是什么意思？",
           "options": [
             {
-              "text": "一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。",
+              "text": "一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。",
               "art": "current account"
             },
             {
@@ -5687,7 +5687,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account 范围更宽（含服务与收入转移）；trade balance 只算货物贸易。"
+          "why": "本课的 trade balance 指货物贸易差额。current account 还包括服务贸易、初次收入和二次收入。"
         },
         {
           "id": "u6l1-trade balance-m",
@@ -5703,7 +5703,7 @@
               "art": "trade balance"
             },
             {
-              "text": "一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。",
+              "text": "一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。",
               "art": "current account"
             },
             {
@@ -5716,7 +5716,7 @@
             }
           ],
           "answer": 0,
-          "why": "trade balance 只算货物；current account 还包括服务、投资收益和转移支付。"
+          "why": "trade balance 在这里指货物贸易差额。有些统计口径也把服务贸易计入。current account 还包括初次收入和二次收入。"
         },
         {
           "id": "u6l1-current account-s",
@@ -5746,7 +5746,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account：一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。"
+          "why": "current account：一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。"
         },
         {
           "id": "u6l1-trade balance-s",
@@ -5813,7 +5813,7 @@
             "trade balance"
           ],
           "answer": "current account",
-          "why": "current account 范围更宽（含服务与收入转移）；trade balance 只算货物贸易。"
+          "why": "本课的 trade balance 指货物贸易差额。current account 还包括服务贸易、初次收入和二次收入。"
         },
         {
           "id": "u6l1-trade balance-f",
@@ -5828,7 +5828,7 @@
             "current account"
           ],
           "answer": "trade balance",
-          "why": "trade balance 只算货物；current account 还包括服务、投资收益和转移支付。"
+          "why": "trade balance 在这里指货物贸易差额。有些统计口径也把服务贸易计入。current account 还包括初次收入和二次收入。"
         },
         {
           "id": "u6l1-match",
@@ -5870,7 +5870,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account：一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。"
+          "why": "current account：一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。"
         }
       ]
     },
@@ -5899,7 +5899,7 @@
               "art": "tightening"
             },
             {
-              "text": "一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。",
+              "text": "一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。",
               "art": "current account"
             },
             {
@@ -5924,7 +5924,7 @@
               "art": "capital flow"
             },
             {
-              "text": "一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。",
+              "text": "一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。",
               "art": "current account"
             },
             {
@@ -5937,7 +5937,7 @@
             }
           ],
           "answer": 0,
-          "why": "capital flow 是资金的进出（融资侧）；current account 是贸易与收入的差额（实体侧）。两者互为镜像。"
+          "why": "capital flow 描述跨境投资资金流动。current account 记录货物、服务和收入的对外净收支。国际收支核算还包括资本账户、金融账户及统计误差。"
         },
         {
           "id": "u6l2-intervention-s",
@@ -6051,7 +6051,7 @@
             "intervention"
           ],
           "answer": "capital flow",
-          "why": "capital flow 是资金的进出（融资侧）；current account 是贸易与收入的差额（实体侧）。两者互为镜像。"
+          "why": "capital flow 描述跨境投资资金流动。current account 记录货物、服务和收入的对外净收支。国际收支核算还包括资本账户、金融账户及统计误差。"
         },
         {
           "id": "u6l2-match",
@@ -6154,7 +6154,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account：一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。"
+          "why": "current account：一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。"
         },
         {
           "id": "u6r-trade balance-s",
@@ -6350,7 +6350,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account：一国货物、服务和转移支付的净收支，广义上衡量对外部资金的依赖。"
+          "why": "current account：一国与境外的货物、服务、初次收入和二次收入的净收支。初次收入包括投资收益，二次收入包括经常转移。"
         }
       ]
     },
@@ -6383,7 +6383,7 @@
               "art": "safe-haven"
             },
             {
-              "text": "借入低利率货币并投资于高利率资产以赚取利差的交易策略。",
+              "text": "借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。",
               "art": "carry trade"
             }
           ],
@@ -6412,7 +6412,7 @@
               "art": "risk appetite"
             },
             {
-              "text": "借入低利率货币并投资于高利率资产以赚取利差的交易策略。",
+              "text": "借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。",
               "art": "carry trade"
             }
           ],
@@ -6605,7 +6605,7 @@
               "art": "risk appetite"
             },
             {
-              "text": "借入低利率货币并投资于高利率资产以赚取利差的交易策略。",
+              "text": "借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。",
               "art": "carry trade"
             }
           ],
@@ -6622,7 +6622,7 @@
           "stem": "carry trade 是什么意思？",
           "options": [
             {
-              "text": "借入低利率货币并投资于高利率资产以赚取利差的交易策略。",
+              "text": "借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。",
               "art": "carry trade"
             },
             {
@@ -6699,7 +6699,7 @@
             }
           ],
           "answer": 0,
-          "why": "carry trade：借入低利率货币并投资于高利率资产以赚取利差的交易策略。"
+          "why": "carry trade：借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。"
         },
         {
           "id": "u7l2-safe-haven-t",
@@ -6813,7 +6813,7 @@
             "safe-haven",
             "risk-off"
           ],
-          "story": "Gold and the Swiss franc rally as investors rush into ____ assets.",
+          "story": "Gold and the Swiss franc rally as investors look for ____ assets they expect to hold value during turmoil.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -6946,7 +6946,7 @@
             }
           ],
           "answer": 0,
-          "why": "carry trade：借入低利率货币并投资于高利率资产以赚取利差的交易策略。"
+          "why": "carry trade：借入低利率货币并投资于较高收益的另一种货币资产，以获取利差。汇率变动和交易成本可能抵消收益。"
         },
         {
           "id": "u7r-risk appetite-t",

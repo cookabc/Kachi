@@ -47,7 +47,7 @@
       "unit": 1,
       "term": "earnings",
       "caption": "The money the company actually made, reported quarterly or annually.",
-      "definition": "Net profit after all costs over a period — the headline number of a results release.",
+      "definition": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
       "example": "BP posted a second-quarter profit that more than doubled to $5.73 billion.",
       "mixUp": "revenue",
       "mixUpWhy": "Earnings are what is left after costs; revenue is the top line before any costs come out.",
@@ -58,6 +58,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "盈利、净利润",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -67,7 +68,7 @@
       "unit": 1,
       "term": "revenue",
       "caption": "Money taken in from sales, before a single cost is deducted.",
-      "definition": "Total income from selling goods or services, also called the top line.",
+      "definition": "Income a company earns from selling goods or services before deducting operating costs.",
       "example": "Revenue beat estimates at $21.4 billion.",
       "mixUp": "earnings",
       "mixUpWhy": "Revenue is the gross take; earnings are what survives the costs.",
@@ -75,6 +76,7 @@
       "sourceIds": [
         "t2-src-adm-q2"
       ],
+      "termZh": "营收",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -94,6 +96,7 @@
         "t2-src-chevron-q2",
         "t2-src-adm-q2"
       ],
+      "termZh": "利润",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -111,6 +114,7 @@
       "sourceIds": [
         "t2-src-adm-q2"
       ],
+      "termZh": "毛（利润/利润率）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -130,6 +134,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "净（利润/额）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -139,14 +144,15 @@
       "unit": 1,
       "term": "EPS",
       "caption": "Net profit spread across each share.",
-      "definition": "Net profit divided by shares outstanding, letting you compare companies of different sizes.",
+      "definition": "Basic earnings per share divides profit attributable to ordinary shareholders by the weighted-average ordinary shares outstanding for the period. Diluted EPS also accounts for dilutive potential ordinary shares.",
       "example": "Chevron reported adjusted earnings of $6.06 per share.",
       "mixUp": "earnings",
-      "mixUpWhy": "EPS is divided by share count; earnings is the whole. Same profit with a different share count gives a very different EPS.",
+      "mixUpWhy": "EPS is a per-share figure. Earnings are a total. With the same profit attributable to ordinary shareholders, basic EPS can differ with the weighted-average share count.",
       "mixUpType": "scope",
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "每股收益",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -160,16 +166,17 @@
       ],
       "sense": "profit-margin",
       "caption": "How much of each dollar of sales survives as profit.",
-      "definition": "Profit as a percentage of revenue — profitability, not size.",
+      "definition": "Profit as a percentage of revenue — a measure of profitability, not size.",
       "example": "Gross margin expanded 180 basis points to 34%.",
       "mixUp": "profit",
-      "mixUpWhy": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit barely moves.",
+      "mixUpWhy": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit stays the same.",
       "mixUpType": "scope",
       "sourceIds": [
         "t2-src-bp-q2",
         "t2-src-chevron-q2",
         "t2-src-adm-q2"
       ],
+      "termZh": "利润率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -187,6 +194,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "逆风（不利因素）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -204,6 +212,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "顺风（有利因素）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -222,6 +231,7 @@
         "t2-src-chevron-q2",
         "t2-src-adm-q2"
       ],
+      "termZh": "营运资本",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -241,6 +251,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "自由现金流",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -258,6 +269,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "运营费用",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -282,6 +294,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "资本开支",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -300,6 +313,7 @@
         "t2-src-adm-q2",
         "t2-src-gold-macro"
       ],
+      "termZh": "杠杆（负债程度）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -309,7 +323,7 @@
       "unit": 3,
       "term": "consensus",
       "caption": "Many analysts' forecasts averaged into one bar.",
-      "definition": "The average of analyst estimates, the benchmark for beating or missing.",
+      "definition": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
       "example": "The company came in above the $5.11 billion consensus.",
       "mixUp": "estimate",
       "mixUpWhy": "Consensus blends everyone; an estimate is one analyst's number.",
@@ -319,6 +333,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "市场一致预期",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -338,6 +353,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "预估、估计值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -359,6 +375,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "超预期",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -377,6 +394,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "不及预期",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -386,7 +404,7 @@
       "unit": 3,
       "term": "guidance",
       "caption": "The company's own official expectation for what comes next.",
-      "definition": "Management's official outlook for future performance.",
+      "definition": "Management’s publicly communicated outlook for future company performance.",
       "example": "Capital expenditure guidance was trimmed to $9 billion.",
       "mixUp": "forecast",
       "mixUpWhy": "Guidance is the company's own official number; a forecast can come from anyone about anything.",
@@ -397,6 +415,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "业绩指引",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -418,6 +437,7 @@
         "t2-src-gold-macro",
         "t2-src-mmg-deal"
       ],
+      "termZh": "预测",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -436,6 +456,7 @@
         "t2-src-adm-q2",
         "t2-src-gold-macro"
       ],
+      "termZh": "展望",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -455,6 +476,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "债务",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -472,6 +494,7 @@
       "sourceIds": [
         "t2-src-adm-q2"
       ],
+      "termZh": "权益、股东权益",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -491,6 +514,7 @@
         "t2-src-adm-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "净负债",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -500,7 +524,7 @@
       "unit": 4,
       "term": "margin call",
       "caption": "The collateral fell, so the lender wants more cash.",
-      "definition": "A demand to top up collateral after its value falls.",
+      "definition": "A demand for more cash or collateral when coverage falls below the required level.",
       "example": "A sharp drop in collateral values triggered margin calls across the book.",
       "mixUp": "write-down",
       "mixUpWhy": "A margin call demands cash; a write-down is the company marking its own asset values down.",
@@ -508,6 +532,7 @@
       "sourceIds": [
         "finra-sec-sbloc-2015"
       ],
+      "termZh": "追加保证金通知",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -517,16 +542,17 @@
       "unit": 5,
       "term": "dividend",
       "caption": "A slice of profit paid out to shareholders.",
-      "definition": "A cash or stock distribution to shareholders out of profit.",
+      "definition": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
       "example": "The firm announced a 4% dividend increase to 8.66 cents per share.",
       "mixUp": "buyback",
-      "mixUpWhy": "A dividend sends cash out; a buyback spends cash on its own shares, lifting the stake of everyone who stays.",
+      "mixUpWhy": "A dividend distributes cash or shares to eligible shareholders. A buyback repurchases shares and usually raises the ownership percentage of shareholders who keep all their shares.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-bp-q2",
         "t2-src-chevron-q2",
         "t2-src-adm-q2"
       ],
+      "termZh": "股息",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -536,14 +562,15 @@
       "unit": 5,
       "term": "buyback",
       "caption": "The company spends cash buying back its own shares.",
-      "definition": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+      "definition": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
       "example": "Chevron bought back $3 billion in stock during the quarter.",
       "mixUp": "dividend",
-      "mixUpWhy": "A buyback shrinks the share count; a dividend pays cash out.",
+      "mixUpWhy": "A buyback pays shareholders who sell shares and usually reduces shares outstanding. A dividend distributes cash or shares to eligible shareholders.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-chevron-q2"
       ],
+      "termZh": "回购",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -554,13 +581,14 @@
       "term": "payout",
       "caption": "How much of its profit a company hands out.",
       "definition": "Money returned to shareholders as dividends or buybacks, or that figure as a share of profit.",
-      "example": "The payout ratio stayed at 45% of earnings per share.",
+      "example": "The total payout to shareholders was $2 billion, including repurchases.",
       "mixUp": "dividend",
       "mixUpWhy": "Payout can be a ratio or a total; a dividend is the per-share amount.",
       "mixUpType": "scope",
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "派息、派息率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -570,7 +598,7 @@
       "unit": 5,
       "term": "yield",
       "caption": "What the dividend pays you at today's share price.",
-      "definition": "Return relative to price; for shares, usually the dividend yield.",
+      "definition": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price.",
       "example": "The stock yields 4.2% at the current price.",
       "mixUp": "payout",
       "mixUpWhy": "Yield is relative to the share price; payout is relative to profit. The price falls, the yield rises.",
@@ -578,6 +606,7 @@
       "sourceIds": [
         "t2-src-gold-macro"
       ],
+      "termZh": "收益率（股息率）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -597,6 +626,7 @@
         "t2-src-chevron-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "股东",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -614,6 +644,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "发行新股",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -626,12 +657,13 @@
       "definition": "A transaction in which one company gains control of another.",
       "example": "Chevron realized $1.5 billion in synergies from its acquisition of Hess.",
       "mixUp": "merger",
-      "mixUpWhy": "An acquisition has a buyer and a target; a merger is framed as equals combining.",
+      "mixUpWhy": "An acquisition emphasizes a party gaining control. A merger emphasizes combining entities and can also have an identifiable acquirer.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-chevron-q2",
         "t2-src-mmg-deal"
       ],
+      "termZh": "收购",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -644,11 +676,12 @@
       "definition": "Two or more companies combining into a single entity.",
       "example": "The proposed merger would create the third-largest independent producer.",
       "mixUp": "acquisition",
-      "mixUpWhy": "A merger stresses equals combining; an acquisition stresses one party taking control.",
+      "mixUpWhy": "A merger emphasizes combining entities into one. An acquisition emphasizes a party gaining control.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "合并",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -666,6 +699,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "资产出售、剥离",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -683,6 +717,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "分拆",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -700,6 +735,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "减值、账面下调",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -717,6 +753,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "资产减值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -734,6 +771,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "重组",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -751,6 +789,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "首次公开发行",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -768,6 +807,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "上市（挂牌）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -776,15 +816,16 @@
       "id": "market cap",
       "unit": 7,
       "term": "market cap",
-      "caption": "What the whole company costs on the stock market.",
-      "definition": "Share price times shares outstanding — the market's total price.",
+      "caption": "The total market value of the company’s outstanding shares.",
+      "definition": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
       "example": "Its market cap makes it the largest listed mining company.",
       "mixUp": "book value",
-      "mixUpWhy": "Market cap is what the market pays; book value is what the accounts say the net assets are.",
+      "mixUpWhy": "Market cap measures the market value of outstanding shares. Book value measures equity on the balance sheet.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "市值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -794,7 +835,7 @@
       "unit": 7,
       "term": "valuation",
       "caption": "What the company is judged to be worth.",
-      "definition": "An assessment or calculation of intrinsic worth.",
+      "definition": "An estimate of the value of an asset or a company, or the process of making that estimate.",
       "example": "The discount reflects a lower guidance for the year ahead.",
       "mixUp": "market cap",
       "mixUpWhy": "Valuation is a judgement; market cap is the price the market currently assigns.",
@@ -802,6 +843,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "估值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -811,7 +853,7 @@
       "unit": 7,
       "term": "P/E",
       "caption": "The share price as a multiple of yearly profit per share.",
-      "definition": "Price divided by earnings per share — what you pay per dollar of profit.",
+      "definition": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
       "example": "On a p/e basis the shares look cheaper than peers.",
       "mixUp": "p/b",
       "mixUpWhy": "P/E compares profit; P/B compares book equity. A loss-making company has no meaningful P/E but still has a P/B.",
@@ -819,6 +861,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "市盈率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -836,6 +879,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "市净率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -853,6 +897,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "账面价值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -870,6 +915,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "利益相关方",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -879,14 +925,15 @@
       "unit": 7,
       "term": "payout ratio",
       "caption": "What share of profit is handed to shareholders.",
-      "definition": "Dividends divided by net profit — how generous and how sustainable the payout is.",
-      "example": "The payout ratio stayed at 45% of earnings per share.",
+      "definition": "Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period.",
+      "example": "The dividend payout ratio was 45%, with dividends of $0.45 on earnings of $1.00 per share.",
       "mixUp": "payout",
       "mixUpWhy": "The payout ratio is a percentage; payout can also mean the total amount paid out.",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "派息率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -904,6 +951,7 @@
       "sourceIds": [
         "t2-src-mmg-deal"
       ],
+      "termZh": "折价、折扣",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -927,11 +975,11 @@
           "stem": "What does earnings mean?",
           "options": [
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             },
             {
@@ -956,11 +1004,11 @@
           "stem": "What does revenue mean?",
           "options": [
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
@@ -989,15 +1037,15 @@
               "art": "profit"
             },
             {
-              "text": "Profit as a percentage of revenue — profitability, not size.",
+              "text": "Profit as a percentage of revenue — a measure of profitability, not size.",
               "art": "margin"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
@@ -1022,11 +1070,11 @@
               "art": "net"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
@@ -1061,7 +1109,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u1l1-revenue-s",
@@ -1091,7 +1139,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue: Total income from selling goods or services, also called the top line."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u1l1-profit-s",
@@ -1162,7 +1210,7 @@
           ],
           "stem": "earnings means: The money the company actually made, reported quarterly or annually.",
           "answer": true,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u1l1-revenue-t",
@@ -1325,7 +1373,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         }
       ]
     },
@@ -1354,11 +1402,11 @@
               "art": "gross"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
@@ -1375,15 +1423,15 @@
           "stem": "What does EPS mean?",
           "options": [
             {
-              "text": "Net profit divided by shares outstanding, letting you compare companies of different sizes.",
+              "text": "Basic earnings per share divides profit attributable to ordinary shareholders by the weighted-average ordinary shares outstanding for the period. Diluted EPS also accounts for dilutive potential ordinary shares.",
               "art": "eps"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             },
             {
@@ -1392,7 +1440,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS is divided by share count; earnings is the whole. Same profit with a different share count gives a very different EPS."
+          "why": "EPS is a per-share figure. Earnings are a total. With the same profit attributable to ordinary shareholders, basic EPS can differ with the weighted-average share count."
         },
         {
           "id": "u1l2-margin-m",
@@ -1404,7 +1452,7 @@
           "stem": "What does margin mean?",
           "options": [
             {
-              "text": "Profit as a percentage of revenue — profitability, not size.",
+              "text": "Profit as a percentage of revenue — a measure of profitability, not size.",
               "art": "margin"
             },
             {
@@ -1412,16 +1460,16 @@
               "art": "profit"
             },
             {
-              "text": "Net profit after all costs over a period — the headline number of a results release.",
+              "text": "A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure.",
               "art": "earnings"
             },
             {
-              "text": "Total income from selling goods or services, also called the top line.",
+              "text": "Income a company earns from selling goods or services before deducting operating costs.",
               "art": "revenue"
             }
           ],
           "answer": 0,
-          "why": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit barely moves."
+          "why": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit stays the same."
         },
         {
           "id": "u1l2-net-s",
@@ -1481,7 +1529,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS: Net profit divided by shares outstanding, letting you compare companies of different sizes."
+          "why": "EPS: Basic earnings per share divides profit attributable to ordinary shareholders by the weighted-average ordinary shares outstanding for the period. Diluted EPS also accounts for dilutive potential ordinary shares."
         },
         {
           "id": "u1l2-margin-s",
@@ -1511,7 +1559,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin: Profit as a percentage of revenue — profitability, not size."
+          "why": "margin: Profit as a percentage of revenue — a measure of profitability, not size."
         },
         {
           "id": "u1l2-net-t",
@@ -1533,7 +1581,7 @@
           ],
           "stem": "EPS means: The money the company actually made, reported quarterly or annually.",
           "answer": false,
-          "why": "EPS is divided by share count; earnings is the whole. Same profit with a different share count gives a very different EPS."
+          "why": "EPS is a per-share figure. Earnings are a total. With the same profit attributable to ordinary shareholders, basic EPS can differ with the weighted-average share count."
         },
         {
           "id": "u1l2-margin-t",
@@ -1544,7 +1592,7 @@
           ],
           "stem": "margin means: How much of each dollar of sales survives as profit.",
           "answer": true,
-          "why": "margin: Profit as a percentage of revenue — profitability, not size."
+          "why": "margin: Profit as a percentage of revenue — a measure of profitability, not size."
         },
         {
           "id": "u1l2-net-f",
@@ -1578,7 +1626,7 @@
             "margin"
           ],
           "answer": "EPS",
-          "why": "EPS is divided by share count; earnings is the whole. Same profit with a different share count gives a very different EPS."
+          "why": "EPS is a per-share figure. Earnings are a total. With the same profit attributable to ordinary shareholders, basic EPS can differ with the weighted-average share count."
         },
         {
           "id": "u1l2-margin-f",
@@ -1595,7 +1643,7 @@
             "EPS"
           ],
           "answer": "margin",
-          "why": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit barely moves."
+          "why": "Margin is a ratio; profit is an amount. Double the revenue at half the margin and profit stays the same."
         },
         {
           "id": "u1l2-match",
@@ -1752,7 +1800,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u1r-revenue-s",
@@ -1782,7 +1830,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue: Total income from selling goods or services, also called the top line."
+          "why": "revenue: Income a company earns from selling goods or services before deducting operating costs."
         },
         {
           "id": "u1r-profit-s",
@@ -1902,7 +1950,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS: Net profit divided by shares outstanding, letting you compare companies of different sizes."
+          "why": "EPS: Basic earnings per share divides profit attributable to ordinary shareholders by the weighted-average ordinary shares outstanding for the period. Diluted EPS also accounts for dilutive potential ordinary shares."
         },
         {
           "id": "u1r-margin-s",
@@ -1932,7 +1980,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin: Profit as a percentage of revenue — profitability, not size."
+          "why": "margin: Profit as a percentage of revenue — a measure of profitability, not size."
         },
         {
           "id": "u1r-earnings-t",
@@ -1943,7 +1991,7 @@
           ],
           "stem": "earnings means: The money the company actually made, reported quarterly or annually.",
           "answer": true,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         },
         {
           "id": "u1r-revenue-t",
@@ -1998,7 +2046,7 @@
           ],
           "stem": "EPS means: The money the company actually made, reported quarterly or annually.",
           "answer": false,
-          "why": "EPS is divided by share count; earnings is the whole. Same profit with a different share count gives a very different EPS."
+          "why": "EPS is a per-share figure. Earnings are a total. With the same profit attributable to ordinary shareholders, basic EPS can differ with the weighted-average share count."
         },
         {
           "id": "u1r-margin-t",
@@ -2009,7 +2057,7 @@
           ],
           "stem": "margin means: How much of each dollar of sales survives as profit.",
           "answer": true,
-          "why": "margin: Profit as a percentage of revenue — profitability, not size."
+          "why": "margin: Profit as a percentage of revenue — a measure of profitability, not size."
         },
         {
           "id": "u1r-match",
@@ -2089,7 +2137,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings: Net profit after all costs over a period — the headline number of a results release."
+          "why": "earnings: A company’s profit after expenses for a given period. Check whether a release reports net income or an adjusted measure."
         }
       ]
     },
@@ -3269,7 +3317,7 @@
           "stem": "What does consensus mean?",
           "options": [
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3302,7 +3350,7 @@
               "art": "estimate"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3335,7 +3383,7 @@
               "art": "miss"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3364,7 +3412,7 @@
               "art": "beat"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3403,7 +3451,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u3l1-estimate-s",
@@ -3504,7 +3552,7 @@
           ],
           "stem": "consensus means: Many analysts' forecasts averaged into one bar.",
           "answer": true,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u3l1-estimate-t",
@@ -3667,7 +3715,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         }
       ]
     },
@@ -3688,7 +3736,7 @@
           "stem": "What does guidance mean?",
           "options": [
             {
-              "text": "Management's official outlook for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
@@ -3696,7 +3744,7 @@
               "art": "forecast"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3721,11 +3769,11 @@
               "art": "forecast"
             },
             {
-              "text": "Management's official outlook for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3750,11 +3798,11 @@
               "art": "outlook"
             },
             {
-              "text": "Management's official outlook for future performance.",
+              "text": "Management’s publicly communicated outlook for future company performance.",
               "art": "guidance"
             },
             {
-              "text": "The average of analyst estimates, the benchmark for beating or missing.",
+              "text": "A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results.",
               "art": "consensus"
             },
             {
@@ -3793,7 +3841,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official outlook for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u3l2-forecast-s",
@@ -3864,7 +3912,7 @@
           ],
           "stem": "guidance means: The company's own official expectation for what comes next.",
           "answer": true,
-          "why": "guidance: Management's official outlook for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u3l2-forecast-t",
@@ -3986,7 +4034,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official outlook for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         }
       ]
     },
@@ -4091,7 +4139,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u3r-estimate-s",
@@ -4211,7 +4259,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance: Management's official outlook for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u3r-forecast-s",
@@ -4282,7 +4330,7 @@
           ],
           "stem": "consensus means: Many analysts' forecasts averaged into one bar.",
           "answer": true,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         },
         {
           "id": "u3r-estimate-t",
@@ -4326,7 +4374,7 @@
           ],
           "stem": "guidance means: The company's own official expectation for what comes next.",
           "answer": true,
-          "why": "guidance: Management's official outlook for future performance."
+          "why": "guidance: Management’s publicly communicated outlook for future company performance."
         },
         {
           "id": "u3r-forecast-t",
@@ -4428,7 +4476,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus: The average of analyst estimates, the benchmark for beating or missing."
+          "why": "consensus: A figure that summarizes the estimates of several analysts, commonly their average. It provides a benchmark for actual results."
         }
       ]
     },
@@ -4461,7 +4509,7 @@
               "art": "net debt"
             },
             {
-              "text": "A demand to top up collateral after its value falls.",
+              "text": "A demand for more cash or collateral when coverage falls below the required level.",
               "art": "margin call"
             }
           ],
@@ -4490,7 +4538,7 @@
               "art": "net debt"
             },
             {
-              "text": "A demand to top up collateral after its value falls.",
+              "text": "A demand for more cash or collateral when coverage falls below the required level.",
               "art": "margin call"
             }
           ],
@@ -4699,7 +4747,7 @@
           "stem": "What does margin call mean?",
           "options": [
             {
-              "text": "A demand to top up collateral after its value falls.",
+              "text": "A demand for more cash or collateral when coverage falls below the required level.",
               "art": "margin call"
             },
             {
@@ -4776,7 +4824,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin call: A demand to top up collateral after its value falls."
+          "why": "margin call: A demand for more cash or collateral when coverage falls below the required level."
         },
         {
           "id": "u4l2-net debt-t",
@@ -5001,7 +5049,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin call: A demand to top up collateral after its value falls."
+          "why": "margin call: A demand for more cash or collateral when coverage falls below the required level."
         },
         {
           "id": "u4r-debt-t",
@@ -5128,11 +5176,11 @@
           "stem": "What does dividend mean?",
           "options": [
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             },
             {
@@ -5140,12 +5188,12 @@
               "art": "payout"
             },
             {
-              "text": "Return relative to price; for shares, usually the dividend yield.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price.",
               "art": "yield"
             }
           ],
           "answer": 0,
-          "why": "A dividend sends cash out; a buyback spends cash on its own shares, lifting the stake of everyone who stays."
+          "why": "A dividend distributes cash or shares to eligible shareholders. A buyback repurchases shares and usually raises the ownership percentage of shareholders who keep all their shares."
         },
         {
           "id": "u5l1-buyback-m",
@@ -5157,11 +5205,11 @@
           "stem": "What does buyback mean?",
           "options": [
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             },
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
@@ -5169,12 +5217,12 @@
               "art": "payout"
             },
             {
-              "text": "Return relative to price; for shares, usually the dividend yield.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price.",
               "art": "yield"
             }
           ],
           "answer": 0,
-          "why": "A buyback shrinks the share count; a dividend pays cash out."
+          "why": "A buyback pays shareholders who sell shares and usually reduces shares outstanding. A dividend distributes cash or shares to eligible shareholders."
         },
         {
           "id": "u5l1-payout-m",
@@ -5190,15 +5238,15 @@
               "art": "payout"
             },
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             },
             {
-              "text": "Return relative to price; for shares, usually the dividend yield.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price.",
               "art": "yield"
             }
           ],
@@ -5233,7 +5281,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u5l1-buyback-s",
@@ -5263,7 +5311,7 @@
             }
           ],
           "answer": 0,
-          "why": "buyback: Repurchasing shares in the market, usually then cancelled, lifting earnings per share."
+          "why": "buyback: A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules."
         },
         {
           "id": "u5l1-payout-s",
@@ -5304,7 +5352,7 @@
           ],
           "stem": "dividend means: A slice of profit paid out to shareholders.",
           "answer": true,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u5l1-buyback-t",
@@ -5315,7 +5363,7 @@
           ],
           "stem": "buyback means: A slice of profit paid out to shareholders.",
           "answer": false,
-          "why": "A buyback shrinks the share count; a dividend pays cash out."
+          "why": "A buyback pays shareholders who sell shares and usually reduces shares outstanding. A dividend distributes cash or shares to eligible shareholders."
         },
         {
           "id": "u5l1-payout-t",
@@ -5342,7 +5390,7 @@
             "payout"
           ],
           "answer": "dividend",
-          "why": "A dividend sends cash out; a buyback spends cash on its own shares, lifting the stake of everyone who stays."
+          "why": "A dividend distributes cash or shares to eligible shareholders. A buyback repurchases shares and usually raises the ownership percentage of shareholders who keep all their shares."
         },
         {
           "id": "u5l1-buyback-f",
@@ -5358,7 +5406,7 @@
             "payout"
           ],
           "answer": "buyback",
-          "why": "A buyback shrinks the share count; a dividend pays cash out."
+          "why": "A buyback pays shareholders who sell shares and usually reduces shares outstanding. A dividend distributes cash or shares to eligible shareholders."
         },
         {
           "id": "u5l1-payout-f",
@@ -5367,7 +5415,7 @@
           "termIds": [
             "payout"
           ],
-          "story": "The ____ ratio stayed at 45% of earnings per share.",
+          "story": "The total ____ to shareholders was $2 billion, including repurchases.",
           "bank": [
             "payout",
             "dividend",
@@ -5426,7 +5474,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         }
       ]
     },
@@ -5447,7 +5495,7 @@
           "stem": "What does yield mean?",
           "options": [
             {
-              "text": "Return relative to price; for shares, usually the dividend yield.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price.",
               "art": "yield"
             },
             {
@@ -5455,11 +5503,11 @@
               "art": "payout"
             },
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             }
           ],
@@ -5484,11 +5532,11 @@
               "art": "stakeholder"
             },
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             }
           ],
@@ -5509,11 +5557,11 @@
               "art": "share issuance"
             },
             {
-              "text": "Repurchasing shares in the market, usually then cancelled, lifting earnings per share.",
+              "text": "A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules.",
               "art": "buyback"
             },
             {
-              "text": "A cash or stock distribution to shareholders out of profit.",
+              "text": "A distribution to eligible shareholders, typically in cash and sometimes in shares.",
               "art": "dividend"
             },
             {
@@ -5552,7 +5600,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Return relative to price; for shares, usually the dividend yield."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price."
         },
         {
           "id": "u5l2-shareholder-s",
@@ -5623,7 +5671,7 @@
           ],
           "stem": "yield means: What the dividend pays you at today's share price.",
           "answer": true,
-          "why": "yield: Return relative to price; for shares, usually the dividend yield."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price."
         },
         {
           "id": "u5l2-shareholder-t",
@@ -5748,7 +5796,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Return relative to price; for shares, usually the dividend yield."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price."
         }
       ]
     },
@@ -5766,7 +5814,7 @@
             "buyback",
             "dividend"
           ],
-          "story": "Board approves a $5 billion ____, shrinking the share count by about 4%.",
+          "story": "Board approves a $5 billion ____ expected to reduce shares outstanding by about 4% once completed.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -5779,7 +5827,7 @@
             }
           ],
           "answer": 0,
-          "why": "The share count shrinks, so the company is buying its own stock back: a buyback. A dividend pays cash and leaves the count alone."
+          "why": "The expected reduction in shares outstanding points to a buyback. A cash dividend pays eligible shareholders and generally leaves the share count unchanged."
         },
         {
           "id": "u5r-h-issuance-buyback",
@@ -5831,7 +5879,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u5r-buyback-s",
@@ -5861,7 +5909,7 @@
             }
           ],
           "answer": 0,
-          "why": "buyback: Repurchasing shares in the market, usually then cancelled, lifting earnings per share."
+          "why": "buyback: A company’s purchase of its own issued shares. It may retire the shares or hold them as treasury stock, depending on the applicable rules."
         },
         {
           "id": "u5r-payout-s",
@@ -5921,7 +5969,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Return relative to price; for shares, usually the dividend yield."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A stock’s dividend yield uses annual dividends per share divided by share price."
         },
         {
           "id": "u5r-shareholder-s",
@@ -5992,7 +6040,7 @@
           ],
           "stem": "dividend means: A slice of profit paid out to shareholders.",
           "answer": true,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         },
         {
           "id": "u5r-buyback-t",
@@ -6003,7 +6051,7 @@
           ],
           "stem": "buyback means: A slice of profit paid out to shareholders.",
           "answer": false,
-          "why": "A buyback shrinks the share count; a dividend pays cash out."
+          "why": "A buyback pays shareholders who sell shares and usually reduces shares outstanding. A dividend distributes cash or shares to eligible shareholders."
         },
         {
           "id": "u5r-payout-t",
@@ -6121,7 +6169,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend: A cash or stock distribution to shareholders out of profit."
+          "why": "dividend: A distribution to eligible shareholders, typically in cash and sometimes in shares."
         }
       ]
     },
@@ -6159,7 +6207,7 @@
             }
           ],
           "answer": 0,
-          "why": "An acquisition has a buyer and a target; a merger is framed as equals combining."
+          "why": "An acquisition emphasizes a party gaining control. A merger emphasizes combining entities and can also have an identifiable acquirer."
         },
         {
           "id": "u6l1-merger-m",
@@ -6188,7 +6236,7 @@
             }
           ],
           "answer": 0,
-          "why": "A merger stresses equals combining; an acquisition stresses one party taking control."
+          "why": "A merger emphasizes combining entities into one. An acquisition emphasizes a party gaining control."
         },
         {
           "id": "u6l1-divestiture-m",
@@ -6447,7 +6495,7 @@
           ],
           "stem": "merger means: One company buys another.",
           "answer": false,
-          "why": "A merger stresses equals combining; an acquisition stresses one party taking control."
+          "why": "A merger emphasizes combining entities into one. An acquisition emphasizes a party gaining control."
         },
         {
           "id": "u6l1-divestiture-t",
@@ -6497,7 +6545,7 @@
             "spin-off"
           ],
           "answer": "acquisition",
-          "why": "An acquisition has a buyer and a target; a merger is framed as equals combining."
+          "why": "An acquisition emphasizes a party gaining control. A merger emphasizes combining entities and can also have an identifiable acquirer."
         },
         {
           "id": "u6l1-merger-f",
@@ -6514,7 +6562,7 @@
             "spin-off"
           ],
           "answer": "merger",
-          "why": "A merger stresses equals combining; an acquisition stresses one party taking control."
+          "why": "A merger emphasizes combining entities into one. An acquisition emphasizes a party gaining control."
         },
         {
           "id": "u6l1-divestiture-f",
@@ -7092,7 +7140,7 @@
             "spin-off",
             "divestiture"
           ],
-          "story": "Conglomerate will ____ its medical arm as a separately listed company owned by current shareholders.",
+          "story": "Conglomerate announces a ____ of its medical arm and will distribute the new company’s shares to existing shareholders.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -7419,7 +7467,7 @@
           ],
           "stem": "merger means: One company buys another.",
           "answer": false,
-          "why": "A merger stresses equals combining; an acquisition stresses one party taking control."
+          "why": "A merger emphasizes combining entities into one. An acquisition emphasizes a party gaining control."
         },
         {
           "id": "u6r-divestiture-t",
@@ -7609,7 +7657,7 @@
           "stem": "What does market cap mean?",
           "options": [
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
@@ -7617,16 +7665,16 @@
               "art": "book value"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             },
             {
-              "text": "Price divided by earnings per share — what you pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             }
           ],
           "answer": 0,
-          "why": "Market cap is what the market pays; book value is what the accounts say the net assets are."
+          "why": "Market cap measures the market value of outstanding shares. Book value measures equity on the balance sheet."
         },
         {
           "id": "u7l1-valuation-m",
@@ -7638,15 +7686,15 @@
           "stem": "What does valuation mean?",
           "options": [
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "Price divided by earnings per share — what you pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             },
             {
@@ -7667,7 +7715,7 @@
           "stem": "What does P/E mean?",
           "options": [
             {
-              "text": "Price divided by earnings per share — what you pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             },
             {
@@ -7675,11 +7723,11 @@
               "art": "p/b"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             }
           ],
@@ -7700,15 +7748,15 @@
               "art": "p/b"
             },
             {
-              "text": "Price divided by earnings per share — what you pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             }
           ],
@@ -7722,7 +7770,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "What the whole company costs on the stock market.",
+          "story": "The total market value of the company’s outstanding shares.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -7743,7 +7791,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u7l1-valuation-s",
@@ -7773,7 +7821,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation: An assessment or calculation of intrinsic worth."
+          "why": "valuation: An estimate of the value of an asset or a company, or the process of making that estimate."
         },
         {
           "id": "u7l1-p/e-s",
@@ -7803,7 +7851,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E: Price divided by earnings per share — what you pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u7l1-p/b-s",
@@ -7842,9 +7890,9 @@
           "termIds": [
             "market cap"
           ],
-          "stem": "market cap means: What the whole company costs on the stock market.",
+          "stem": "market cap means: The total market value of the company’s outstanding shares.",
           "answer": true,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u7l1-valuation-t",
@@ -7853,7 +7901,7 @@
           "termIds": [
             "valuation"
           ],
-          "stem": "valuation means: What the whole company costs on the stock market.",
+          "stem": "valuation means: The total market value of the company’s outstanding shares.",
           "answer": false,
           "why": "Valuation is a judgement; market cap is the price the market currently assigns."
         },
@@ -7866,7 +7914,7 @@
           ],
           "stem": "P/E means: The share price as a multiple of yearly profit per share.",
           "answer": true,
-          "why": "P/E: Price divided by earnings per share — what you pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u7l1-p/b-t",
@@ -7894,7 +7942,7 @@
             "P/E"
           ],
           "answer": "market cap",
-          "why": "Market cap is what the market pays; book value is what the accounts say the net assets are."
+          "why": "Market cap measures the market value of outstanding shares. Book value measures equity on the balance sheet."
         },
         {
           "id": "u7l1-valuation-f",
@@ -7960,7 +8008,7 @@
             {
               "id": "market cap",
               "left": "market cap",
-              "right": "What the whole company costs on the stock market."
+              "right": "The total market value of the company’s outstanding shares."
             },
             {
               "id": "valuation",
@@ -8007,7 +8055,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         }
       ]
     },
@@ -8032,15 +8080,15 @@
               "art": "book value"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             },
             {
-              "text": "Price divided by earnings per share — what you pay per dollar of profit.",
+              "text": "Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast.",
               "art": "p/e"
             }
           ],
@@ -8065,11 +8113,11 @@
               "art": "shareholder"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             }
           ],
@@ -8086,7 +8134,7 @@
           "stem": "What does payout ratio mean?",
           "options": [
             {
-              "text": "Dividends divided by net profit — how generous and how sustainable the payout is.",
+              "text": "Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period.",
               "art": "payout ratio"
             },
             {
@@ -8094,11 +8142,11 @@
               "art": "payout"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             }
           ],
@@ -8123,11 +8171,11 @@
               "art": "impairment"
             },
             {
-              "text": "Share price times shares outstanding — the market's total price.",
+              "text": "Share price multiplied by shares outstanding, a measure of the market value of a company’s equity.",
               "art": "market cap"
             },
             {
-              "text": "An assessment or calculation of intrinsic worth.",
+              "text": "An estimate of the value of an asset or a company, or the process of making that estimate.",
               "art": "valuation"
             }
           ],
@@ -8222,7 +8270,7 @@
             }
           ],
           "answer": 0,
-          "why": "payout ratio: Dividends divided by net profit — how generous and how sustainable the payout is."
+          "why": "payout ratio: Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period."
         },
         {
           "id": "u7l2-discount-s",
@@ -8285,7 +8333,7 @@
           ],
           "stem": "payout ratio means: What share of profit is handed to shareholders.",
           "answer": true,
-          "why": "payout ratio: Dividends divided by net profit — how generous and how sustainable the payout is."
+          "why": "payout ratio: Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period."
         },
         {
           "id": "u7l2-discount-t",
@@ -8339,7 +8387,7 @@
           "termIds": [
             "payout ratio"
           ],
-          "story": "The ____ stayed at 45% of earnings per share.",
+          "story": "The dividend ____ was 45%, with dividends of $0.45 on earnings of $1.00 per share.",
           "bank": [
             "payout ratio",
             "payout",
@@ -8466,7 +8514,7 @@
           "termIds": [
             "market cap"
           ],
-          "story": "What the whole company costs on the stock market.",
+          "story": "The total market value of the company’s outstanding shares.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -8487,7 +8535,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u7r-valuation-s",
@@ -8517,7 +8565,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation: An assessment or calculation of intrinsic worth."
+          "why": "valuation: An estimate of the value of an asset or a company, or the process of making that estimate."
         },
         {
           "id": "u7r-p/e-s",
@@ -8547,7 +8595,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E: Price divided by earnings per share — what you pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u7r-p/b-s",
@@ -8667,7 +8715,7 @@
             }
           ],
           "answer": 0,
-          "why": "payout ratio: Dividends divided by net profit — how generous and how sustainable the payout is."
+          "why": "payout ratio: Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period."
         },
         {
           "id": "u7r-discount-s",
@@ -8706,9 +8754,9 @@
           "termIds": [
             "market cap"
           ],
-          "stem": "market cap means: What the whole company costs on the stock market.",
+          "stem": "market cap means: The total market value of the company’s outstanding shares.",
           "answer": true,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         },
         {
           "id": "u7r-valuation-t",
@@ -8717,7 +8765,7 @@
           "termIds": [
             "valuation"
           ],
-          "stem": "valuation means: What the whole company costs on the stock market.",
+          "stem": "valuation means: The total market value of the company’s outstanding shares.",
           "answer": false,
           "why": "Valuation is a judgement; market cap is the price the market currently assigns."
         },
@@ -8730,7 +8778,7 @@
           ],
           "stem": "P/E means: The share price as a multiple of yearly profit per share.",
           "answer": true,
-          "why": "P/E: Price divided by earnings per share — what you pay per dollar of profit."
+          "why": "P/E: Share price divided by earnings per share. Check the earnings period and whether earnings are historical or forecast."
         },
         {
           "id": "u7r-p/b-t",
@@ -8774,7 +8822,7 @@
           ],
           "stem": "payout ratio means: What share of profit is handed to shareholders.",
           "answer": true,
-          "why": "payout ratio: Dividends divided by net profit — how generous and how sustainable the payout is."
+          "why": "payout ratio: Ordinary dividends divided by profit attributable to ordinary shareholders. It can also be calculated as dividends per share divided by earnings per share for the same period."
         },
         {
           "id": "u7r-discount-t",
@@ -8804,7 +8852,7 @@
             {
               "id": "market cap",
               "left": "market cap",
-              "right": "What the whole company costs on the stock market."
+              "right": "The total market value of the company’s outstanding shares."
             },
             {
               "id": "valuation",
@@ -8871,7 +8919,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap: Share price times shares outstanding — the market's total price."
+          "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
         }
       ]
     }

@@ -47,7 +47,7 @@
       "unit": 1,
       "term": "currency",
       "caption": "The money a country or region circulates.",
-      "definition": "The means of payment issued and enforced by a government.",
+      "definition": "Money in general use in a country or region, such as the US dollar or euro.",
       "example": "The rupiah fell to a three-month low as Asian currencies struggled.",
       "mixUp": "exchange rate",
       "mixUpWhy": "Currency is the money itself; the exchange rate is the ratio between two of them.",
@@ -57,6 +57,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "货币",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -74,6 +75,7 @@
       "sourceIds": [
         "t4-src-yuan-2026"
       ],
+      "termZh": "汇率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -93,6 +95,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "美元",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -111,6 +114,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "欧元",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -129,6 +133,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "日元",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -148,6 +153,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "人民币（元）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -166,6 +172,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "英镑",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -184,6 +191,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "比索",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -202,6 +210,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "印尼盾",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -219,6 +228,7 @@
       "sourceIds": [
         "t4-src-yuan-2026"
       ],
+      "termZh": "升值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -236,6 +246,7 @@
       "sourceIds": [
         "t4-src-headlines"
       ],
+      "termZh": "贬值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -254,6 +265,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "走强",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -273,6 +285,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "走弱",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -292,6 +305,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "央行",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -310,6 +324,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "加息",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -327,6 +342,7 @@
       "sourceIds": [
         "t4-src-yuan-2026"
       ],
+      "termZh": "降息",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -337,14 +353,15 @@
       "term": "hawkish",
       "caption": "Leaning toward tighter policy, more worried about inflation.",
       "definition": "A monetary policy stance that favours tightening and prioritises fighting inflation.",
-      "example": "A hawkish surprise strengthens a currency.",
+      "example": "The currency rose after a hawkish surprise from the central bank.",
       "mixUp": "dovish",
-      "mixUpWhy": "Hawkish leans tight and lifts the currency; dovish leans loose and weighs on it.",
+      "mixUpWhy": "Hawkish leans toward tighter policy. Dovish leans toward easier policy. The currency response depends in part on what markets already expected.",
       "mixUpType": "opposite",
       "sourceIds": [
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "鹰派",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -355,13 +372,14 @@
       "term": "dovish",
       "caption": "Leaning toward looser policy, more worried about growth.",
       "definition": "A monetary policy stance that favours easing and prioritises supporting growth.",
-      "example": "A dovish surprise weakens a currency.",
+      "example": "The currency fell after a dovish surprise from the central bank.",
       "mixUp": "hawkish",
-      "mixUpWhy": "Dovish leans loose and usually weakens the currency; hawkish leans tight.",
+      "mixUpWhy": "Dovish leans toward easier policy. Hawkish leans toward tighter policy.",
       "mixUpType": "opposite",
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "鸽派",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -379,6 +397,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "前瞻指引",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -396,6 +415,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "缩减购债",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -413,6 +433,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "货币政策",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -430,6 +451,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "财政政策",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -439,7 +461,7 @@
       "unit": 4,
       "term": "quantitative easing",
       "caption": "The central bank buys assets at scale to flood the system with money.",
-      "definition": "An unconventional policy of large-scale asset purchases to inject liquidity.",
+      "definition": "Large-scale central bank asset purchases aimed at easing financial conditions.",
       "example": "Quantitative easing pushed yield-seeking capital into emerging markets.",
       "mixUp": "tightening",
       "mixUpWhy": "QE injects liquidity; tightening withdraws it.",
@@ -447,6 +469,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "量化宽松",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -464,6 +487,7 @@
       "sourceIds": [
         "t4-src-yuan-2026"
       ],
+      "termZh": "收紧",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -482,6 +506,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "放松",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -491,7 +516,7 @@
       "unit": 5,
       "term": "inflation",
       "caption": "The same money buys less than it used to.",
-      "definition": "A sustained rise in the general price level, eroding purchasing power.",
+      "definition": "A sustained rise in the general price level that reduces the purchasing power of money.",
       "example": "Annual core consumer inflation exceeded the central bank's 2% target.",
       "mixUp": "deflation",
       "mixUpWhy": "Inflation is prices rising; deflation is prices falling.",
@@ -501,6 +526,7 @@
         "t4-src-yuan-2026",
         "t4-src-forex-weekly"
       ],
+      "termZh": "通胀",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -518,6 +544,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "通缩",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -535,6 +562,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "滞胀",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -552,6 +580,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "软着陆",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -561,14 +590,15 @@
       "unit": 6,
       "term": "current account",
       "caption": "Goods, services and income added up across borders.",
-      "definition": "A country's net balance on goods, services and transfers — broadly, how much it relies on outside money.",
+      "definition": "A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers.",
       "example": "Countries running a current account deficit depend on capital inflows.",
       "mixUp": "trade balance",
-      "mixUpWhy": "The current account is the wider measure (goods, services, income); the trade balance counts goods only.",
+      "mixUpWhy": "Here, trade balance refers to the balance on goods. The current account also includes services, primary income and secondary income.",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "经常账户",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -581,11 +611,12 @@
       "definition": "The difference between a country's goods exports and imports — a component of the current account.",
       "example": "A trade balance that swings into deficit adds to the pressure.",
       "mixUp": "current account",
-      "mixUpWhy": "The trade balance counts goods only; the current account adds services, investment income and transfers.",
+      "mixUpWhy": "Trade balance here refers to goods. Some reporting measures include services as well. The current account also includes primary and secondary income.",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "贸易差额",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -603,6 +634,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "干预（汇市）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -615,11 +647,12 @@
       "definition": "Investor money moving across borders — direct investment, portfolio investment and other flows.",
       "example": "Emerging markets depend on capital inflows to fund a current account deficit.",
       "mixUp": "current account",
-      "mixUpWhy": "Capital flows are the financing side (money moving); the current account is the real side (trade and income). They mirror each other.",
+      "mixUpWhy": "Capital flows describe cross-border investment. The current account records net cross-border transactions in goods, services and income. The balance of payments also includes the capital and financial accounts and statistical discrepancies.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "资本流动",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -638,6 +671,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "风险偏好",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -655,6 +689,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "避险情绪",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -673,6 +708,7 @@
         "t4-src-headlines",
         "t4-src-forex-weekly"
       ],
+      "termZh": "避险资产",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -682,7 +718,7 @@
       "unit": 7,
       "term": "carry trade",
       "caption": "Borrow where money is cheap, invest where it pays more.",
-      "definition": "Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential.",
+      "definition": "Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential.",
       "example": "The carry trade has become less attractive as rate differentials narrow.",
       "mixUp": "intervention",
       "mixUpWhy": "A carry trade is a market participant's strategy; intervention is a central bank's operation.",
@@ -690,6 +726,7 @@
       "sourceIds": [
         "t4-src-forex-weekly"
       ],
+      "termZh": "套息交易",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -713,7 +750,7 @@
           "stem": "What does currency mean?",
           "options": [
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -746,7 +783,7 @@
               "art": "exchange rate"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -779,7 +816,7 @@
               "art": "euro"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -818,7 +855,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u1l1-exchange rate-s",
@@ -889,7 +926,7 @@
           ],
           "stem": "currency means: The money a country or region circulates.",
           "answer": true,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u1l1-exchange rate-t",
@@ -1012,7 +1049,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         }
       ]
     },
@@ -1041,7 +1078,7 @@
               "art": "dollar"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -1070,7 +1107,7 @@
               "art": "yuan"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -1099,7 +1136,7 @@
               "art": "yen"
             },
             {
-              "text": "The means of payment issued and enforced by a government.",
+              "text": "Money in general use in a country or region, such as the US dollar or euro.",
               "art": "currency"
             },
             {
@@ -1350,7 +1387,7 @@
             "exchange rate",
             "currency"
           ],
-          "story": "The ____ slipped past 7.3 yuan per dollar as exporters sold dollars.",
+          "story": "The ____ moved from 7.30 to 7.25 yuan per dollar as exporters sold dollars.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -1363,7 +1400,7 @@
             }
           ],
           "answer": 0,
-          "why": "“7.3 yuan per dollar” is the ratio between two monies, the exchange rate; currency is the money itself."
+          "why": "Yuan per dollar expresses the exchange rate. A currency is the money being exchanged, such as the yuan or dollar."
         },
         {
           "id": "u1r-h-yen-yuan",
@@ -1415,7 +1452,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u1r-exchange rate-s",
@@ -1576,7 +1613,7 @@
           ],
           "stem": "currency means: The money a country or region circulates.",
           "answer": true,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         },
         {
           "id": "u1r-exchange rate-t",
@@ -1705,7 +1742,7 @@
             }
           ],
           "answer": 0,
-          "why": "currency: The means of payment issued and enforced by a government."
+          "why": "currency: Money in general use in a country or region, such as the US dollar or euro."
         }
       ]
     },
@@ -2462,7 +2499,7 @@
             "depreciate",
             "appreciate"
           ],
-          "story": "The lira could ____ further as inflation stays above 40%, analysts say.",
+          "story": "The lira could ____ further against the dollar, with analysts expecting a dollar to buy more lira by year-end.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -2475,7 +2512,7 @@
             }
           ],
           "answer": 0,
-          "why": "High inflation makes a currency worth less: depreciate means cheaper, appreciate means more valuable."
+          "why": "If one dollar buys more lira, the lira will depreciate against the dollar. If it takes fewer lira to buy one dollar, the lira will appreciate."
         },
         {
           "id": "u2r-h-strengthen-weaken",
@@ -2484,7 +2521,7 @@
             "strengthen",
             "weaken"
           ],
-          "story": "The dollar is set to ____ for a fifth week as US data keeps surprising to the upside.",
+          "story": "The dollar is set to ____ for a fifth week after climbing to a new three-month high.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -2497,7 +2534,7 @@
             }
           ],
           "answer": 0,
-          "why": "Upbeat data and a five-week run up mean strengthen; weaken is the move down."
+          "why": "The climb to a three-month high points to strengthen. Weaken means the dollar loses value against the comparison currencies."
         },
         {
           "id": "u2r-sterling-s",
@@ -2989,7 +3026,7 @@
             }
           ],
           "answer": 0,
-          "why": "Hawkish leans tight and lifts the currency; dovish leans loose and weighs on it."
+          "why": "Hawkish leans toward tighter policy. Dovish leans toward easier policy. The currency response depends in part on what markets already expected."
         },
         {
           "id": "u3l1-central bank-s",
@@ -3153,7 +3190,7 @@
           ],
           "stem": "hawkish means: Leaning toward looser policy, more worried about growth.",
           "answer": false,
-          "why": "Hawkish leans tight and lifts the currency; dovish leans loose and weighs on it."
+          "why": "Hawkish leans toward tighter policy. Dovish leans toward easier policy. The currency response depends in part on what markets already expected."
         },
         {
           "id": "u3l1-central bank-f",
@@ -3213,7 +3250,7 @@
           "termIds": [
             "hawkish"
           ],
-          "story": "A ____ surprise strengthens a currency.",
+          "story": "The currency rose after a ____ surprise from the central bank.",
           "bank": [
             "hawkish",
             "dovish",
@@ -3221,7 +3258,7 @@
             "rate hike"
           ],
           "answer": "hawkish",
-          "why": "Hawkish leans tight and lifts the currency; dovish leans loose and weighs on it."
+          "why": "Hawkish leans toward tighter policy. Dovish leans toward easier policy. The currency response depends in part on what markets already expected."
         },
         {
           "id": "u3l1-match",
@@ -3321,7 +3358,7 @@
             }
           ],
           "answer": 0,
-          "why": "Dovish leans loose and usually weakens the currency; hawkish leans tight."
+          "why": "Dovish leans toward easier policy. Hawkish leans toward tighter policy."
         },
         {
           "id": "u3l2-forward guidance-m",
@@ -3511,7 +3548,7 @@
           "termIds": [
             "dovish"
           ],
-          "story": "A ____ surprise weakens a currency.",
+          "story": "The currency fell after a ____ surprise from the central bank.",
           "bank": [
             "dovish",
             "hawkish",
@@ -3519,7 +3556,7 @@
             "tapering"
           ],
           "answer": "dovish",
-          "why": "Dovish leans loose and usually weakens the currency; hawkish leans tight."
+          "why": "Dovish leans toward easier policy. Hawkish leans toward tighter policy."
         },
         {
           "id": "u3l2-forward guidance-f",
@@ -3911,7 +3948,7 @@
           ],
           "stem": "hawkish means: Leaning toward looser policy, more worried about growth.",
           "answer": false,
-          "why": "Hawkish leans tight and lifts the currency; dovish leans loose and weighs on it."
+          "why": "Hawkish leans toward tighter policy. Dovish leans toward easier policy. The currency response depends in part on what markets already expected."
         },
         {
           "id": "u3r-dovish-t",
@@ -4053,7 +4090,7 @@
               "art": "fiscal policy"
             },
             {
-              "text": "An unconventional policy of large-scale asset purchases to inject liquidity.",
+              "text": "Large-scale central bank asset purchases aimed at easing financial conditions.",
               "art": "quantitative easing"
             },
             {
@@ -4082,7 +4119,7 @@
               "art": "monetary policy"
             },
             {
-              "text": "An unconventional policy of large-scale asset purchases to inject liquidity.",
+              "text": "Large-scale central bank asset purchases aimed at easing financial conditions.",
               "art": "quantitative easing"
             },
             {
@@ -4103,7 +4140,7 @@
           "stem": "What does quantitative easing mean?",
           "options": [
             {
-              "text": "An unconventional policy of large-scale asset purchases to inject liquidity.",
+              "text": "Large-scale central bank asset purchases aimed at easing financial conditions.",
               "art": "quantitative easing"
             },
             {
@@ -4210,7 +4247,7 @@
             }
           ],
           "answer": 0,
-          "why": "quantitative easing: An unconventional policy of large-scale asset purchases to inject liquidity."
+          "why": "quantitative easing: Large-scale central bank asset purchases aimed at easing financial conditions."
         },
         {
           "id": "u4l1-monetary policy-t",
@@ -4243,7 +4280,7 @@
           ],
           "stem": "quantitative easing means: The central bank buys assets at scale to flood the system with money.",
           "answer": true,
-          "why": "quantitative easing: An unconventional policy of large-scale asset purchases to inject liquidity."
+          "why": "quantitative easing: Large-scale central bank asset purchases aimed at easing financial conditions."
         },
         {
           "id": "u4l1-monetary policy-f",
@@ -4708,7 +4745,7 @@
             }
           ],
           "answer": 0,
-          "why": "quantitative easing: An unconventional policy of large-scale asset purchases to inject liquidity."
+          "why": "quantitative easing: Large-scale central bank asset purchases aimed at easing financial conditions."
         },
         {
           "id": "u4r-tightening-s",
@@ -4801,7 +4838,7 @@
           ],
           "stem": "quantitative easing means: The central bank buys assets at scale to flood the system with money.",
           "answer": true,
-          "why": "quantitative easing: An unconventional policy of large-scale asset purchases to inject liquidity."
+          "why": "quantitative easing: Large-scale central bank asset purchases aimed at easing financial conditions."
         },
         {
           "id": "u4r-tightening-t",
@@ -4912,7 +4949,7 @@
           "stem": "What does inflation mean?",
           "options": [
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -4945,7 +4982,7 @@
               "art": "deflation"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -4988,7 +5025,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5l1-deflation-s",
@@ -5029,7 +5066,7 @@
           ],
           "stem": "inflation means: The same money buys less than it used to.",
           "answer": true,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5l1-deflation-t",
@@ -5112,7 +5149,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         }
       ]
     },
@@ -5141,7 +5178,7 @@
               "art": "soft landing"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -5170,7 +5207,7 @@
               "art": "stagflation"
             },
             {
-              "text": "A sustained rise in the general price level, eroding purchasing power.",
+              "text": "A sustained rise in the general price level that reduces the purchasing power of money.",
               "art": "inflation"
             },
             {
@@ -5416,7 +5453,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5r-deflation-s",
@@ -5517,7 +5554,7 @@
           ],
           "stem": "inflation means: The same money buys less than it used to.",
           "answer": true,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         },
         {
           "id": "u5r-deflation-t",
@@ -5612,7 +5649,7 @@
             }
           ],
           "answer": 0,
-          "why": "inflation: A sustained rise in the general price level, eroding purchasing power."
+          "why": "inflation: A sustained rise in the general price level that reduces the purchasing power of money."
         }
       ]
     },
@@ -5633,7 +5670,7 @@
           "stem": "What does current account mean?",
           "options": [
             {
-              "text": "A country's net balance on goods, services and transfers — broadly, how much it relies on outside money.",
+              "text": "A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers.",
               "art": "current account"
             },
             {
@@ -5650,7 +5687,7 @@
             }
           ],
           "answer": 0,
-          "why": "The current account is the wider measure (goods, services, income); the trade balance counts goods only."
+          "why": "Here, trade balance refers to the balance on goods. The current account also includes services, primary income and secondary income."
         },
         {
           "id": "u6l1-trade balance-m",
@@ -5666,7 +5703,7 @@
               "art": "trade balance"
             },
             {
-              "text": "A country's net balance on goods, services and transfers — broadly, how much it relies on outside money.",
+              "text": "A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers.",
               "art": "current account"
             },
             {
@@ -5679,7 +5716,7 @@
             }
           ],
           "answer": 0,
-          "why": "The trade balance counts goods only; the current account adds services, investment income and transfers."
+          "why": "Trade balance here refers to goods. Some reporting measures include services as well. The current account also includes primary and secondary income."
         },
         {
           "id": "u6l1-current account-s",
@@ -5709,7 +5746,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         },
         {
           "id": "u6l1-trade balance-s",
@@ -5750,7 +5787,7 @@
           ],
           "stem": "current account means: Goods, services and income added up across borders.",
           "answer": true,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         },
         {
           "id": "u6l1-trade balance-t",
@@ -5761,7 +5798,7 @@
           ],
           "stem": "trade balance means: Goods, services and income added up across borders.",
           "answer": false,
-          "why": "The trade balance counts goods only; the current account adds services, investment income and transfers."
+          "why": "Trade balance here refers to goods. Some reporting measures include services as well. The current account also includes primary and secondary income."
         },
         {
           "id": "u6l1-current account-f",
@@ -5776,7 +5813,7 @@
             "trade balance"
           ],
           "answer": "current account",
-          "why": "The current account is the wider measure (goods, services, income); the trade balance counts goods only."
+          "why": "Here, trade balance refers to the balance on goods. The current account also includes services, primary income and secondary income."
         },
         {
           "id": "u6l1-trade balance-f",
@@ -5791,7 +5828,7 @@
             "current account"
           ],
           "answer": "trade balance",
-          "why": "The trade balance counts goods only; the current account adds services, investment income and transfers."
+          "why": "Trade balance here refers to goods. Some reporting measures include services as well. The current account also includes primary and secondary income."
         },
         {
           "id": "u6l1-match",
@@ -5833,7 +5870,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         }
       ]
     },
@@ -5862,7 +5899,7 @@
               "art": "tightening"
             },
             {
-              "text": "A country's net balance on goods, services and transfers — broadly, how much it relies on outside money.",
+              "text": "A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers.",
               "art": "current account"
             },
             {
@@ -5887,7 +5924,7 @@
               "art": "capital flow"
             },
             {
-              "text": "A country's net balance on goods, services and transfers — broadly, how much it relies on outside money.",
+              "text": "A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers.",
               "art": "current account"
             },
             {
@@ -5900,7 +5937,7 @@
             }
           ],
           "answer": 0,
-          "why": "Capital flows are the financing side (money moving); the current account is the real side (trade and income). They mirror each other."
+          "why": "Capital flows describe cross-border investment. The current account records net cross-border transactions in goods, services and income. The balance of payments also includes the capital and financial accounts and statistical discrepancies."
         },
         {
           "id": "u6l2-intervention-s",
@@ -5982,7 +6019,7 @@
           ],
           "stem": "capital flow means: Goods, services and income added up across borders.",
           "answer": false,
-          "why": "Capital flows are the financing side (money moving); the current account is the real side (trade and income). They mirror each other."
+          "why": "Capital flows describe cross-border investment. The current account records net cross-border transactions in goods, services and income. The balance of payments also includes the capital and financial accounts and statistical discrepancies."
         },
         {
           "id": "u6l2-intervention-f",
@@ -6014,7 +6051,7 @@
             "intervention"
           ],
           "answer": "capital flow",
-          "why": "Capital flows are the financing side (money moving); the current account is the real side (trade and income). They mirror each other."
+          "why": "Capital flows describe cross-border investment. The current account records net cross-border transactions in goods, services and income. The balance of payments also includes the capital and financial accounts and statistical discrepancies."
         },
         {
           "id": "u6l2-match",
@@ -6117,7 +6154,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         },
         {
           "id": "u6r-trade balance-s",
@@ -6218,7 +6255,7 @@
           ],
           "stem": "current account means: Goods, services and income added up across borders.",
           "answer": true,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         },
         {
           "id": "u6r-trade balance-t",
@@ -6229,7 +6266,7 @@
           ],
           "stem": "trade balance means: Goods, services and income added up across borders.",
           "answer": false,
-          "why": "The trade balance counts goods only; the current account adds services, investment income and transfers."
+          "why": "Trade balance here refers to goods. Some reporting measures include services as well. The current account also includes primary and secondary income."
         },
         {
           "id": "u6r-intervention-t",
@@ -6251,7 +6288,7 @@
           ],
           "stem": "capital flow means: Goods, services and income added up across borders.",
           "answer": false,
-          "why": "Capital flows are the financing side (money moving); the current account is the real side (trade and income). They mirror each other."
+          "why": "Capital flows describe cross-border investment. The current account records net cross-border transactions in goods, services and income. The balance of payments also includes the capital and financial accounts and statistical discrepancies."
         },
         {
           "id": "u6r-match",
@@ -6313,7 +6350,7 @@
             }
           ],
           "answer": 0,
-          "why": "current account: A country's net balance on goods, services and transfers — broadly, how much it relies on outside money."
+          "why": "current account: A country’s net balance on goods, services, primary income such as investment income, and secondary income such as current transfers."
         }
       ]
     },
@@ -6346,7 +6383,7 @@
               "art": "safe-haven"
             },
             {
-              "text": "Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential.",
+              "text": "Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential.",
               "art": "carry trade"
             }
           ],
@@ -6375,7 +6412,7 @@
               "art": "risk appetite"
             },
             {
-              "text": "Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential.",
+              "text": "Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential.",
               "art": "carry trade"
             }
           ],
@@ -6568,7 +6605,7 @@
               "art": "risk appetite"
             },
             {
-              "text": "Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential.",
+              "text": "Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential.",
               "art": "carry trade"
             }
           ],
@@ -6585,7 +6622,7 @@
           "stem": "What does carry trade mean?",
           "options": [
             {
-              "text": "Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential.",
+              "text": "Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential.",
               "art": "carry trade"
             },
             {
@@ -6662,7 +6699,7 @@
             }
           ],
           "answer": 0,
-          "why": "carry trade: Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential."
+          "why": "carry trade: Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential."
         },
         {
           "id": "u7l2-safe-haven-t",
@@ -6776,7 +6813,7 @@
             "safe-haven",
             "risk-off"
           ],
-          "story": "Gold and the Swiss franc rally as investors rush into ____ assets.",
+          "story": "Gold and the Swiss franc rally as investors look for ____ assets they expect to hold value during turmoil.",
           "stem": "Which term fits the blank?",
           "options": [
             {
@@ -6909,7 +6946,7 @@
             }
           ],
           "answer": 0,
-          "why": "carry trade: Borrowing in a low-yielding currency to invest in a higher-yielding one, earning the differential."
+          "why": "carry trade: Borrowing in a low-yielding currency to invest in assets denominated in a higher-yielding currency. Exchange-rate moves and costs can offset the interest differential."
         },
         {
           "id": "u7r-risk appetite-t",

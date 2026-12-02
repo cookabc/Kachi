@@ -4,22 +4,22 @@
     {
       "id": "investing-basics",
       "level": 0,
-      "title": "投资品种与基金",
-      "goal": "分清股票、债券、基金类型、净值和费用",
-      "conceptCount": 15,
+      "title": "投资品种与下单",
+      "goal": "分清投资品种、基金费用、股票报价和订单类型",
+      "conceptCount": 21,
       "status": "ready",
-      "titleEn": "Investment products and funds",
-      "goalEn": "Distinguish stocks, bonds, fund types, NAV, and costs"
+      "titleEn": "Investment products and orders",
+      "goalEn": "Read investment products, fund costs, stock quotes, and order types"
     },
     {
       "id": "t1-finance-news",
       "level": 1,
       "title": "读财经首页",
-      "goal": "打开任何财经 App 首屏，标题全看得懂",
+      "goal": "看懂财经标题里的常见术语",
       "conceptCount": 42,
       "status": "ready",
       "titleEn": "Read the front page",
-      "goalEn": "Understand any finance app headline at first glance"
+      "goalEn": "Understand common terms in finance headlines"
     },
     {
       "id": "t2-company-earnings",

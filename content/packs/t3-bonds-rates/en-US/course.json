@@ -47,7 +47,7 @@
       "unit": 1,
       "term": "bond",
       "caption": "An IOU: you lend, they pay interest, you get the principal back.",
-      "definition": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+      "definition": "A debt security with contractual payments and default and price risk.",
       "example": "The benchmark 6.94% 2036 bond settled at 7.4427%.",
       "mixUp": "yield",
       "mixUpWhy": "A bond is the certificate; yield is the return it pays at the price you paid.",
@@ -56,6 +56,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "债券",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -64,15 +65,16 @@
       "id": "coupon",
       "unit": 1,
       "term": "coupon",
-      "caption": "The interest rate printed on the certificate, paid on face value.",
-      "definition": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+      "caption": "A bond’s periodic interest payment or its stated interest rate.",
+      "definition": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
       "example": "The security carries a coupon of 6.94% and matures in 2036.",
       "mixUp": "yield",
-      "mixUpWhy": "The coupon is fixed on face value; yield moves with the price you paid. Buy at a discount and the yield exceeds the coupon.",
+      "mixUpWhy": "A fixed-rate bond’s coupon is set by its terms. Yield depends on the measure used and the bond’s price.",
       "mixUpType": "scope",
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "票息",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -90,6 +92,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "到期日",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -107,6 +110,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "本金",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -116,15 +120,16 @@
       "unit": 1,
       "term": "yield",
       "caption": "What the bond pays you at the price you paid for it.",
-      "definition": "Investment return relative to price; bond yields rise when prices fall.",
+      "definition": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
       "example": "Bond yields and prices move in opposite directions.",
       "mixUp": "coupon",
-      "mixUpWhy": "Yield floats with price; the coupon is fixed on the certificate.",
+      "mixUpWhy": "A fixed-cash-flow bond’s yield to maturity changes with price. Its coupon follows the bond’s terms.",
       "mixUpType": "scope",
       "sourceIds": [
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "收益率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -143,6 +148,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "价格（债券报价）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -152,14 +158,15 @@
       "unit": 1,
       "term": "duration",
       "caption": "How far the price moves when rates move.",
-      "definition": "A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity.",
-      "example": "A portfolio with an average duration of seven years loses roughly 7% for a one-point rise.",
+      "definition": "Bond measures in years. Modified duration estimates price sensitivity to yield changes.",
+      "example": "A bond portfolio with a modified duration of seven years may lose roughly 7% if yields rise by one percentage point, using a first-order estimate.",
       "mixUp": "maturity",
-      "mixUpWhy": "Duration is sensitivity; maturity is a date. They are equal only for zero-coupon bonds.",
+      "mixUpWhy": "Modified duration estimates price sensitivity to yield changes. Maturity is the repayment date or remaining term. A zero-coupon bond’s Macaulay duration equals its remaining term.",
       "mixUpType": "coexist",
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "久期",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -177,6 +184,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "基准（券）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -194,6 +202,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "基点",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -212,6 +221,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "中标收益率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -230,6 +240,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "通胀挂钩",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -239,7 +250,7 @@
       "unit": 5,
       "term": "fixed-rate",
       "caption": "One rate for the whole life of the bond.",
-      "definition": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+      "definition": "A bond or loan whose interest rate stays fixed for the agreed term.",
       "example": "The corporate bond market priced a large fixed-rate issue at a spread of 180 basis points.",
       "mixUp": "floating-rate",
       "mixUpWhy": "Fixed-rate is locked; floating-rate resets against a benchmark.",
@@ -248,6 +259,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "固定利率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -257,7 +269,7 @@
       "unit": 5,
       "term": "floating-rate",
       "caption": "The rate resets against a benchmark, so it moves.",
-      "definition": "A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin.",
+      "definition": "A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin.",
       "example": "Floating-rate notes attracted buyers expecting the policy rate to keep rising.",
       "mixUp": "fixed-rate",
       "mixUpWhy": "Floating-rate moves with the benchmark; fixed-rate never changes.",
@@ -265,6 +277,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "浮动利率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -274,7 +287,7 @@
       "unit": 3,
       "term": "auction",
       "caption": "Governments and companies sell bonds by competitive bidding.",
-      "definition": "Issuing bonds through a competitive bidding process.",
+      "definition": "A sale or issuance conducted through competitive bidding.",
       "example": "The government's borrowing programme relies on regular auctions.",
       "mixUp": "issuance",
       "mixUpWhy": "An auction is the bidding process; issuance is the act of bringing the bonds out.",
@@ -283,6 +296,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "拍卖（发行）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -301,6 +315,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "发行（量）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -318,6 +333,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "投标倍数",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -335,6 +351,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "一级交易商",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -343,8 +360,8 @@
       "id": "treasury",
       "unit": 4,
       "term": "treasury",
-      "caption": "Central-government debt, the highest credit there is.",
-      "definition": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+      "caption": "Debt issued by the US Treasury in US bond-market usage.",
+      "definition": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
       "example": "India's overnight indexed swap rates rose in line with Treasury yields.",
       "mixUp": "gilt",
       "mixUpWhy": "Treasury usually means US government debt; a gilt is specifically British.",
@@ -353,6 +370,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "国债（美债）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -370,6 +388,7 @@
       "sourceIds": [
         "t3-src-headlines"
       ],
+      "termZh": "金边债（英国国债）",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -388,6 +407,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "主权债",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -406,6 +426,7 @@
         "t3-src-headlines",
         "t3-src-india-bonds"
       ],
+      "termZh": "公司债",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -423,6 +444,7 @@
       "sourceIds": [
         "t3-src-headlines"
       ],
+      "termZh": "商业票据",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -440,6 +462,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "垃圾债",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -457,6 +480,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "投资级",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -466,7 +490,7 @@
       "unit": 2,
       "term": "yield curve",
       "caption": "Every maturity's yield joined into one line.",
-      "definition": "Yields across maturities plotted together, showing what the market expects rates to do.",
+      "definition": "A plot of yields across maturities for comparable debt, such as government bonds from the same issuer.",
       "example": "The sovereign yield curve has climbed sharply.",
       "mixUp": "yield",
       "mixUpWhy": "A yield is one point at one maturity; the yield curve is the shape of all of them.",
@@ -474,6 +498,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "收益率曲线",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -491,6 +516,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "信用利差",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -508,6 +534,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "利差走阔",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -525,6 +552,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "利差收窄",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -542,6 +570,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "期限溢价",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -559,6 +588,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "倒挂",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -576,6 +606,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "违约风险",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -593,6 +624,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "信用评级",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -610,6 +642,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "评级下调",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -627,6 +660,7 @@
       "sourceIds": [
         "t3-src-headlines"
       ],
+      "termZh": "评级上调",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -644,6 +678,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "契约条款",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -661,6 +696,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "再融资",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -678,6 +714,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "政策利率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -695,6 +732,7 @@
       "sourceIds": [
         "t3-src-india-bonds"
       ],
+      "termZh": "基准利率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -718,15 +756,15 @@
           "stem": "What does bond mean?",
           "options": [
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             },
             {
@@ -747,15 +785,15 @@
           "stem": "What does coupon mean?",
           "options": [
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             },
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -764,7 +802,7 @@
             }
           ],
           "answer": 0,
-          "why": "The coupon is fixed on face value; yield moves with the price you paid. Buy at a discount and the yield exceeds the coupon."
+          "why": "A fixed-rate bond’s coupon is set by its terms. Yield depends on the measure used and the bond’s price."
         },
         {
           "id": "u1l1-maturity-m",
@@ -780,15 +818,15 @@
               "art": "maturity"
             },
             {
-              "text": "A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity.",
+              "text": "Bond measures in years. Modified duration estimates price sensitivity to yield changes.",
               "art": "duration"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             }
           ],
@@ -809,11 +847,11 @@
               "art": "principal"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -852,7 +890,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1l1-coupon-s",
@@ -861,7 +899,7 @@
           "termIds": [
             "coupon"
           ],
-          "story": "The interest rate printed on the certificate, paid on face value.",
+          "story": "A bond’s periodic interest payment or its stated interest rate.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -882,7 +920,7 @@
             }
           ],
           "answer": 0,
-          "why": "coupon: The fixed annual interest rate on a bond's face value, regardless of what it trades at."
+          "why": "coupon: A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes."
         },
         {
           "id": "u1l1-maturity-s",
@@ -953,7 +991,7 @@
           ],
           "stem": "bond means: An IOU: you lend, they pay interest, you get the principal back.",
           "answer": true,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1l1-coupon-t",
@@ -964,7 +1002,7 @@
           ],
           "stem": "coupon means: What the bond pays you at the price you paid for it.",
           "answer": false,
-          "why": "The coupon is fixed on face value; yield moves with the price you paid. Buy at a discount and the yield exceeds the coupon."
+          "why": "A fixed-rate bond’s coupon is set by its terms. Yield depends on the measure used and the bond’s price."
         },
         {
           "id": "u1l1-maturity-t",
@@ -984,7 +1022,7 @@
           "termIds": [
             "principal"
           ],
-          "stem": "principal means: The interest rate printed on the certificate, paid on face value.",
+          "stem": "principal means: A bond’s periodic interest payment or its stated interest rate.",
           "answer": false,
           "why": "Principal is the amount returned; the coupon is the interest paid along the way."
         },
@@ -1020,7 +1058,7 @@
             "maturity"
           ],
           "answer": "coupon",
-          "why": "The coupon is fixed on face value; yield moves with the price you paid. Buy at a discount and the yield exceeds the coupon."
+          "why": "A fixed-rate bond’s coupon is set by its terms. Yield depends on the measure used and the bond’s price."
         },
         {
           "id": "u1l1-maturity-f",
@@ -1074,7 +1112,7 @@
             {
               "id": "coupon",
               "left": "coupon",
-              "right": "The interest rate printed on the certificate, paid on face value."
+              "right": "A bond’s periodic interest payment or its stated interest rate."
             },
             {
               "id": "maturity",
@@ -1116,7 +1154,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         }
       ]
     },
@@ -1137,15 +1175,15 @@
           "stem": "What does yield mean?",
           "options": [
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -1154,7 +1192,7 @@
             }
           ],
           "answer": 0,
-          "why": "Yield floats with price; the coupon is fixed on the certificate."
+          "why": "A fixed-cash-flow bond’s yield to maturity changes with price. Its coupon follows the bond’s terms."
         },
         {
           "id": "u1l2-price-m",
@@ -1170,15 +1208,15 @@
               "art": "price"
             },
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             }
           ],
@@ -1195,7 +1233,7 @@
           "stem": "What does duration mean?",
           "options": [
             {
-              "text": "A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity.",
+              "text": "Bond measures in years. Modified duration estimates price sensitivity to yield changes.",
               "art": "duration"
             },
             {
@@ -1203,16 +1241,16 @@
               "art": "maturity"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
-              "text": "The fixed annual interest rate on a bond's face value, regardless of what it trades at.",
+              "text": "A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes.",
               "art": "coupon"
             }
           ],
           "answer": 0,
-          "why": "Duration is sensitivity; maturity is a date. They are equal only for zero-coupon bonds."
+          "why": "Modified duration estimates price sensitivity to yield changes. Maturity is the repayment date or remaining term. A zero-coupon bond’s Macaulay duration equals its remaining term."
         },
         {
           "id": "u1l2-yield-s",
@@ -1242,7 +1280,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Investment return relative to price; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount."
         },
         {
           "id": "u1l2-price-s",
@@ -1302,7 +1340,7 @@
             }
           ],
           "answer": 0,
-          "why": "duration: A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity."
+          "why": "duration: Bond measures in years. Modified duration estimates price sensitivity to yield changes."
         },
         {
           "id": "u1l2-yield-t",
@@ -1313,7 +1351,7 @@
           ],
           "stem": "yield means: What the bond pays you at the price you paid for it.",
           "answer": true,
-          "why": "yield: Investment return relative to price; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount."
         },
         {
           "id": "u1l2-price-t",
@@ -1335,7 +1373,7 @@
           ],
           "stem": "duration means: How far the price moves when rates move.",
           "answer": true,
-          "why": "duration: A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity."
+          "why": "duration: Bond measures in years. Modified duration estimates price sensitivity to yield changes."
         },
         {
           "id": "u1l2-yield-f",
@@ -1352,7 +1390,7 @@
             "duration"
           ],
           "answer": "yield",
-          "why": "Yield floats with price; the coupon is fixed on the certificate."
+          "why": "A fixed-cash-flow bond’s yield to maturity changes with price. Its coupon follows the bond’s terms."
         },
         {
           "id": "u1l2-price-f",
@@ -1377,7 +1415,7 @@
           "termIds": [
             "duration"
           ],
-          "story": "A portfolio with an average ____ of seven years loses roughly 7% for a one-point rise.",
+          "story": "A bond portfolio with a modified ____ of seven years may lose roughly 7% if yields rise by one percentage point, using a first-order estimate.",
           "bank": [
             "duration",
             "maturity",
@@ -1385,7 +1423,7 @@
             "price"
           ],
           "answer": "duration",
-          "why": "Duration is sensitivity; maturity is a date. They are equal only for zero-coupon bonds."
+          "why": "Modified duration estimates price sensitivity to yield changes. Maturity is the repayment date or remaining term. A zero-coupon bond’s Macaulay duration equals its remaining term."
         },
         {
           "id": "u1l2-match",
@@ -1437,7 +1475,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Investment return relative to price; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount."
         }
       ]
     },
@@ -1490,7 +1528,7 @@
             }
           ],
           "answer": 0,
-          "why": "A fixed payment on face value that ignores the trading price is the coupon; yield moves with the price you paid."
+          "why": "The 3% applied to face value is the coupon rate on this fixed-rate bond. The bond’s price enters the yield calculation."
         },
         {
           "id": "u1r-h-maturity-duration",
@@ -1542,7 +1580,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1r-coupon-s",
@@ -1551,7 +1589,7 @@
           "termIds": [
             "coupon"
           ],
-          "story": "The interest rate printed on the certificate, paid on face value.",
+          "story": "A bond’s periodic interest payment or its stated interest rate.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -1572,7 +1610,7 @@
             }
           ],
           "answer": 0,
-          "why": "coupon: The fixed annual interest rate on a bond's face value, regardless of what it trades at."
+          "why": "coupon: A bond’s periodic interest payment or the stated rate used to calculate it. A fixed-rate bond’s coupon stays the same when its market price changes."
         },
         {
           "id": "u1r-maturity-s",
@@ -1662,7 +1700,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield: Investment return relative to price; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount."
         },
         {
           "id": "u1r-price-s",
@@ -1722,7 +1760,7 @@
             }
           ],
           "answer": 0,
-          "why": "duration: A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity."
+          "why": "duration: Bond measures in years. Modified duration estimates price sensitivity to yield changes."
         },
         {
           "id": "u1r-bond-t",
@@ -1733,7 +1771,7 @@
           ],
           "stem": "bond means: An IOU: you lend, they pay interest, you get the principal back.",
           "answer": true,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1r-coupon-t",
@@ -1744,7 +1782,7 @@
           ],
           "stem": "coupon means: What the bond pays you at the price you paid for it.",
           "answer": false,
-          "why": "The coupon is fixed on face value; yield moves with the price you paid. Buy at a discount and the yield exceeds the coupon."
+          "why": "A fixed-rate bond’s coupon is set by its terms. Yield depends on the measure used and the bond’s price."
         },
         {
           "id": "u1r-maturity-t",
@@ -1764,7 +1802,7 @@
           "termIds": [
             "principal"
           ],
-          "stem": "principal means: The interest rate printed on the certificate, paid on face value.",
+          "stem": "principal means: A bond’s periodic interest payment or its stated interest rate.",
           "answer": false,
           "why": "Principal is the amount returned; the coupon is the interest paid along the way."
         },
@@ -1777,7 +1815,7 @@
           ],
           "stem": "yield means: What the bond pays you at the price you paid for it.",
           "answer": true,
-          "why": "yield: Investment return relative to price; bond yields rise when prices fall."
+          "why": "yield: Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount."
         },
         {
           "id": "u1r-price-t",
@@ -1799,7 +1837,7 @@
           ],
           "stem": "duration means: How far the price moves when rates move.",
           "answer": true,
-          "why": "duration: A measure of a bond's price sensitivity to rate changes, in years, usually shorter than maturity."
+          "why": "duration: Bond measures in years. Modified duration estimates price sensitivity to yield changes."
         },
         {
           "id": "u1r-match",
@@ -1822,7 +1860,7 @@
             {
               "id": "coupon",
               "left": "coupon",
-              "right": "The interest rate printed on the certificate, paid on face value."
+              "right": "A bond’s periodic interest payment or its stated interest rate."
             },
             {
               "id": "maturity",
@@ -1879,7 +1917,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security issued by a government or company, paying interest and repaying principal at maturity."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         }
       ]
     },
@@ -1904,7 +1942,7 @@
               "art": "benchmark"
             },
             {
-              "text": "A debt security issued by a government or company, paying interest and repaying principal at maturity.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -1962,7 +2000,7 @@
               "art": "cut-off yield"
             },
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
@@ -2222,11 +2260,11 @@
           "stem": "What does yield curve mean?",
           "options": [
             {
-              "text": "Yields across maturities plotted together, showing what the market expects rates to do.",
+              "text": "A plot of yields across maturities for comparable debt, such as government bonds from the same issuer.",
               "art": "yield curve"
             },
             {
-              "text": "Investment return relative to price; bond yields rise when prices fall.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. Current yield uses annual coupon divided by price. Yield to maturity also reflects payment dates and the redemption amount.",
               "art": "yield"
             },
             {
@@ -2284,7 +2322,7 @@
               "art": "inversion"
             },
             {
-              "text": "Yields across maturities plotted together, showing what the market expects rates to do.",
+              "text": "A plot of yields across maturities for comparable debt, such as government bonds from the same issuer.",
               "art": "yield curve"
             },
             {
@@ -2327,7 +2365,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield curve: Yields across maturities plotted together, showing what the market expects rates to do."
+          "why": "yield curve: A plot of yields across maturities for comparable debt, such as government bonds from the same issuer."
         },
         {
           "id": "u2l2-term premium-s",
@@ -2398,7 +2436,7 @@
           ],
           "stem": "yield curve means: Every maturity's yield joined into one line.",
           "answer": true,
-          "why": "yield curve: Yields across maturities plotted together, showing what the market expects rates to do."
+          "why": "yield curve: A plot of yields across maturities for comparable debt, such as government bonds from the same issuer."
         },
         {
           "id": "u2l2-term premium-t",
@@ -2522,7 +2560,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield curve: Yields across maturities plotted together, showing what the market expects rates to do."
+          "why": "yield curve: A plot of yields across maturities for comparable debt, such as government bonds from the same issuer."
         }
       ]
     },
@@ -2673,7 +2711,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield curve: Yields across maturities plotted together, showing what the market expects rates to do."
+          "why": "yield curve: A plot of yields across maturities for comparable debt, such as government bonds from the same issuer."
         },
         {
           "id": "u2r-term premium-s",
@@ -2894,7 +2932,7 @@
           "stem": "What does auction mean?",
           "options": [
             {
-              "text": "Issuing bonds through a competitive bidding process.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -2927,7 +2965,7 @@
               "art": "issuance"
             },
             {
-              "text": "Issuing bonds through a competitive bidding process.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -2960,7 +2998,7 @@
               "art": "cut-off yield"
             },
             {
-              "text": "Issuing bonds through a competitive bidding process.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -2999,7 +3037,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u3l1-issuance-s",
@@ -3070,7 +3108,7 @@
           ],
           "stem": "auction means: Governments and companies sell bonds by competitive bidding.",
           "answer": true,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u3l1-issuance-t",
@@ -3193,7 +3231,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         }
       ]
     },
@@ -3222,7 +3260,7 @@
               "art": "bid-to-cover"
             },
             {
-              "text": "Issuing bonds through a competitive bidding process.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -3251,7 +3289,7 @@
               "art": "issuance"
             },
             {
-              "text": "Issuing bonds through a competitive bidding process.",
+              "text": "A sale or issuance conducted through competitive bidding.",
               "art": "auction"
             },
             {
@@ -3499,7 +3537,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u3r-issuance-s",
@@ -3630,7 +3668,7 @@
           ],
           "stem": "auction means: Governments and companies sell bonds by competitive bidding.",
           "answer": true,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         },
         {
           "id": "u3r-issuance-t",
@@ -3742,7 +3780,7 @@
             }
           ],
           "answer": 0,
-          "why": "auction: Issuing bonds through a competitive bidding process."
+          "why": "auction: A sale or issuance conducted through competitive bidding."
         }
       ]
     },
@@ -3763,7 +3801,7 @@
           "stem": "What does treasury mean?",
           "options": [
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -3796,7 +3834,7 @@
               "art": "gilt"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -3825,7 +3863,7 @@
               "art": "sovereign"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -3858,7 +3896,7 @@
               "art": "sovereign"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -3876,7 +3914,7 @@
           "termIds": [
             "treasury"
           ],
-          "story": "Central-government debt, the highest credit there is.",
+          "story": "Debt issued by the US Treasury in US bond-market usage.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -3897,7 +3935,7 @@
             }
           ],
           "answer": 0,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         },
         {
           "id": "u4l1-gilt-s",
@@ -3996,9 +4034,9 @@
           "termIds": [
             "treasury"
           ],
-          "stem": "treasury means: Central-government debt, the highest credit there is.",
+          "stem": "treasury means: Debt issued by the US Treasury in US bond-market usage.",
           "answer": true,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         },
         {
           "id": "u4l1-gilt-t",
@@ -4007,7 +4045,7 @@
           "termIds": [
             "gilt"
           ],
-          "stem": "gilt means: Central-government debt, the highest credit there is.",
+          "stem": "gilt means: Debt issued by the US Treasury in US bond-market usage.",
           "answer": false,
           "why": "Gilts are specifically British; treasury is the general term for central-government debt."
         },
@@ -4114,7 +4152,7 @@
             {
               "id": "treasury",
               "left": "treasury",
-              "right": "Central-government debt, the highest credit there is."
+              "right": "Debt issued by the US Treasury in US bond-market usage."
             },
             {
               "id": "gilt",
@@ -4161,7 +4199,7 @@
             }
           ],
           "answer": 0,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         }
       ]
     },
@@ -4190,7 +4228,7 @@
               "art": "corporate bond"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -4219,7 +4257,7 @@
               "art": "investment grade"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -4248,7 +4286,7 @@
               "art": "junk bond"
             },
             {
-              "text": "Debt issued by a central government, generally treated as the risk-free benchmark.",
+              "text": "Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move.",
               "art": "treasury"
             },
             {
@@ -4512,7 +4550,7 @@
             }
           ],
           "answer": 0,
-          "why": "A CCC rating and an 11% coupon mark a junk bond; investment grade starts at BBB- and pays far less."
+          "why": "The S&P rating of CCC falls below BBB−, so this is a junk bond. The credit rating sets the investment grade threshold."
         },
         {
           "id": "u4r-h-sovereign-corporate",
@@ -4543,7 +4581,7 @@
           "termIds": [
             "treasury"
           ],
-          "story": "Central-government debt, the highest credit there is.",
+          "story": "Debt issued by the US Treasury in US bond-market usage.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -4564,7 +4602,7 @@
             }
           ],
           "answer": 0,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         },
         {
           "id": "u4r-gilt-s",
@@ -4753,9 +4791,9 @@
           "termIds": [
             "treasury"
           ],
-          "stem": "treasury means: Central-government debt, the highest credit there is.",
+          "stem": "treasury means: Debt issued by the US Treasury in US bond-market usage.",
           "answer": true,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         },
         {
           "id": "u4r-gilt-t",
@@ -4764,7 +4802,7 @@
           "termIds": [
             "gilt"
           ],
-          "stem": "gilt means: Central-government debt, the highest credit there is.",
+          "stem": "gilt means: Debt issued by the US Treasury in US bond-market usage.",
           "answer": false,
           "why": "Gilts are specifically British; treasury is the general term for central-government debt."
         },
@@ -4839,7 +4877,7 @@
             {
               "id": "treasury",
               "left": "treasury",
-              "right": "Central-government debt, the highest credit there is."
+              "right": "Debt issued by the US Treasury in US bond-market usage."
             },
             {
               "id": "gilt",
@@ -4901,7 +4939,7 @@
             }
           ],
           "answer": 0,
-          "why": "treasury: Debt issued by a central government, generally treated as the risk-free benchmark."
+          "why": "treasury: Debt securities issued by the US Treasury. Their yields are widely used as benchmarks in US dollar markets, and their market prices can change as rates move."
         }
       ]
     },
@@ -4926,11 +4964,11 @@
               "art": "inflation-linked"
             },
             {
-              "text": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+              "text": "A bond or loan whose interest rate stays fixed for the agreed term.",
               "art": "fixed-rate"
             },
             {
-              "text": "A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin.",
+              "text": "A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin.",
               "art": "floating-rate"
             },
             {
@@ -4951,11 +4989,11 @@
           "stem": "What does fixed-rate mean?",
           "options": [
             {
-              "text": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+              "text": "A bond or loan whose interest rate stays fixed for the agreed term.",
               "art": "fixed-rate"
             },
             {
-              "text": "A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin.",
+              "text": "A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin.",
               "art": "floating-rate"
             },
             {
@@ -4980,11 +5018,11 @@
           "stem": "What does floating-rate mean?",
           "options": [
             {
-              "text": "A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin.",
+              "text": "A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin.",
               "art": "floating-rate"
             },
             {
-              "text": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+              "text": "A bond or loan whose interest rate stays fixed for the agreed term.",
               "art": "fixed-rate"
             },
             {
@@ -5057,7 +5095,7 @@
             }
           ],
           "answer": 0,
-          "why": "fixed-rate: A bond or loan whose coupon is set at issue and never changes until maturity."
+          "why": "fixed-rate: A bond or loan whose interest rate stays fixed for the agreed term."
         },
         {
           "id": "u5l1-floating-rate-s",
@@ -5087,7 +5125,7 @@
             }
           ],
           "answer": 0,
-          "why": "floating-rate: A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin."
+          "why": "floating-rate: A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin."
         },
         {
           "id": "u5l1-inflation-linked-t",
@@ -5120,7 +5158,7 @@
           ],
           "stem": "floating-rate means: The rate resets against a benchmark, so it moves.",
           "answer": true,
-          "why": "floating-rate: A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin."
+          "why": "floating-rate: A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin."
         },
         {
           "id": "u5l1-inflation-linked-f",
@@ -5253,7 +5291,7 @@
               "art": "inflation-linked"
             },
             {
-              "text": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+              "text": "A bond or loan whose interest rate stays fixed for the agreed term.",
               "art": "fixed-rate"
             }
           ],
@@ -5282,7 +5320,7 @@
               "art": "inflation-linked"
             },
             {
-              "text": "A bond or loan whose coupon is set at issue and never changes until maturity.",
+              "text": "A bond or loan whose interest rate stays fixed for the agreed term.",
               "art": "fixed-rate"
             }
           ],
@@ -5533,7 +5571,7 @@
             }
           ],
           "answer": 0,
-          "why": "fixed-rate: A bond or loan whose coupon is set at issue and never changes until maturity."
+          "why": "fixed-rate: A bond or loan whose interest rate stays fixed for the agreed term."
         },
         {
           "id": "u5r-floating-rate-s",
@@ -5563,7 +5601,7 @@
             }
           ],
           "answer": 0,
-          "why": "floating-rate: A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin."
+          "why": "floating-rate: A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin."
         },
         {
           "id": "u5r-policy rate-s",
@@ -5656,7 +5694,7 @@
           ],
           "stem": "floating-rate means: The rate resets against a benchmark, so it moves.",
           "answer": true,
-          "why": "floating-rate: A bond or loan whose coupon resets periodically at a benchmark plus a fixed margin."
+          "why": "floating-rate: A bond or loan whose interest rate resets periodically, typically to a benchmark rate plus a specified margin."
         },
         {
           "id": "u5r-policy rate-t",

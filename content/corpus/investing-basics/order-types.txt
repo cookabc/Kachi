@@ -1,0 +1,9 @@
+Understanding Order Types – Investor Bulletin
+Publisher: Investor.gov / US SEC
+Accessed: 2026-12-02
+Source URL: see basics-order-types in investing-basics/source.mjs
+Short verbatim headings (terminology evidence only):
+Market Order
+Limit Order
+Stop Order
+Stop-Limit Order

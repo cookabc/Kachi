@@ -189,7 +189,7 @@
       "definition": "在同一份数据上反复检验假设，直到偶然出现统计显著的结果，并把它当成发现。",
       "example": "Data snooping appears if we try many variants and report the best.",
       "mixUp": "multiple testing",
-      "mixUpWhy": "data snooping 是反复翻找这个习惯；multiple testing 是它带来的统计后果（多重比较）。",
+      "mixUpWhy": "data snooping 是反复使用同一批数据筛选结果。multiple testing 会增加出现假阳性的机会。",
       "mixUpType": "coexist",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
@@ -203,11 +203,11 @@
       "id": "multiple testing",
       "unit": 2,
       "term": "multiple testing",
-      "caption": "同时检验很多假设，假阳性会按比例出现。",
-      "definition": "对同一数据做多次统计检验时，至少出现一次假阳性的概率随检验次数上升。",
-      "example": "Multiple testing does: at a 5% level, twenty independent tests produce roughly one false positive.",
+      "caption": "检验的假设越多，偶然碰到显著结果的机会就越多。",
+      "definition": "对一组假设分别检验。在原假设均为真、检验独立且显著性水平相同时，检验越多，至少出现一次假阳性的概率越高。",
+      "example": "With multiple testing, 20 independent tests of true nulls at the 5% level give about a 64% chance of at least one false positive.",
       "mixUp": "data snooping",
-      "mixUpWhy": "multiple testing 是统计事实（检验多了必有假阳性）；data snooping 是这个事实被利用的方式。",
+      "mixUpWhy": "multiple testing 是对一组假设分别检验。data snooping 是反复使用同一批数据筛选看起来有效的结果。",
       "mixUpType": "hierarchy",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
@@ -222,10 +222,10 @@
       "unit": 3,
       "term": "sharpe ratio",
       "caption": "每承担一份波动，换来多少超额收益。",
-      "definition": "超额收益除以收益波动率，衡量单位风险下的回报。",
+      "definition": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
       "example": "In-sample the strategy produces a Sharpe ratio of 1.4.",
       "mixUp": "max drawdown",
-      "mixUpWhy": "sharpe ratio 看的是平均波动（收益的平滑程度）；max drawdown 看的是最坏那一跌。高夏普也可能有极深回撤。",
+      "mixUpWhy": "sharpe ratio 衡量单位波动对应的平均超额收益。max drawdown 衡量观测期内从峰值到随后谷值的最大跌幅。高夏普比也可能伴随深度回撤。",
       "mixUpType": "coexist",
       "sourceIds": [
         "bailey-lopez-de-prado-dsr-2014"
@@ -279,7 +279,7 @@
       "definition": "每次交易的期望盈亏，等于胜率乘以平均盈利减去败率乘以平均亏损。",
       "example": "The expectancy per trade is 0.6%.",
       "mixUp": "hit rate",
-      "mixUpWhy": "expectancy 是金额加权后的平均；hit rate 只数次数。",
+      "mixUpWhy": "expectancy 按盈亏各自的发生概率加权计算平均盈亏。hit rate 只衡量盈利交易的比例。",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
@@ -294,10 +294,10 @@
       "unit": 3,
       "term": "alpha",
       "caption": "扣掉市场给的那份之后，还多赚的。",
-      "definition": "经风险调整后相对于基准的超额收益，衡量策略本身的贡献。",
+      "definition": "超出指定基准模型按风险暴露估计的那部分收益。",
       "example": "Alpha against the benchmark is 4.2% a year.",
       "mixUp": "beta",
-      "mixUpWhy": "alpha 是超出基准的部分（本事）；beta 是跟着市场涨跌的幅度（暴露）。",
+      "mixUpWhy": "alpha 是模型调整后剩余的收益。beta 衡量对基准变动的敏感度。仅凭 alpha 估计值无法确认投资能力。",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
@@ -313,7 +313,7 @@
       "term": "beta",
       "caption": "市场动 1%，大致跟着动多少。",
       "definition": "资产相对市场的系统性风险暴露，衡量其对市场波动的敏感度。",
-      "example": "With a beta of 0.35, most of the return is not explained by market exposure.",
+      "example": "An estimated beta of 0.35 means a one-point rise in benchmark excess return corresponds to a 0.35-point rise in fitted fund excess return.",
       "mixUp": "alpha",
       "mixUpWhy": "beta 是暴露（跟涨跟跌的幅度）；alpha 是扣掉这份暴露后剩下的。",
       "mixUpType": "coexist",
@@ -563,11 +563,11 @@
       "id": "value at risk",
       "unit": 6,
       "term": "value at risk",
-      "caption": "在给定置信度下，一天最多可能亏多少。",
-      "definition": "在特定置信水平与持有期内，组合可能遭受的最大预期损失。",
+      "caption": "在给定持有期和置信水平下估计的损失阈值。",
+      "definition": "组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。",
       "example": "Value at risk at the 95% level is 2.1% daily.",
       "mixUp": "max drawdown",
-      "mixUpWhy": "VaR 是概率意义上的单期限额（95% 情况下不超过）；max drawdown 是历史上真实发生的最深一跌。VaR 常低估尾部风险。",
+      "mixUpWhy": "在连续损失模型下，约 5% 的结果超过 95% VaR 的损失阈值。VaR 不描述超过阈值后会亏多少。max drawdown 衡量观测期内最大的峰谷跌幅。",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
@@ -2018,7 +2018,7 @@
               "art": "data snooping"
             },
             {
-              "text": "对同一数据做多次统计检验时，至少出现一次假阳性的概率随检验次数上升。",
+              "text": "对一组假设分别检验。在原假设均为真、检验独立且显著性水平相同时，检验越多，至少出现一次假阳性的概率越高。",
               "art": "multiple testing"
             },
             {
@@ -2031,7 +2031,7 @@
             }
           ],
           "answer": 0,
-          "why": "data snooping 是反复翻找这个习惯；multiple testing 是它带来的统计后果（多重比较）。"
+          "why": "data snooping 是反复使用同一批数据筛选结果。multiple testing 会增加出现假阳性的机会。"
         },
         {
           "id": "u2l2-multiple testing-m",
@@ -2043,7 +2043,7 @@
           "stem": "multiple testing 是什么意思？",
           "options": [
             {
-              "text": "对同一数据做多次统计检验时，至少出现一次假阳性的概率随检验次数上升。",
+              "text": "对一组假设分别检验。在原假设均为真、检验独立且显著性水平相同时，检验越多，至少出现一次假阳性的概率越高。",
               "art": "multiple testing"
             },
             {
@@ -2060,7 +2060,7 @@
             }
           ],
           "answer": 0,
-          "why": "multiple testing 是统计事实（检验多了必有假阳性）；data snooping 是这个事实被利用的方式。"
+          "why": "multiple testing 是对一组假设分别检验。data snooping 是反复使用同一批数据筛选看起来有效的结果。"
         },
         {
           "id": "u2l2-data snooping-s",
@@ -2099,7 +2099,7 @@
           "termIds": [
             "multiple testing"
           ],
-          "story": "同时检验很多假设，假阳性会按比例出现。",
+          "story": "检验的假设越多，偶然碰到显著结果的机会就越多。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -2120,7 +2120,7 @@
             }
           ],
           "answer": 0,
-          "why": "multiple testing：对同一数据做多次统计检验时，至少出现一次假阳性的概率随检验次数上升。"
+          "why": "multiple testing：对一组假设分别检验。在原假设均为真、检验独立且显著性水平相同时，检验越多，至少出现一次假阳性的概率越高。"
         },
         {
           "id": "u2l2-data snooping-t",
@@ -2157,7 +2157,7 @@
             "multiple testing"
           ],
           "answer": "data snooping",
-          "why": "data snooping 是反复翻找这个习惯；multiple testing 是它带来的统计后果（多重比较）。"
+          "why": "data snooping 是反复使用同一批数据筛选结果。multiple testing 会增加出现假阳性的机会。"
         },
         {
           "id": "u2l2-multiple testing-f",
@@ -2172,7 +2172,7 @@
             "data snooping"
           ],
           "answer": "multiple testing",
-          "why": "multiple testing 是统计事实（检验多了必有假阳性）；data snooping 是这个事实被利用的方式。"
+          "why": "multiple testing 是对一组假设分别检验。data snooping 是反复使用同一批数据筛选看起来有效的结果。"
         },
         {
           "id": "u2l2-data snooping-a",
@@ -2432,7 +2432,7 @@
           "termIds": [
             "multiple testing"
           ],
-          "story": "同时检验很多假设，假阳性会按比例出现。",
+          "story": "检验的假设越多，偶然碰到显著结果的机会就越多。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -2453,7 +2453,7 @@
             }
           ],
           "answer": 0,
-          "why": "multiple testing：对同一数据做多次统计检验时，至少出现一次假阳性的概率随检验次数上升。"
+          "why": "multiple testing：对一组假设分别检验。在原假设均为真、检验独立且显著性水平相同时，检验越多，至少出现一次假阳性的概率越高。"
         },
         {
           "id": "u2r-overfitting-t",
@@ -2597,7 +2597,7 @@
           "stem": "sharpe ratio 是什么意思？",
           "options": [
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -2614,7 +2614,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio 看的是平均波动（收益的平滑程度）；max drawdown 看的是最坏那一跌。高夏普也可能有极深回撤。"
+          "why": "sharpe ratio 衡量单位波动对应的平均超额收益。max drawdown 衡量观测期内从峰值到随后谷值的最大跌幅。高夏普比也可能伴随深度回撤。"
         },
         {
           "id": "u3l1-max drawdown-m",
@@ -2630,11 +2630,11 @@
               "art": "max drawdown"
             },
             {
-              "text": "在特定置信水平与持有期内，组合可能遭受的最大预期损失。",
+              "text": "组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。",
               "art": "value at risk"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -2663,7 +2663,7 @@
               "art": "expectancy"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -2692,7 +2692,7 @@
               "art": "hit rate"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -2701,7 +2701,7 @@
             }
           ],
           "answer": 0,
-          "why": "expectancy 是金额加权后的平均；hit rate 只数次数。"
+          "why": "expectancy 按盈亏各自的发生概率加权计算平均盈亏。hit rate 只衡量盈利交易的比例。"
         },
         {
           "id": "u3l1-sharpe ratio-s",
@@ -2731,7 +2731,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio：超额收益除以收益波动率，衡量单位风险下的回报。"
+          "why": "sharpe ratio：平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。"
         },
         {
           "id": "u3l1-max drawdown-s",
@@ -2882,7 +2882,7 @@
             "expectancy"
           ],
           "answer": "sharpe ratio",
-          "why": "sharpe ratio 看的是平均波动（收益的平滑程度）；max drawdown 看的是最坏那一跌。高夏普也可能有极深回撤。"
+          "why": "sharpe ratio 衡量单位波动对应的平均超额收益。max drawdown 衡量观测期内从峰值到随后谷值的最大跌幅。高夏普比也可能伴随深度回撤。"
         },
         {
           "id": "u3l1-max drawdown-f",
@@ -2933,7 +2933,7 @@
             "max drawdown"
           ],
           "answer": "expectancy",
-          "why": "expectancy 是金额加权后的平均；hit rate 只数次数。"
+          "why": "expectancy 按盈亏各自的发生概率加权计算平均盈亏。hit rate 只衡量盈利交易的比例。"
         },
         {
           "id": "u3l1-sharpe ratio-a",
@@ -3073,7 +3073,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio：超额收益除以收益波动率，衡量单位风险下的回报。"
+          "why": "sharpe ratio：平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。"
         }
       ]
     },
@@ -3094,7 +3094,7 @@
           "stem": "alpha 是什么意思？",
           "options": [
             {
-              "text": "经风险调整后相对于基准的超额收益，衡量策略本身的贡献。",
+              "text": "超出指定基准模型按风险暴露估计的那部分收益。",
               "art": "alpha"
             },
             {
@@ -3102,7 +3102,7 @@
               "art": "beta"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -3111,7 +3111,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha 是超出基准的部分（本事）；beta 是跟着市场涨跌的幅度（暴露）。"
+          "why": "alpha 是模型调整后剩余的收益。beta 衡量对基准变动的敏感度。仅凭 alpha 估计值无法确认投资能力。"
         },
         {
           "id": "u3l2-beta-m",
@@ -3127,11 +3127,11 @@
               "art": "beta"
             },
             {
-              "text": "经风险调整后相对于基准的超额收益，衡量策略本身的贡献。",
+              "text": "超出指定基准模型按风险暴露估计的那部分收益。",
               "art": "alpha"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -3156,11 +3156,11 @@
               "art": "tracking error"
             },
             {
-              "text": "经风险调整后相对于基准的超额收益，衡量策略本身的贡献。",
+              "text": "超出指定基准模型按风险暴露估计的那部分收益。",
               "art": "alpha"
             },
             {
-              "text": "超额收益除以收益波动率，衡量单位风险下的回报。",
+              "text": "平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。",
               "art": "sharpe ratio"
             },
             {
@@ -3199,7 +3199,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha：经风险调整后相对于基准的超额收益，衡量策略本身的贡献。"
+          "why": "alpha：超出指定基准模型按风险暴露估计的那部分收益。"
         },
         {
           "id": "u3l2-beta-s",
@@ -3308,7 +3308,7 @@
             "tracking error"
           ],
           "answer": "alpha",
-          "why": "alpha 是超出基准的部分（本事）；beta 是跟着市场涨跌的幅度（暴露）。"
+          "why": "alpha 是模型调整后剩余的收益。beta 衡量对基准变动的敏感度。仅凭 alpha 估计值无法确认投资能力。"
         },
         {
           "id": "u3l2-beta-f",
@@ -3317,7 +3317,7 @@
           "termIds": [
             "beta"
           ],
-          "story": "With a ____ of 0.35, most of the return is not explained by market exposure.",
+          "story": "An estimated ____ of 0.35 means a one-point rise in benchmark excess return corresponds to a 0.35-point rise in fitted fund excess return.",
           "bank": [
             "beta",
             "alpha",
@@ -3418,7 +3418,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha：经风险调整后相对于基准的超额收益，衡量策略本身的贡献。"
+          "why": "alpha：超出指定基准模型按风险暴露估计的那部分收益。"
         }
       ]
     },
@@ -3511,7 +3511,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio：超额收益除以收益波动率，衡量单位风险下的回报。"
+          "why": "sharpe ratio：平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。"
         },
         {
           "id": "u3r-max drawdown-s",
@@ -3631,7 +3631,7 @@
             }
           ],
           "answer": 0,
-          "why": "alpha：经风险调整后相对于基准的超额收益，衡量策略本身的贡献。"
+          "why": "alpha：超出指定基准模型按风险暴露估计的那部分收益。"
         },
         {
           "id": "u3r-beta-s",
@@ -3848,7 +3848,7 @@
             }
           ],
           "answer": 0,
-          "why": "sharpe ratio：超额收益除以收益波动率，衡量单位风险下的回报。"
+          "why": "sharpe ratio：平均超额收益除以超额收益的标准差。超额收益以同期无风险利率为基准，分子和分母须采用一致的期间口径。"
         }
       ]
     },
@@ -5843,7 +5843,7 @@
               "art": "scenario analysis"
             },
             {
-              "text": "在特定置信水平与持有期内，组合可能遭受的最大预期损失。",
+              "text": "组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。",
               "art": "value at risk"
             },
             {
@@ -5872,7 +5872,7 @@
               "art": "stress test"
             },
             {
-              "text": "在特定置信水平与持有期内，组合可能遭受的最大预期损失。",
+              "text": "组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。",
               "art": "value at risk"
             },
             {
@@ -5893,7 +5893,7 @@
           "stem": "value at risk 是什么意思？",
           "options": [
             {
-              "text": "在特定置信水平与持有期内，组合可能遭受的最大预期损失。",
+              "text": "组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。",
               "art": "value at risk"
             },
             {
@@ -5910,7 +5910,7 @@
             }
           ],
           "answer": 0,
-          "why": "VaR 是概率意义上的单期限额（95% 情况下不超过）；max drawdown 是历史上真实发生的最深一跌。VaR 常低估尾部风险。"
+          "why": "在连续损失模型下，约 5% 的结果超过 95% VaR 的损失阈值。VaR 不描述超过阈值后会亏多少。max drawdown 衡量观测期内最大的峰谷跌幅。"
         },
         {
           "id": "u6l1-stress test-s",
@@ -5979,7 +5979,7 @@
           "termIds": [
             "value at risk"
           ],
-          "story": "在给定置信度下，一天最多可能亏多少。",
+          "story": "在给定持有期和置信水平下估计的损失阈值。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -6000,7 +6000,7 @@
             }
           ],
           "answer": 0,
-          "why": "value at risk：在特定置信水平与持有期内，组合可能遭受的最大预期损失。"
+          "why": "value at risk：组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。"
         },
         {
           "id": "u6l1-stress test-t",
@@ -6082,7 +6082,7 @@
             "scenario analysis"
           ],
           "answer": "value at risk",
-          "why": "VaR 是概率意义上的单期限额（95% 情况下不超过）；max drawdown 是历史上真实发生的最深一跌。VaR 常低估尾部风险。"
+          "why": "在连续损失模型下，约 5% 的结果超过 95% VaR 的损失阈值。VaR 不描述超过阈值后会亏多少。max drawdown 衡量观测期内最大的峰谷跌幅。"
         },
         {
           "id": "u6l1-stress test-a",
@@ -6592,7 +6592,7 @@
           "termIds": [
             "value at risk"
           ],
-          "story": "在给定置信度下，一天最多可能亏多少。",
+          "story": "在给定持有期和置信水平下估计的损失阈值。",
           "stem": "这说的是哪个词？",
           "options": [
             {
@@ -6613,7 +6613,7 @@
             }
           ],
           "answer": 0,
-          "why": "value at risk：在特定置信水平与持有期内，组合可能遭受的最大预期损失。"
+          "why": "value at risk：组合在指定持有期内的模型损失分布中，与指定置信水平对应的分位数。"
         },
         {
           "id": "u6r-sensitivity-s",

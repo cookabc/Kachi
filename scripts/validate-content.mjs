@@ -212,7 +212,11 @@ for (const { name, course } of packs) {
   for (const lesson of course.lessons) {
     for (const prompt of lesson.prompts) {
       if (prompt.type !== "fill" || typeof prompt.answer !== "string") continue;
-      if (fillLeaksAnswer(prompt.story ?? "", prompt.answer)) {
+      const story = prompt.story ?? "";
+      if (story.split("____").length !== 2) {
+        fail(`[${name}] fill ${prompt.id}: expected exactly one blank in the stem`);
+      }
+      if (fillLeaksAnswer(story, prompt.answer)) {
         fail(`[${name}] fill ${prompt.id}: the answer "${prompt.answer}" appears in its own stem`);
       }
     }
@@ -246,6 +250,7 @@ function comparePacks(a, b) {
     for (const field of [
       "unit",
       "aliases",
+      "termZh",
       "sense",
       "mixUp",
       "relations",

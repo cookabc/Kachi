@@ -2,10 +2,9 @@
 /**
  * build-ipa.mjs — 从 CMU 发音词典生成课程用 IPA 表。
  *
- * 为什么不手工录：238 个词条 × 英/美音标手抄必然出错，而且改词表就要重抄。
- * CMU 词典（BSD 风格许可，可 vendor）给 ARPAbet；这里转成 IPA。
+ * 用 CMU 发音词典的 ARPAbet 生成美式音标，随课包词表更新。
  *
- * 词典本身不入仓（3.5MB 的源文件，只需生成的 7.6KB 结果）。重新生成时下载：
+ * 仓库只保存生成结果。重新生成时下载词典：
  *   curl -o /tmp/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
  *   node scripts/build-ipa.mjs --dict /tmp/cmudict.dict
  *
@@ -13,8 +12,7 @@
  * 输出：content/ipa.json
  *
  * ARPAbet → IPA 是逐音素映射，不是音标串替换：CMU 用 AA1 这样的「音素+重音」，
- * 重音要转成 ˈ/ˌ 前缀而不是单独字符。缩写词（p/e、eps、capex）词典里没有，
- * 脚本跳过并在输出里记录，不猜。
+ * 重音写在音节前。词典缺少的常见缩写按已知发音补录，其余缺词会列在输出中。
  */
 import { existsSync, readFileSync as read, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -190,6 +188,7 @@ const MANUAL = {
   "p/e": "/ˌpi ˈi/",
   "p/b": "/ˌpi ˈbi/",
   eps: "/ˌi ˌpi ˈɛs/",
+  etf: "/ˌi ˌti ˈɛf/",
   ipo: "/ˌaɪ ˌpi ˈoʊ/",
   opex: "/ˈɑpɛks/",
   capex: "/ˈkæpɛks/",

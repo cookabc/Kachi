@@ -1,0 +1,6 @@
+Bid Price
+Publisher: Investor.gov / US SEC
+Accessed: 2026-12-02
+Source URL: see basics-quote in investing-basics/source.mjs
+Short verbatim excerpt (terminology evidence only):
+The term "bid" refers to the highest price a buyer will pay to buy a specified number of shares of a stock at any given time. The term ask refers to the lowest price at which a seller will sell the stock.

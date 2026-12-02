@@ -4,19 +4,19 @@
 export const EN = {
   "call option": {
     en: "call option",
-    caption: "A ticket that lets you buy later at a locked price. It gains when prices rise.",
-    definition: "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price; it gains value as the stock rises before expiration.",
+    caption: "The right to buy at an agreed price.",
+    definition: "A contract giving the buyer the right, not the obligation, to buy the underlying stock at the strike price. All else equal, a higher stock price generally raises the call’s value.",
     example: "She bought a call option to bet on the stock rising without buying the shares.",
     mixUpWhy: "A call option is the right to buy at the strike, betting on gains; a put option is the right to sell at the strike, betting on declines.",
-    learning: { workedExample: "Hypothetical: with the stock at 80, a 70-strike call holds at least 10 of intrinsic value; bought for 2, it breaks even above 72.", application: "For any call, ask three things first: the underlying, the strike, and the expiration. The premium already prices all three.", misconception: "Buying a call is not buying the stock; an out-of-the-money call can expire worthless, and the premium is the most you can lose." },
+    learning: { workedExample: "Hypothetical: a call with a strike of 70 and a premium of 2 breaks even at a stock price of 72 at expiration. At 80, its payoff is 10 and its profit is 8 per share, before fees.", application: "For any call, ask three things first: the underlying, the strike, and the expiration. The premium already prices all three.", misconception: "Buying a call is not buying the stock; an out-of-the-money call can expire worthless, and the premium is the most you can lose." },
   },
   "put option": {
     en: "put option",
-    caption: "A ticket that lets you sell later at a locked price. It gains when prices fall.",
-    definition: "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price; it gains value as the stock falls before expiration.",
+    caption: "The right to sell at an agreed price.",
+    definition: "A contract giving the buyer the right, not the obligation, to sell the underlying stock at the strike price. All else equal, a lower stock price generally raises the put’s value.",
     example: "He bought a put option to protect his shares from a possible slide.",
     mixUpWhy: "A put option is the right to sell at the strike, betting on declines; a call option is the right to buy at the strike, betting on gains.",
-    learning: { workedExample: "Hypothetical: with the stock at 60, a 70-strike put holds at least 10 of intrinsic value; the deeper the stock falls, the more it is worth.", application: "Holders buy puts as insurance on stock they own; when reading a put quote, ask which price level it protects.", misconception: "A put buyer loses at most the premium; a put seller who is assigned must buy the stock at the strike no matter how far it fell." },
+    learning: { workedExample: "Hypothetical: with the stock at 60, a 70-strike put has 10 of intrinsic value per share. If the stock closes at 55 at expiration, the payoff is 15 per share before the premium and fees.", application: "Holders buy puts as insurance on stock they own; when reading a put quote, ask which price level it protects.", misconception: "A put buyer loses at most the premium; a put seller who is assigned must buy the stock at the strike no matter how far it fell." },
   },
   "strike price": {
     en: "strike price",
@@ -52,7 +52,7 @@ export const EN = {
   },
   assignment: {
     en: "assignment",
-    caption: "The letter sellers dread: the buyer exercised, so you must perform.",
+    caption: "The short option holder is notified that they must fulfill the contract after an exercise.",
     definition: "The notice an option seller receives requiring delivery at the strike price: selling the stock (an assigned call) or buying it (an assigned put).",
     example: "Her short put took an assignment, forcing her to buy the stock at 70.",
     mixUpWhy: "Assignment is the seller's side: notified, no choice. Exercise is the buyer's side: choosing whether to act. The moment a buyer exercises, some seller is assigned.",
@@ -85,10 +85,10 @@ export const EN = {
   "time value": {
     en: "time value",
     caption: "The part paid for what might still happen. It leaks away with time.",
-    definition: "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration; it decays faster as expiration nears and reaches zero on that day.",
+    definition: "The portion of the premium above intrinsic value, reflecting the chance for the underlying to move before expiration. It reaches zero at expiration.",
     example: "The option's time value melted in the final week before expiration.",
-    mixUpWhy: "Time value is the price of possibility and must reach zero at expiration; intrinsic value is the current gap and survives to expiration. Option buyers mostly pay for time value.",
-    learning: { workedExample: "Hypothetical: an at-the-money option loses premium with the stock standing still, because both sides pay for the 30 days of chance left.", application: "Buyers pay time value and sellers collect it; near expiration the seller has the edge, which is why time decay works against buyers.", misconception: "Time value does not leak evenly: it evaporates faster near expiration, fastest for at-the-money options." },
+    mixUpWhy: "Time value is the part of the premium above intrinsic value. At expiration, the option’s payoff is its intrinsic value at that point.",
+    learning: { workedExample: "Hypothetical: the stock finishes at the strike. The option’s time value and payoff are both zero at expiration.", application: "When assessing time decay, hold the stock price and implied volatility constant. Moves in either can outweigh the effect of time passing.", misconception: "Time decay is often steepest near expiry for at-the-money options. The pattern can differ for strikes far from the stock price." },
   },
   "implied volatility": {
     en: "implied volatility",
@@ -104,7 +104,7 @@ export const EN = {
     definition: "The volatility computed from the underlying's past prices, used as a baseline against implied volatility to judge whether options are rich or cheap.",
     example: "Realized volatility over the past month ran well below the option's implied level.",
     mixUpWhy: "Realized volatility looks in the mirror at what moved; implied volatility looks through the windshield at what the market prices ahead. Traders judge richness by the gap between them.",
-    learning: { workedExample: "Hypothetical: the past 30 days realized 15% while options imply 30%; if reality keeps under-running the forecast, the buyer's extra premium leaks away.", application: "Treat realized volatility as the baseline: IV persistently above it means options are systematically rich and sellers hold the edge.", misconception: "Low realized volatility is not future safety; around events the two can swap places violently." },
+    learning: { workedExample: "Hypothetical: the past 30 days realized 15% while options imply 30%; if reality keeps under-running the forecast, the buyer's extra premium leaks away.", application: "Compare annualized measures over similar horizons. A gap can reflect event risk or a volatility risk premium, and by itself says little about the profit of a trade.", misconception: "Low realized volatility is not future safety; around events the two can swap places violently." },
   },
   "option premium": {
     en: "option premium",
@@ -160,7 +160,7 @@ export const EN = {
     definition: "The total number of option contracts at one strike and expiration not yet closed or exercised, showing where positioning has accumulated.",
     example: "Open interest at the 70 strike doubled as traders built new positions.",
     mixUpWhy: "Open interest is a stock: contracts still open, updated once daily. Volume is a flow: contracts traded today, accumulating all session. Heavy volume does not mean heavy positioning.",
-    learning: { workedExample: "Hypothetical: 5,000 contracts open at a strike with 6,000 traded today — volume above open interest flags same-day new positioning.", application: "Use OI on the chain to find where positioning concentrates; contracts with tiny OI quote wide spreads and cost you on both entry and exit.", misconception: "High open interest is neither bullish nor bearish — every contract has a buyer and a seller; it only marks where trading concentrates." },
+    learning: { workedExample: "Hypothetical: the prior settlement shows 5,000 open contracts and 6,000 trade today. Contracts can change hands repeatedly, so volume alone cannot show the net change in open interest.", application: "Use open interest to see where outstanding contracts are concentrated. Check the current bid–ask spread and quoted size to assess trading liquidity.", misconception: "Each open contract has a long and a short side. Open interest alone gives no directional signal." },
   },
   volume: {
     en: "volume",
@@ -168,7 +168,7 @@ export const EN = {
     definition: "The number of option contracts traded during the day, accumulating through the session and resetting at the open; a gauge of the day's activity.",
     example: "Volume in the December calls hit 12,000 contracts by midday.",
     mixUpWhy: "Volume is today's flow: how many changed hands. Open interest is the accumulated stock: how many remain open. Read activity from volume, structure from interest.",
-    learning: { workedExample: "Hypothetical: open interest 5,000 at the open with 8,000 traded by noon flags at least 3,000 new positions and fresh money entering.", application: "Unusual volume clusters before events; pair it with OI changes to tell old positions churning from new positions opening.", misconception: "Heavy volume is not the same as good liquidity: the spread width is your real cost, and volume is only an activity signal." },
+    learning: { workedExample: "Hypothetical: prior open interest is 5,000, today’s volume is 8,000 and open interest after settlement is 5,200. The net increase in open contracts is 200.", application: "Compare volume with changes in open interest after settlement. Volume measures trading activity, while the change in open interest measures the net change in outstanding contracts.", misconception: "Volume measures completed trades. When assessing a new order, also check the current spread, quoted size and potential slippage." },
   },
   "american-style option": {
     en: "american-style option",
@@ -182,7 +182,7 @@ export const EN = {
     en: "european-style option",
     caption: "Exercisable only on the expiration day itself.",
     definition: "An option whose buyer may exercise only at expiration; broad index options in the US market are mostly European-style, and sellers face no early assignment during the life.",
-    example: "Most broad index options are european-style, exercisable only at expiration.",
+    example: "The contract is a European-style option and permits exercise only at expiration.",
     mixUpWhy: "European-style locks exercise to one day; American-style stays open throughout. For sellers, European removes early assignment risk over the life.",
     learning: { workedExample: "Hypothetical: holding an in-the-money European call, even a huge rally the day before expiration waits for expiration day to buy at the strike.", application: "Index options are mostly European, so index selling strategies usually ignore early assignment; check cash-settlement rules for expiration day separately.", misconception: "European options can be sold to close at any time before expiration — the restriction is on exercise, not on trading." },
   },

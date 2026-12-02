@@ -71,7 +71,7 @@ test("investment foundations keep twin practice and expose examples in both lang
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await page.locator(".level-btn").click();
-  await page.locator(".level-item").filter({ hasText: "Investment products and funds" }).click();
+  await page.locator(".level-item").filter({ hasText: "Investment products and orders" }).click();
   await expect(page.locator(".today-title")).toHaveText("stock/bond");
   await page.locator(".today .btn").click();
   const stock = page.locator(".twin").filter({ has: page.locator(".twin-term", { hasText: /^stock$/ }) });
@@ -84,11 +84,11 @@ test("investment foundations keep twin practice and expose examples in both lang
     page.locator(".q-meaning, .q-scenario, .q-truefalse, .q-fill, .q-listen, .q-match").first(),
   ).toBeVisible();
   await page.reload();
-  await expect(page.locator(".level-btn")).toContainText("Investment products and funds");
+  await expect(page.locator(".level-btn")).toContainText("Investment products and orders");
   await page.getByRole("button", { name: "Me", exact: true }).click();
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await page.getByRole("button", { name: "学习", exact: true }).click();
-  await expect(page.locator(".level-btn")).toContainText("投资品种与基金");
+  await expect(page.locator(".level-btn")).toContainText("投资品种与下单");
   await page.locator(".today .btn").click();
   await page.getByText("stock · 例子与用法", { exact: true }).click();
   await expect(page.locator(".concept-info").first()).toContainText("教学假设");
@@ -251,7 +251,7 @@ test("foundation editions and new recorded pronunciation are available offline",
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   await page.locator(".level-btn").click();
-  await page.locator(".level-item").filter({ hasText: "Investment products and funds" }).click();
+  await page.locator(".level-item").filter({ hasText: "Investment products and orders" }).click();
   await expect(page.locator(".today-title")).toHaveText("stock/bond");
   const clips = await page.evaluate(async () => {
     return Promise.all(
@@ -265,7 +265,7 @@ test("foundation editions and new recorded pronunciation are available offline",
   await page.getByRole("button", { name: "Me", exact: true }).click();
   await page.getByRole("button", { name: "中文", exact: true }).click();
   await page.getByRole("button", { name: "学习", exact: true }).click();
-  await expect(page.locator(".level-btn")).toContainText("投资品种与基金");
+  await expect(page.locator(".level-btn")).toContainText("投资品种与下单");
   await context.setOffline(false);
 });
 

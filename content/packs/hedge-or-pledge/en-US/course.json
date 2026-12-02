@@ -154,7 +154,7 @@
       "unit": 1,
       "term": "margin call",
       "caption": "The phone rings when the cushion is gone: post more cash, or get sold out.",
-      "definition": "The lender demanding more cash — or selling you out — because the cushion got too thin.",
+      "definition": "A demand for more cash or collateral when coverage falls below the required level.",
       "example": "Stock drops 40%. Collateral is now $600k against a $700k loan. The bank calls.",
       "mixUp": "haircut",
       "mixUpWhy": "The haircut was set at the start. A margin call happens later, when prices move against you.",
@@ -356,7 +356,7 @@
       "unit": 3,
       "term": "yield",
       "caption": "What the investment pays you, measured as a percent of its price.",
-      "definition": "What an investment pays you, as a percent of its price.",
+      "definition": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A bond’s current yield uses annual coupon divided by price.",
       "example": "A $100 bond that pays $5 a year yields 5%. Price falls to $50, yield is 10%.",
       "mixUp": "duration",
       "mixUpWhy": "Yield is the income rate. Duration is how much the price jumps when rates move.",
@@ -372,10 +372,10 @@
       "unit": 3,
       "term": "duration",
       "caption": "The rate bruise: how hard the price jumps when interest rates move.",
-      "definition": "How sensitive a bond's price is to interest-rate changes, in years.",
+      "definition": "Bond measures in years. Modified duration estimates price sensitivity to yield changes.",
       "example": "A 10-year duration bond drops about 10% if rates rise 1%. That's the rate bruise.",
       "mixUp": "yield",
-      "mixUpWhy": "Duration is the bruise from rate moves. Yield is the coupon you collect.",
+      "mixUpWhy": "Modified duration estimates price sensitivity to yield changes. Current yield is the annual coupon divided by price.",
       "mixUpType": "coexist",
       "sourceIds": [
         "hull-derivatives-11e-2021"
@@ -420,7 +420,7 @@
       "unit": 4,
       "term": "volatility",
       "caption": "The weather report: how hard the price swings, not where it ends up.",
-      "definition": "How violently the price swings — the weather, not the direction.",
+      "definition": "How much returns fluctuate, often measured by their standard deviation.",
       "example": "A stock that rips 8% some days is more volatile than a utility that moves 0.3%.",
       "mixUp": "diversification",
       "mixUpWhy": "Volatility is how hard one thing swings. Diversification is owning several so one swing doesn't sink you.",
@@ -524,11 +524,11 @@
       "id": "capital gains",
       "unit": 5,
       "term": "capital gains",
-      "caption": "The tax bill that only appears when you actually sell.",
-      "definition": "The taxable profit when you sell an asset for more than you paid.",
+      "caption": "Gain realized when sale proceeds exceed adjusted basis.",
+      "definition": "In the US tax context, a gain generally arises when the amount realized on the sale or exchange of a capital asset exceeds its adjusted basis.",
       "example": "Bought at $1M, sell at $4M. $3M is a capital gain. A loan is not a sale.",
       "mixUp": "buy-borrow-die",
-      "mixUpWhy": "Capital gains hit when you sell. Buy-borrow-die is the pattern of never selling so the tax doesn't trigger.",
+      "mixUpWhy": "A sale or exchange can realize a capital gain. Buy-borrow-die describes borrowing against appreciating assets while continuing to hold them.",
       "mixUpType": "coexist",
       "sourceIds": [
         "irs-topic-409",
@@ -545,7 +545,7 @@
       "unit": 5,
       "term": "buy-borrow-die",
       "caption": "Buy, borrow against it, never sell. The pattern, not advice.",
-      "definition": "Buy assets, borrow against them to spend, hold until death so heirs may get a stepped-up basis. A tax pattern — not a plan we recommend.",
+      "definition": "A pattern of buying assets, borrowing against them and holding them until death. Under US tax rules, the basis of eligible inherited assets may adjust at death.",
       "example": "Owns $2B of stock, borrows $20M a year against it, never sells. A crash can still force a sale.",
       "mixUp": "securities-backed loan",
       "mixUpWhy": "A securities-backed loan is the borrowing tool. Buy-borrow-die is the whole life-cycle pattern that uses that tool.",
@@ -598,7 +598,7 @@
       "unit": 6,
       "term": "interest rate",
       "caption": "The rent on money. Central banks set the floor; everyone else pays above it.",
-      "definition": "The price of borrowing money, quoted as a percent per year.",
+      "definition": "Interest expressed as a percentage of principal for a specified period, commonly a year.",
       "example": "Borrow $10,000 at a 5% interest rate and you owe $500 a year for the loan itself — before you do anything with the money.",
       "mixUp": "yield",
       "mixUpWhy": "An interest rate is what you pay to borrow. A yield is what an investment pays you back relative to its price.",
@@ -624,7 +624,7 @@
       "unit": 6,
       "term": "inflation",
       "caption": "Prices rising across the board, so each unit of money buys less.",
-      "definition": "The general rise in prices over time — the same money buys less than it did.",
+      "definition": "A sustained rise in the general price level that reduces the purchasing power of money.",
       "example": "At 6% inflation, a $100 grocery run costs $106 a year later. Your salary didn't move — you got poorer standing still.",
       "mixUp": "interest rate",
       "mixUpWhy": "Inflation is the problem — prices climbing. The interest rate is the central bank's brake pedal against it.",
@@ -666,7 +666,7 @@
       "unit": 6,
       "term": "bond",
       "caption": "A loan you can hold: governments and companies borrow from you, with coupons.",
-      "definition": "A tradable IOU: you lend money, the issuer pays interest and returns the face value at maturity.",
+      "definition": "A debt security with contractual payments and default and price risk.",
       "example": "Buy a $1,000 bond paying 4% and you collect $40 a year until it matures, then get your $1,000 back — if the issuer is still standing.",
       "mixUp": "yield",
       "mixUpWhy": "The bond is the loan itself. The yield is what that loan pays relative to the price you paid — they move opposite ways.",
@@ -692,7 +692,7 @@
       "unit": 6,
       "term": "yield curve",
       "caption": "Yields across maturities, drawn as one line. Normally it slopes up.",
-      "definition": "A line plotting yields of the same issuer across maturities, from short to long.",
+      "definition": "A plot of yields across maturities for comparable debt, such as government bonds from the same issuer.",
       "example": "Short bonds pay 3%, long bonds pay 4.5% — the curve slopes up. When short yields pay more, the curve has inverted, and recessions often follow.",
       "mixUp": "yield",
       "mixUpWhy": "Yield is one point: what this bond pays. The curve connects every maturity's points into one line you can read.",
@@ -718,7 +718,7 @@
       "unit": 6,
       "term": "quantitative easing",
       "caption": "The central bank buys bonds with newly created money to keep pushing rates down.",
-      "definition": "A central-bank tool: creating money to buy long bonds, lowering long-term rates when the usual lever is spent.",
+      "definition": "Large-scale central bank asset purchases aimed at easing financial conditions.",
       "example": "Rates are already near zero, so the central bank creates money and buys trillions of bonds. Sellers take the cash and buy riskier things — and everything bids up.",
       "mixUp": "liquidity",
       "mixUpWhy": "QE creates liquidity; liquidity is the condition — how easily things turn into cash without moving the price.",
@@ -1460,7 +1460,7 @@
           "termIds": [
             "margin call"
           ],
-          "story": "You own $1M of stock. You pledge it. 30% haircut, $700k loan. Then the stock drops 40%. Collateral is now $600k against $700k. The bank does not shrug.",
+          "story": "You pledged $1 million of stock for a $700,000 loan. The stock falls to $600,000. Under the loan terms, the bank demands cash or additional collateral.",
           "stem": "What happens next is called a:",
           "options": [
             {
@@ -1481,7 +1481,7 @@
             }
           ],
           "answer": 0,
-          "why": "The haircut already happened on day one. This is the call: post cash or they sell the stock."
+          "why": "A haircut reduces the collateral value recognized when setting the loan amount. A margin call is a demand for extra collateral or cash."
         },
         {
           "id": "u1l3g",
@@ -1574,7 +1574,7 @@
             }
           ],
           "answer": 0,
-          "why": "That's the ugly part of a pledge. A hedge can lose only the premium you paid."
+          "why": "The lender liquidated the collateral. If proceeds fall short, the borrower may still owe the balance under the loan terms."
         },
         {
           "id": "u1l3j",
@@ -2256,7 +2256,7 @@
           "termIds": [
             "call"
           ],
-          "story": "You think the stock rips. You don't want to park $100 a share. You pay $4 for the right to buy it at $110. If it never gets there, you're out $4, not $100.",
+          "story": "You pay $4 per share for the right to buy stock at $110. The stock closes at $105 at expiration. You let the right expire unused.",
           "stem": "You bought a:",
           "options": [
             {
@@ -2277,7 +2277,7 @@
             }
           ],
           "answer": 0,
-          "why": "Right to buy = call. A put would pay if it fell, which is the other bet."
+          "why": "A call gives the right to buy at the strike. Here it expires worthless. The loss before fees is the $4 premium per share."
         },
         {
           "id": "u2l2i",
@@ -2426,7 +2426,7 @@
           "termIds": [
             "put"
           ],
-          "story": "Same bearish view. Instead of shorting, you buy puts. Stock rips. The puts go to zero. You lose the premium. You do not have to buy the stock at $120.",
+          "story": "With the stock at $80, you pay for the right to sell it at $80. At expiry the stock is $120, so you let the right expire unused. Your loss is limited to the premium you paid.",
           "stem": "You used a:",
           "options": [
             {
@@ -2447,7 +2447,7 @@
             }
           ],
           "answer": 0,
-          "why": "Limited-loss down bet = put. The short was the uncapped cousin."
+          "why": "A put gives its buyer the right to sell at the strike price. The buyer can let it expire, losing only the premium. A short seller still owes the borrowed shares."
         },
         {
           "id": "u2l3f",
@@ -3038,7 +3038,7 @@
           "stem": "Yield is:",
           "options": [
             {
-              "text": "What an investment pays you, as a percent of its price.",
+              "text": "Investment income or return expressed as a rate. Check which cash flows and price the quoted measure uses. A bond’s current yield uses annual coupon divided by price.",
               "art": "yield"
             },
             {
@@ -3067,7 +3067,7 @@
           "stem": "Duration is:",
           "options": [
             {
-              "text": "How sensitive a bond's price is to interest-rate changes, in years.",
+              "text": "Bond measures in years. Modified duration estimates price sensitivity to yield changes.",
               "art": "duration"
             },
             {
@@ -3084,7 +3084,7 @@
             }
           ],
           "answer": 0,
-          "why": "Duration is the bruise from rate moves. Yield is the coupon you collect."
+          "why": "Modified duration estimates price sensitivity to yield changes. Current yield is the annual coupon divided by price."
         },
         {
           "id": "u3l2c",
@@ -3124,7 +3124,7 @@
           ],
           "stem": "Higher yield always means higher duration.",
           "answer": false,
-          "why": "Often the opposite vibe: a fat current yield can sit on a short-duration bond. Duration is rate sensitivity, not the coupon."
+          "why": "A bond can have a high current yield and a low modified duration. The first measures coupon income relative to price. The second estimates price sensitivity to a yield change."
         },
         {
           "id": "u3l2e",
@@ -3133,7 +3133,7 @@
           "termIds": [
             "duration"
           ],
-          "story": "A 10-year ____ bond drops about 10% if rates rise 1%.",
+          "story": "A bond with a modified ____ of 10 years loses about 10% if its yield rises by one percentage point.",
           "bank": [
             "duration",
             "yield",
@@ -3150,7 +3150,7 @@
           "termIds": [
             "basis risk"
           ],
-          "story": "Airline. You worry about oil. You buy oil futures as a 'hedge.' Oil crashes. Ticket prices barely move. The futures lose money. The stock does not rally enough to save you.",
+          "story": "An airline buys crude oil futures to hedge jet fuel costs. Crude falls and the futures lose money, but the airline’s jet fuel costs barely change.",
           "stem": "The gap is called:",
           "options": [
             {
@@ -3171,7 +3171,7 @@
             }
           ],
           "answer": 0,
-          "why": "You had a hedge. It didn't track. That's basis risk, not 'hedges are fake.'"
+          "why": "The two fuel prices moved differently, leaving some of the fuel-price exposure unhedged. This is basis risk."
         },
         {
           "id": "u3l2g",
@@ -3180,7 +3180,7 @@
           "termIds": [
             "yield"
           ],
-          "story": "A $100 bond pays $5 a year. Price falls to $50. New buyers now earn 10% on that same $5.",
+          "story": "A bond pays a $5 annual coupon. Its price falls from $100 to $50. The annual coupon now equals 10% of the price.",
           "stem": "The 10% is the:",
           "options": [
             {
@@ -3201,7 +3201,7 @@
             }
           ],
           "answer": 0,
-          "why": "Income over price. Duration would tell you how hard that price fall was when rates moved."
+          "why": "This is current yield, the annual coupon divided by price. Yield to maturity also accounts for payment timing and the redemption amount."
         },
         {
           "id": "u3l2h",
@@ -3500,7 +3500,7 @@
           "stem": "Volatility is:",
           "options": [
             {
-              "text": "How violently the price swings — the weather, not the direction.",
+              "text": "How much returns fluctuate, often measured by their standard deviation.",
               "art": "volatility"
             },
             {
@@ -4199,7 +4199,7 @@
           "stem": "Buy-borrow-die describes:",
           "options": [
             {
-              "text": "Buy assets, borrow against them to spend, hold until death so heirs may get a stepped-up basis. A pattern, not a plan we recommend.",
+              "text": "A pattern of buying assets, borrowing against them and holding them until death. Under US tax rules, the basis of eligible inherited assets may adjust at death.",
               "art": "buy-borrow-die"
             },
             {
@@ -4283,7 +4283,7 @@
           "termIds": [
             "buy-borrow-die"
           ],
-          "story": "Person owns a giant concentrated position. Borrows against it for living costs. Never sells. The pitch is: heirs get a reset. The footnote is: one crash plus a call can dump the shares into a taxable event anyway.",
+          "story": "An investor holds appreciated stock, borrows against it to cover expenses and plans to hold it until death. Eligible inherited assets may receive a basis adjustment under US law. A price drop could still trigger a forced sale.",
           "stem": "The pattern has a nickname:",
           "options": [
             {
@@ -4304,7 +4304,7 @@
             }
           ],
           "answer": 0,
-          "why": "Nickname for a tax pattern. The footnote is the Unit 1 margin call. We are not selling the pitch."
+          "why": "The nickname describes this sequence. US tax treatment depends on eligibility, and liquidation can realize a taxable gain if proceeds exceed adjusted basis."
         },
         {
           "id": "u5l1h",
@@ -5296,7 +5296,7 @@
             }
           ],
           "answer": 0,
-          "why": "Coupon over price: price down, yield up. Yield is what the price you pay earns you."
+          "why": "Current yield rises from 5% to 10%. Yield to maturity also reflects repayment and payment timing."
         },
         {
           "id": "u6rd",
@@ -5374,7 +5374,7 @@
           "termIds": [
             "interest rate"
           ],
-          "story": "Every loan in the economy reprices after one meeting: mortgages, car loans, corporate debt all shift off one quoted number.",
+          "story": "After a policy meeting, the central bank raises a key percentage that influences borrowing costs. Some new loan rates rise while existing fixed-rate loans keep their terms.",
           "stem": "Which number?",
           "options": [
             {
@@ -5395,7 +5395,7 @@
             }
           ],
           "answer": 0,
-          "why": "One quoted percent that reprices every loan: that's the interest rate doing its rent-setter job."
+          "why": "The policy interest rate can influence other rates. Their response depends on the loan terms and market conditions."
         },
         {
           "id": "u6ri",
@@ -5725,7 +5725,7 @@
           "termIds": [
             "contango"
           ],
-          "story": "Oil sits at $70 spot while next-year futures trade at $76. Traders buy barrels, store them, sell forward, and lock the difference.",
+          "story": "Oil trades at $70 per barrel in the spot market. Futures for delivery in one year trade at $76 per barrel.",
           "stem": "What shape is this market in?",
           "options": [
             {
@@ -5746,7 +5746,7 @@
             }
           ],
           "answer": 0,
-          "why": "Futures above spot paying for storage: that upward bend is contango — the curve pays warehouses."
+          "why": "The one-year futures price is above spot, putting this part of the curve in contango. Any trading profit also depends on carrying costs."
         },
         {
           "id": "u7l2f",
@@ -5953,11 +5953,11 @@
           "termIds": [
             "contango"
           ],
-          "story": "A commodity desk keeps buying barrels at $70 spot and selling next-year futures at $76, renting warehouses in between.",
-          "stem": "What is the desk harvesting?",
+          "story": "A desk buys oil at $70 per barrel and sells one-year futures for delivery at $76 per barrel. Financing, storage and other carrying costs total $4 per barrel. Assume both trades can be completed on these terms.",
+          "stem": "Which strategy earns the $2-per-barrel spread after costs?",
           "options": [
             {
-              "text": "The contango roll",
+              "text": "Cash-and-carry arbitrage",
               "art": "contango"
             },
             {
@@ -5974,7 +5974,7 @@
             }
           ],
           "answer": 0,
-          "why": "Buy spot, sell forward above it, store in between: the contango roll pays the warehouse."
+          "why": "The desk buys spot, carries the oil and sells futures. The spread after costs is $76 − $70 − $4 = $2 per barrel. Rolling futures involves switching between contract expiries."
         },
         {
           "id": "u7rf",

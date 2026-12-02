@@ -47,7 +47,7 @@
       "unit": 1,
       "term": "earnings",
       "caption": "公司真正赚到的钱，按季度或按年公布。",
-      "definition": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+      "definition": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
       "example": "BP posted a second-quarter profit that more than doubled to $5.73 billion.",
       "mixUp": "revenue",
       "mixUpWhy": "earnings 是扣完成本剩下的；revenue 是还没扣成本的销售总额。",
@@ -68,7 +68,7 @@
       "unit": 1,
       "term": "revenue",
       "caption": "卖东西收进来的钱，一分成本都还没扣。",
-      "definition": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+      "definition": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
       "example": "Revenue beat estimates at $21.4 billion.",
       "mixUp": "earnings",
       "mixUpWhy": "revenue 是收入总额；earnings 是扣完成本后的利润。",
@@ -144,10 +144,10 @@
       "unit": 1,
       "term": "EPS",
       "caption": "净利润摊到每一股上是多少。",
-      "definition": "净利润除以流通股数，衡量每股赚了多少钱，便于跨公司比较。",
+      "definition": "基本每股收益等于归属于普通股股东的利润除以当期加权平均发行在外普通股股数。稀释每股收益还考虑具有稀释作用的潜在普通股。",
       "example": "Chevron reported adjusted earnings of $6.06 per share.",
       "mixUp": "earnings",
-      "mixUpWhy": "EPS 是除以股数后的每股值；earnings 是公司总利润。利润相同但股本不同，EPS 可以差很远。",
+      "mixUpWhy": "EPS 按每股计量，earnings 是总额。归属于普通股股东的利润相同，基本 EPS 仍会随加权平均股数而变。",
       "mixUpType": "scope",
       "sourceIds": [
         "t2-src-mmg-deal"
@@ -323,7 +323,7 @@
       "unit": 3,
       "term": "consensus",
       "caption": "一群分析师预测的平均值。",
-      "definition": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+      "definition": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
       "example": "The company came in above the $5.11 billion consensus.",
       "mixUp": "estimate",
       "mixUpWhy": "consensus 是所有人合起来的平均数；estimate 是单个分析师给出的一个数。",
@@ -404,7 +404,7 @@
       "unit": 3,
       "term": "guidance",
       "caption": "公司自己对未来的官方预期。",
-      "definition": "管理层对未来业绩给出的官方预期。",
+      "definition": "公司管理层对未来业绩公开发布的预期。",
       "example": "Capital expenditure guidance was trimmed to $9 billion.",
       "mixUp": "forecast",
       "mixUpWhy": "guidance 特指公司自己给的官方口径；forecast 可以是任何人对任何事的预测。",
@@ -524,7 +524,7 @@
       "unit": 4,
       "term": "margin call",
       "caption": "押的资产跌了，对方要你补钱。",
-      "definition": "抵押物价值下跌时，出借人要求借款人补足保证金的通知。",
+      "definition": "账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。",
       "example": "A sharp drop in collateral values triggered margin calls across the book.",
       "mixUp": "write-down",
       "mixUpWhy": "margin call 是要求补钱的通知；write-down 是公司主动把资产账面价值下调。",
@@ -542,10 +542,10 @@
       "unit": 5,
       "term": "dividend",
       "caption": "公司把利润分一部分给股东。",
-      "definition": "公司从利润中按股分配给股东的现金或股票。",
+      "definition": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
       "example": "The firm announced a 4% dividend increase to 8.66 cents per share.",
       "mixUp": "buyback",
-      "mixUpWhy": "dividend 把现金发给股东；buyback 用现金买回股票，剩下的股东持股比例上升。",
+      "mixUpWhy": "dividend 向符合条件的股东分配现金或股份。buyback 买回自身股份，通常会提高未出售股份的股东的持股比例。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-bp-q2",
@@ -562,10 +562,10 @@
       "unit": 5,
       "term": "buyback",
       "caption": "公司用现金买回自己的股票。",
-      "definition": "公司从市场回购自身股份并注销，从而提升每股收益。",
+      "definition": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
       "example": "Chevron bought back $3 billion in stock during the quarter.",
       "mixUp": "dividend",
-      "mixUpWhy": "buyback 减少股本、抬高每股价值；dividend 直接发现金。",
+      "mixUpWhy": "buyback 向出售股份的股东支付对价，通常减少发行在外股数。dividend 向符合条件的股东分配现金或股份。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-chevron-q2"
@@ -581,7 +581,7 @@
       "term": "payout",
       "caption": "公司把多少利润分出去。",
       "definition": "公司以股息或回购形式分配给股东的金额，或该金额占利润的比例。",
-      "example": "The payout ratio stayed at 45% of earnings per share.",
+      "example": "The total payout to shareholders was $2 billion, including repurchases.",
       "mixUp": "dividend",
       "mixUpWhy": "payout 可以是比例（payout ratio）或总额；dividend 是每股具体分多少。",
       "mixUpType": "scope",
@@ -598,7 +598,7 @@
       "unit": 5,
       "term": "yield",
       "caption": "按当前股价算，股息给你多少回报。",
-      "definition": "投资收益相对于价格的比率；股票语境下常指股息率。",
+      "definition": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。",
       "example": "The stock yields 4.2% at the current price.",
       "mixUp": "payout",
       "mixUpWhy": "yield 是相对股价的回报率；payout 是相对利润的分红比例。股价跌，yield 反而升。",
@@ -639,7 +639,7 @@
       "definition": "公司增发新股以募集资金，会稀释现有股东。",
       "example": "Share issuance funded part of the deal.",
       "mixUp": "buyback",
-      "mixUpWhy": "share issuance 增加股本、稀释每股；buyback 减少股本、抬高每股。方向相反。",
+      "mixUpWhy": "share issuance 增加发行在外股数，可能稀释未参与认购的股东。buyback 通常减少发行在外股数。",
       "mixUpType": "opposite",
       "sourceIds": [
         "t2-src-mmg-deal"
@@ -657,7 +657,7 @@
       "definition": "一家公司取得另一家公司控制权的交易。",
       "example": "Chevron realized $1.5 billion in synergies from its acquisition of Hess.",
       "mixUp": "merger",
-      "mixUpWhy": "acquisition 是一方买下另一方（有主有次）；merger 是两家并成一家（相对平等）。",
+      "mixUpWhy": "acquisition 强调取得控制权。merger 强调多家公司合并为一个实体，交易也可能有明确的收购方。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-chevron-q2",
@@ -676,7 +676,7 @@
       "definition": "两家或多家公司合并为单一实体的交易。",
       "example": "The proposed merger would create the third-largest independent producer.",
       "mixUp": "acquisition",
-      "mixUpWhy": "merger 强调对等合并；acquisition 强调一方取得控制权。",
+      "mixUpWhy": "merger 强调多个实体合并为一个。acquisition 强调一方取得控制权。",
       "mixUpType": "coexist",
       "sourceIds": [
         "t2-src-mmg-deal"
@@ -817,7 +817,7 @@
       "unit": 7,
       "term": "market cap",
       "caption": "整个公司在股市里一共值多少钱。",
-      "definition": "股价乘以总股本，市场对公司的总定价。",
+      "definition": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
       "example": "Its market cap makes it the largest listed mining company.",
       "mixUp": "book value",
       "mixUpWhy": "market cap 是市场愿意付的价；book value 是账面上净资产是多少。",
@@ -835,7 +835,7 @@
       "unit": 7,
       "term": "valuation",
       "caption": "这家公司值多少，可以是算出来的也可以是判断出来的。",
-      "definition": "对资产或公司内在价值的判断与估算。",
+      "definition": "对资产或公司价值的估算，也可指估算出的价值。",
       "example": "The discount reflects a lower guidance for the year ahead.",
       "mixUp": "market cap",
       "mixUpWhy": "valuation 是对值多少的判断；market cap 是市场当下给出的价格总和。",
@@ -853,7 +853,7 @@
       "unit": 7,
       "term": "P/E",
       "caption": "股价是每股利润的多少倍。",
-      "definition": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+      "definition": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
       "example": "On a p/e basis the shares look cheaper than peers.",
       "mixUp": "p/b",
       "mixUpWhy": "P/E 比的是利润；P/B 比的是账面净资产。亏损公司没有有意义的 P/E，但有 P/B。",
@@ -925,8 +925,8 @@
       "unit": 7,
       "term": "payout ratio",
       "caption": "利润里有多大比例分给了股东。",
-      "definition": "股息总额除以净利润，衡量分红力度与可持续性。",
-      "example": "The payout ratio stayed at 45% of earnings per share.",
+      "definition": "普通股股息总额占归属于普通股股东利润的比例，也可用同一期间的每股股息除以每股收益计算。",
+      "example": "The dividend payout ratio was 45%, with dividends of $0.45 on earnings of $1.00 per share.",
       "mixUp": "payout",
       "mixUpWhy": "payout ratio 是比例；payout 也可以指派出去的总额。写全 ratio 时才明确是百分比。",
       "mixUpType": "hierarchy",
@@ -975,11 +975,11 @@
           "stem": "earnings 是什么意思？",
           "options": [
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             },
             {
@@ -1004,11 +1004,11 @@
           "stem": "revenue 是什么意思？",
           "options": [
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
@@ -1041,11 +1041,11 @@
               "art": "margin"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -1070,11 +1070,11 @@
               "art": "net"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -1109,7 +1109,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一段时期内扣除全部成本后的净利润，财报的核心数字。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         },
         {
           "id": "u1l1-revenue-s",
@@ -1139,7 +1139,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue：公司销售商品或服务获得的总收入，也叫顶线（top line）。"
+          "why": "revenue：公司销售商品或提供服务获得的收入，尚未扣除经营成本。"
         },
         {
           "id": "u1l1-profit-s",
@@ -1373,7 +1373,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一段时期内扣除全部成本后的净利润，财报的核心数字。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         }
       ]
     },
@@ -1402,11 +1402,11 @@
               "art": "gross"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -1423,15 +1423,15 @@
           "stem": "EPS 是什么意思？",
           "options": [
             {
-              "text": "净利润除以流通股数，衡量每股赚了多少钱，便于跨公司比较。",
+              "text": "基本每股收益等于归属于普通股股东的利润除以当期加权平均发行在外普通股股数。稀释每股收益还考虑具有稀释作用的潜在普通股。",
               "art": "eps"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             },
             {
@@ -1440,7 +1440,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS 是除以股数后的每股值；earnings 是公司总利润。利润相同但股本不同，EPS 可以差很远。"
+          "why": "EPS 按每股计量，earnings 是总额。归属于普通股股东的利润相同，基本 EPS 仍会随加权平均股数而变。"
         },
         {
           "id": "u1l2-margin-m",
@@ -1460,11 +1460,11 @@
               "art": "profit"
             },
             {
-              "text": "公司在一段时期内扣除全部成本后的净利润，财报的核心数字。",
+              "text": "公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。",
               "art": "earnings"
             },
             {
-              "text": "公司销售商品或服务获得的总收入，也叫顶线（top line）。",
+              "text": "公司销售商品或提供服务获得的收入，尚未扣除经营成本。",
               "art": "revenue"
             }
           ],
@@ -1529,7 +1529,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS：净利润除以流通股数，衡量每股赚了多少钱，便于跨公司比较。"
+          "why": "EPS：基本每股收益等于归属于普通股股东的利润除以当期加权平均发行在外普通股股数。稀释每股收益还考虑具有稀释作用的潜在普通股。"
         },
         {
           "id": "u1l2-margin-s",
@@ -1626,7 +1626,7 @@
             "margin"
           ],
           "answer": "EPS",
-          "why": "EPS 是除以股数后的每股值；earnings 是公司总利润。利润相同但股本不同，EPS 可以差很远。"
+          "why": "EPS 按每股计量，earnings 是总额。归属于普通股股东的利润相同，基本 EPS 仍会随加权平均股数而变。"
         },
         {
           "id": "u1l2-margin-f",
@@ -1800,7 +1800,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一段时期内扣除全部成本后的净利润，财报的核心数字。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         },
         {
           "id": "u1r-revenue-s",
@@ -1830,7 +1830,7 @@
             }
           ],
           "answer": 0,
-          "why": "revenue：公司销售商品或服务获得的总收入，也叫顶线（top line）。"
+          "why": "revenue：公司销售商品或提供服务获得的收入，尚未扣除经营成本。"
         },
         {
           "id": "u1r-profit-s",
@@ -1950,7 +1950,7 @@
             }
           ],
           "answer": 0,
-          "why": "EPS：净利润除以流通股数，衡量每股赚了多少钱，便于跨公司比较。"
+          "why": "EPS：基本每股收益等于归属于普通股股东的利润除以当期加权平均发行在外普通股股数。稀释每股收益还考虑具有稀释作用的潜在普通股。"
         },
         {
           "id": "u1r-margin-s",
@@ -2137,7 +2137,7 @@
             }
           ],
           "answer": 0,
-          "why": "earnings：公司在一段时期内扣除全部成本后的净利润，财报的核心数字。"
+          "why": "earnings：公司在一定期间扣除费用后的利润。阅读财报时需核对披露的是净利润还是调整后利润。"
         }
       ]
     },
@@ -3317,7 +3317,7 @@
           "stem": "consensus 是什么意思？",
           "options": [
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3350,7 +3350,7 @@
               "art": "estimate"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3383,7 +3383,7 @@
               "art": "miss"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3412,7 +3412,7 @@
               "art": "beat"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3451,7 +3451,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         },
         {
           "id": "u3l1-estimate-s",
@@ -3715,7 +3715,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         }
       ]
     },
@@ -3736,7 +3736,7 @@
           "stem": "guidance 是什么意思？",
           "options": [
             {
-              "text": "管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
@@ -3744,7 +3744,7 @@
               "art": "forecast"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3769,11 +3769,11 @@
               "art": "forecast"
             },
             {
-              "text": "管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3798,11 +3798,11 @@
               "art": "outlook"
             },
             {
-              "text": "管理层对未来业绩给出的官方预期。",
+              "text": "公司管理层对未来业绩公开发布的预期。",
               "art": "guidance"
             },
             {
-              "text": "多位分析师预测的平均，作为衡量业绩是否超预期的基准。",
+              "text": "汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。",
               "art": "consensus"
             },
             {
@@ -3841,7 +3841,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         },
         {
           "id": "u3l2-forecast-s",
@@ -4034,7 +4034,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         }
       ]
     },
@@ -4139,7 +4139,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         },
         {
           "id": "u3r-estimate-s",
@@ -4259,7 +4259,7 @@
             }
           ],
           "answer": 0,
-          "why": "guidance：管理层对未来业绩给出的官方预期。"
+          "why": "guidance：公司管理层对未来业绩公开发布的预期。"
         },
         {
           "id": "u3r-forecast-s",
@@ -4476,7 +4476,7 @@
             }
           ],
           "answer": 0,
-          "why": "consensus：多位分析师预测的平均，作为衡量业绩是否超预期的基准。"
+          "why": "consensus：汇总多位分析师预测后得出的数值，常用平均值，用作比较实际业绩的基准。"
         }
       ]
     },
@@ -4509,7 +4509,7 @@
               "art": "net debt"
             },
             {
-              "text": "抵押物价值下跌时，出借人要求借款人补足保证金的通知。",
+              "text": "账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。",
               "art": "margin call"
             }
           ],
@@ -4538,7 +4538,7 @@
               "art": "net debt"
             },
             {
-              "text": "抵押物价值下跌时，出借人要求借款人补足保证金的通知。",
+              "text": "账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。",
               "art": "margin call"
             }
           ],
@@ -4747,7 +4747,7 @@
           "stem": "margin call 是什么意思？",
           "options": [
             {
-              "text": "抵押物价值下跌时，出借人要求借款人补足保证金的通知。",
+              "text": "账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。",
               "art": "margin call"
             },
             {
@@ -4824,7 +4824,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin call：抵押物价值下跌时，出借人要求借款人补足保证金的通知。"
+          "why": "margin call：账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。"
         },
         {
           "id": "u4l2-net debt-t",
@@ -5049,7 +5049,7 @@
             }
           ],
           "answer": 0,
-          "why": "margin call：抵押物价值下跌时，出借人要求借款人补足保证金的通知。"
+          "why": "margin call：账户低于规定的保证金或抵押覆盖水平时，贷方或经纪商发出的补交现金或合资格抵押品的要求。"
         },
         {
           "id": "u4r-debt-t",
@@ -5176,11 +5176,11 @@
           "stem": "dividend 是什么意思？",
           "options": [
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             },
             {
@@ -5188,12 +5188,12 @@
               "art": "payout"
             },
             {
-              "text": "投资收益相对于价格的比率；股票语境下常指股息率。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。",
               "art": "yield"
             }
           ],
           "answer": 0,
-          "why": "dividend 把现金发给股东；buyback 用现金买回股票，剩下的股东持股比例上升。"
+          "why": "dividend 向符合条件的股东分配现金或股份。buyback 买回自身股份，通常会提高未出售股份的股东的持股比例。"
         },
         {
           "id": "u5l1-buyback-m",
@@ -5205,11 +5205,11 @@
           "stem": "buyback 是什么意思？",
           "options": [
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             },
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
@@ -5217,12 +5217,12 @@
               "art": "payout"
             },
             {
-              "text": "投资收益相对于价格的比率；股票语境下常指股息率。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。",
               "art": "yield"
             }
           ],
           "answer": 0,
-          "why": "buyback 减少股本、抬高每股价值；dividend 直接发现金。"
+          "why": "buyback 向出售股份的股东支付对价，通常减少发行在外股数。dividend 向符合条件的股东分配现金或股份。"
         },
         {
           "id": "u5l1-payout-m",
@@ -5238,15 +5238,15 @@
               "art": "payout"
             },
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             },
             {
-              "text": "投资收益相对于价格的比率；股票语境下常指股息率。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。",
               "art": "yield"
             }
           ],
@@ -5281,7 +5281,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         },
         {
           "id": "u5l1-buyback-s",
@@ -5311,7 +5311,7 @@
             }
           ],
           "answer": 0,
-          "why": "buyback：公司从市场回购自身股份并注销，从而提升每股收益。"
+          "why": "buyback：公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。"
         },
         {
           "id": "u5l1-payout-s",
@@ -5390,7 +5390,7 @@
             "payout"
           ],
           "answer": "dividend",
-          "why": "dividend 把现金发给股东；buyback 用现金买回股票，剩下的股东持股比例上升。"
+          "why": "dividend 向符合条件的股东分配现金或股份。buyback 买回自身股份，通常会提高未出售股份的股东的持股比例。"
         },
         {
           "id": "u5l1-buyback-f",
@@ -5406,7 +5406,7 @@
             "payout"
           ],
           "answer": "buyback",
-          "why": "buyback 减少股本、抬高每股价值；dividend 直接发现金。"
+          "why": "buyback 向出售股份的股东支付对价，通常减少发行在外股数。dividend 向符合条件的股东分配现金或股份。"
         },
         {
           "id": "u5l1-payout-f",
@@ -5415,7 +5415,7 @@
           "termIds": [
             "payout"
           ],
-          "story": "The ____ ratio stayed at 45% of earnings per share.",
+          "story": "The total ____ to shareholders was $2 billion, including repurchases.",
           "bank": [
             "payout",
             "dividend",
@@ -5474,7 +5474,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         }
       ]
     },
@@ -5495,7 +5495,7 @@
           "stem": "yield 是什么意思？",
           "options": [
             {
-              "text": "投资收益相对于价格的比率；股票语境下常指股息率。",
+              "text": "用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。",
               "art": "yield"
             },
             {
@@ -5503,11 +5503,11 @@
               "art": "payout"
             },
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             }
           ],
@@ -5532,11 +5532,11 @@
               "art": "stakeholder"
             },
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             }
           ],
@@ -5557,11 +5557,11 @@
               "art": "share issuance"
             },
             {
-              "text": "公司从市场回购自身股份并注销，从而提升每股收益。",
+              "text": "公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。",
               "art": "buyback"
             },
             {
-              "text": "公司从利润中按股分配给股东的现金或股票。",
+              "text": "公司向符合条件的股东进行的分配，通常为现金，也可能为股份。",
               "art": "dividend"
             },
             {
@@ -5570,7 +5570,7 @@
             }
           ],
           "answer": 0,
-          "why": "share issuance 增加股本、稀释每股；buyback 减少股本、抬高每股。方向相反。"
+          "why": "share issuance 增加发行在外股数，可能稀释未参与认购的股东。buyback 通常减少发行在外股数。"
         },
         {
           "id": "u5l2-yield-s",
@@ -5600,7 +5600,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield：投资收益相对于价格的比率；股票语境下常指股息率。"
+          "why": "yield：用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。"
         },
         {
           "id": "u5l2-shareholder-s",
@@ -5744,7 +5744,7 @@
             "shareholder"
           ],
           "answer": "share issuance",
-          "why": "share issuance 增加股本、稀释每股；buyback 减少股本、抬高每股。方向相反。"
+          "why": "share issuance 增加发行在外股数，可能稀释未参与认购的股东。buyback 通常减少发行在外股数。"
         },
         {
           "id": "u5l2-match",
@@ -5796,7 +5796,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield：投资收益相对于价格的比率；股票语境下常指股息率。"
+          "why": "yield：用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。"
         }
       ]
     },
@@ -5814,7 +5814,7 @@
             "buyback",
             "dividend"
           ],
-          "story": "Board approves a $5 billion ____, shrinking the share count by about 4%.",
+          "story": "Board approves a $5 billion ____ expected to reduce shares outstanding by about 4% once completed.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -5827,7 +5827,7 @@
             }
           ],
           "answer": 0,
-          "why": "股本减少 4%，说明公司在买回自己的股票，这是 buyback；dividend 是直接发给股东的现金，不改变股数。"
+          "why": "方案完成后，发行在外股数预计减少约 4%，符合 buyback 的机制。现金 dividend 向股东派发现金，通常不改变股数。"
         },
         {
           "id": "u5r-h-issuance-buyback",
@@ -5879,7 +5879,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         },
         {
           "id": "u5r-buyback-s",
@@ -5909,7 +5909,7 @@
             }
           ],
           "answer": 0,
-          "why": "buyback：公司从市场回购自身股份并注销，从而提升每股收益。"
+          "why": "buyback：公司买回已发行的自身股份。回购的股份可注销，也可作为库存股持有，具体取决于适用规则。"
         },
         {
           "id": "u5r-payout-s",
@@ -5969,7 +5969,7 @@
             }
           ],
           "answer": 0,
-          "why": "yield：投资收益相对于价格的比率；股票语境下常指股息率。"
+          "why": "yield：用比率表示的投资收入或回报。解读报价时需核对采用的现金流和价格。股息率以年度每股股息除以股价。"
         },
         {
           "id": "u5r-shareholder-s",
@@ -6169,7 +6169,7 @@
             }
           ],
           "answer": 0,
-          "why": "dividend：公司从利润中按股分配给股东的现金或股票。"
+          "why": "dividend：公司向符合条件的股东进行的分配，通常为现金，也可能为股份。"
         }
       ]
     },
@@ -6207,7 +6207,7 @@
             }
           ],
           "answer": 0,
-          "why": "acquisition 是一方买下另一方（有主有次）；merger 是两家并成一家（相对平等）。"
+          "why": "acquisition 强调取得控制权。merger 强调多家公司合并为一个实体，交易也可能有明确的收购方。"
         },
         {
           "id": "u6l1-merger-m",
@@ -6236,7 +6236,7 @@
             }
           ],
           "answer": 0,
-          "why": "merger 强调对等合并；acquisition 强调一方取得控制权。"
+          "why": "merger 强调多个实体合并为一个。acquisition 强调一方取得控制权。"
         },
         {
           "id": "u6l1-divestiture-m",
@@ -6545,7 +6545,7 @@
             "spin-off"
           ],
           "answer": "acquisition",
-          "why": "acquisition 是一方买下另一方（有主有次）；merger 是两家并成一家（相对平等）。"
+          "why": "acquisition 强调取得控制权。merger 强调多家公司合并为一个实体，交易也可能有明确的收购方。"
         },
         {
           "id": "u6l1-merger-f",
@@ -6562,7 +6562,7 @@
             "spin-off"
           ],
           "answer": "merger",
-          "why": "merger 强调对等合并；acquisition 强调一方取得控制权。"
+          "why": "merger 强调多个实体合并为一个。acquisition 强调一方取得控制权。"
         },
         {
           "id": "u6l1-divestiture-f",
@@ -7131,7 +7131,7 @@
             }
           ],
           "answer": 0,
-          "why": "被买下、成为全资子公司，是一方吃下另一方：acquisition；merger 是两家对等地合成一家。"
+          "why": "初创公司被买下后仍作为全资子公司存在，标题强调的是取得控制权，即 acquisition。merger 强调多个实体的合并。"
         },
         {
           "id": "u6r-h-divestiture-spinoff",
@@ -7140,7 +7140,7 @@
             "spin-off",
             "divestiture"
           ],
-          "story": "Conglomerate will ____ its medical arm as a separately listed company owned by current shareholders.",
+          "story": "Conglomerate announces a ____ of its medical arm and will distribute the new company’s shares to existing shareholders.",
           "stem": "这句话里的空该填哪个词？",
           "options": [
             {
@@ -7657,7 +7657,7 @@
           "stem": "market cap 是什么意思？",
           "options": [
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
@@ -7665,11 +7665,11 @@
               "art": "book value"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             },
             {
-              "text": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             }
           ],
@@ -7686,15 +7686,15 @@
           "stem": "valuation 是什么意思？",
           "options": [
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             },
             {
@@ -7715,7 +7715,7 @@
           "stem": "P/E 是什么意思？",
           "options": [
             {
-              "text": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             },
             {
@@ -7723,11 +7723,11 @@
               "art": "p/b"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             }
           ],
@@ -7748,15 +7748,15 @@
               "art": "p/b"
             },
             {
-              "text": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             }
           ],
@@ -7791,7 +7791,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：股价乘以总股本，市场对公司的总定价。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         },
         {
           "id": "u7l1-valuation-s",
@@ -7821,7 +7821,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation：对资产或公司内在价值的判断与估算。"
+          "why": "valuation：对资产或公司价值的估算，也可指估算出的价值。"
         },
         {
           "id": "u7l1-p/e-s",
@@ -7851,7 +7851,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E：股价除以每股收益，衡量为每块钱利润付多少钱。"
+          "why": "P/E：股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。"
         },
         {
           "id": "u7l1-p/b-s",
@@ -8055,7 +8055,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：股价乘以总股本，市场对公司的总定价。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         }
       ]
     },
@@ -8080,15 +8080,15 @@
               "art": "book value"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             },
             {
-              "text": "股价除以每股收益，衡量为每块钱利润付多少钱。",
+              "text": "股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。",
               "art": "p/e"
             }
           ],
@@ -8113,11 +8113,11 @@
               "art": "shareholder"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             }
           ],
@@ -8134,7 +8134,7 @@
           "stem": "payout ratio 是什么意思？",
           "options": [
             {
-              "text": "股息总额除以净利润，衡量分红力度与可持续性。",
+              "text": "普通股股息总额占归属于普通股股东利润的比例，也可用同一期间的每股股息除以每股收益计算。",
               "art": "payout ratio"
             },
             {
@@ -8142,11 +8142,11 @@
               "art": "payout"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             }
           ],
@@ -8171,11 +8171,11 @@
               "art": "impairment"
             },
             {
-              "text": "股价乘以总股本，市场对公司的总定价。",
+              "text": "公司股价乘以已发行在外的股份数，反映股权的市场价值。",
               "art": "market cap"
             },
             {
-              "text": "对资产或公司内在价值的判断与估算。",
+              "text": "对资产或公司价值的估算，也可指估算出的价值。",
               "art": "valuation"
             }
           ],
@@ -8270,7 +8270,7 @@
             }
           ],
           "answer": 0,
-          "why": "payout ratio：股息总额除以净利润，衡量分红力度与可持续性。"
+          "why": "payout ratio：普通股股息总额占归属于普通股股东利润的比例，也可用同一期间的每股股息除以每股收益计算。"
         },
         {
           "id": "u7l2-discount-s",
@@ -8387,7 +8387,7 @@
           "termIds": [
             "payout ratio"
           ],
-          "story": "The ____ stayed at 45% of earnings per share.",
+          "story": "The dividend ____ was 45%, with dividends of $0.45 on earnings of $1.00 per share.",
           "bank": [
             "payout ratio",
             "payout",
@@ -8535,7 +8535,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：股价乘以总股本，市场对公司的总定价。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         },
         {
           "id": "u7r-valuation-s",
@@ -8565,7 +8565,7 @@
             }
           ],
           "answer": 0,
-          "why": "valuation：对资产或公司内在价值的判断与估算。"
+          "why": "valuation：对资产或公司价值的估算，也可指估算出的价值。"
         },
         {
           "id": "u7r-p/e-s",
@@ -8595,7 +8595,7 @@
             }
           ],
           "answer": 0,
-          "why": "P/E：股价除以每股收益，衡量为每块钱利润付多少钱。"
+          "why": "P/E：股价除以每股收益。比较时需核对收益所属期间，以及采用已公布收益还是预测收益。"
         },
         {
           "id": "u7r-p/b-s",
@@ -8715,7 +8715,7 @@
             }
           ],
           "answer": 0,
-          "why": "payout ratio：股息总额除以净利润，衡量分红力度与可持续性。"
+          "why": "payout ratio：普通股股息总额占归属于普通股股东利润的比例，也可用同一期间的每股股息除以每股收益计算。"
         },
         {
           "id": "u7r-discount-s",
@@ -8919,7 +8919,7 @@
             }
           ],
           "answer": 0,
-          "why": "market cap：股价乘以总股本，市场对公司的总定价。"
+          "why": "market cap：公司股价乘以已发行在外的股份数，反映股权的市场价值。"
         }
       ]
     }

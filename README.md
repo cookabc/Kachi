@@ -7,7 +7,7 @@ coupon / yield, hedge / pledge. In a headline, one wrong word flips the story,
 so every word arrives beside the twin it gets confused with, and every question
 is decided by the difference.
 
-**1 foundation pack + 7 reading levels · 275 entries (238 distinct meanings) · 164 confusion pairs · 149 lessons · 1,965 prompts.**
+**1 foundation pack + 7 reading levels · 281 entries (244 distinct meanings) · 167 confusion pairs · 152 lessons · 2,007 prompts.**
 Offline PWA, no account, progress stays on the device. English interface by
 default, 中文 one tap away. Live at [kachi-game.vercel.app](https://kachi-game.vercel.app).
 
@@ -49,11 +49,11 @@ default, 中文 one tap away. Live at [kachi-game.vercel.app](https://kachi-game
 ## Levels
 
 Levels follow what you are reading, not which discipline a word belongs to.
-Every course is open; level 1 remains the default. The optional level 0 foundation covers investment products and funds without renumbering the reading courses.
+Every course is open; level 1 remains the default. The optional level 0 foundation covers investment products, fund costs, and US stock orders.
 
 | Level | Pack                  | When it's done, you can…                          | Concepts |
 | ----- | --------------------- | ------------------------------------------------- | -------- |
-| 0     | `investing-basics`    | Distinguish products, fund types, NAV and costs   | 15       |
+| 0     | `investing-basics`    | Distinguish fund costs, stock quotes, and orders  | 21       |
 | 1     | `t1-finance-news`     | Understand any finance app's headlines            | 42       |
 | 2     | `t2-company-earnings` | Tell whether a quarterly release is good news     | 48       |
 | 3     | `t3-bonds-rates`      | Follow yield, auction and maturity stories        | 38       |
@@ -62,7 +62,7 @@ Every course is open; level 1 remains the default. The optional level 0 foundati
 | 6     | `hedge-or-pledge`     | Read private-bank and structured-product material | 40       |
 | 7     | `t7-options`          | Follow the option chain and basic strategy terms  | 23       |
 
-Every word must appear in the level's real-news corpus before it is taught
+Every word must appear in the level's source corpus before it is taught
 (`content/corpus`, enforced at build time). Course text is original: each pack
 ships `zh-CN` and `en-US` `course.json` files, generated from `source.mjs` for
 the foundation and levels 1–5 and 7, and hand-written for level 6. The validator keeps the two locales
@@ -72,7 +72,7 @@ structurally identical. Original headline drills live in
 not quotations or actual fund results. Fill sentences for words whose corpus example
 never uses the term itself live in `content/packs/fill-overrides.mjs`.
 
-The 15 foundation entries include original bilingual worked examples, uses, and common traps, expandable in twin cards and pair details. ETF structure and index strategy are separate dimensions. Sources are traceable short Investor.gov excerpts, with US-specific mutual-fund usage labelled. Aliases share one identity; profit margin and trading collateral have separate ids. New headwords ship with MP3s recorded using installed macOS Samantha (US) and Daniel (GB) voices; existing recordings are reused.
+The 21 foundation entries include original bilingual worked examples, uses, and common traps, expandable in twin cards and pair details. ETF structure and index strategy are separate dimensions. The final unit covers bid and ask, market and limit orders, and stop and stop-limit orders through hypothetical quotes and fills. Sources are traceable short Investor.gov excerpts, with US-specific mutual-fund usage labelled. Aliases share one identity; profit margin and trading collateral have separate ids. New headwords ship with MP3s recorded using installed macOS Samantha (US) and Daniel (GB) voices; existing recordings are reused.
 
 Level 7's terminology excerpts come from public investor-education material by the SEC, FINRA, OIC, Cboe and SIFMA, all traceable short quotes; numeric examples are hypothetical. The options words level 6 already teaches (`call`, `put`, `option`, `premium`) keep their identities untouched; level 7 expands them under new two-word entries (`call option` and friends).
 

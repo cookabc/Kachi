@@ -110,8 +110,9 @@ function text(concept, field, locale) {
 }
 
 /** 中英两版共用一套结构；只有文字不同。 */
-function promptsFor(concept, index, lessonConcepts, lessonId, locale) {
+function promptsFor(concept, index, lessonConcepts, lesson, locale) {
   const out = [];
+  const lessonId = lesson.id;
   const pid = (suffix) => `${lessonId}-${concept.id}-${suffix}`;
   const others = distractors(concept);
 
@@ -141,10 +142,12 @@ function promptsFor(concept, index, lessonConcepts, lessonId, locale) {
     type: "scenario",
     termId: concept.id,
     termIds: [concept.id],
-    // The plain-language caption, not the example: the example names the term
-    // ("Oil prices rallied 4%…"), so asking which term it describes printed
-    // the answer in the question. The example sentence is the fill item's job.
-    story: text(concept, "caption", locale),
+    // Authored scenarios and captions leave the answer unstated.
+    // The example names the term and supplies the fill sentence instead.
+    story:
+      (lesson.review ? text(concept, "reviewScenario", locale) : undefined) ??
+      text(concept, "scenario", locale) ??
+      text(concept, "caption", locale),
     stem: locale === "en-US" ? "Which word is this?" : "这说的是哪个词？",
     options: scenarioOptions,
     answer: 0,
@@ -330,7 +333,7 @@ function buildCourse(locale) {
     // The zh pack carries the Chinese term name natively so the teach card
     // and graph card show 「反弹」 instead of falling back to the English
     // term; the en pack has no use for it and omits the field.
-    ...(locale === "zh-CN" && c.zh ? { termZh: c.zh } : {}),
+    ...(c.zh ? { termZh: c.zh } : {}),
     relations: c.relations ?? [],
     risk: c.risk ?? "evergreen",
     ...(c.jurisdiction ? { jurisdiction: c.jurisdiction } : {}),
@@ -345,7 +348,7 @@ function buildCourse(locale) {
   for (const unit of UNITS) {
     for (const lesson of lessonsFor(unit, locale)) {
       const perConcept = lesson.concepts.map((concept, i) => {
-        const all = promptsFor(concept, i, lesson.concepts, lesson.id, locale);
+        const all = promptsFor(concept, i, lesson.concepts, lesson, locale);
         // A review lesson re-covers the whole unit, so it takes only the two
         // prompt types that test recall rather than re-teaching the format.
         const keep = lesson.review ? new Set(["-s", "-t"]) : null;

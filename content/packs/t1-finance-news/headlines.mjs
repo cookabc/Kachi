@@ -18,11 +18,10 @@ export const HEADLINE_DRILLS = [
     id: "h-rally-selloff",
     a: "rally",
     b: "selloff",
-    text: "Oil prices staged a sharp ____ after three days of heavy selling, recovering 4%.",
+    text: "Oil prices extended their ____ into a third day, adding 4% after a surprise production cut.",
     answer: "rally",
-    why: "「recovering 4%」是跌完之后的回升；rally 推高价格，selloff 把价格砸下去。",
-    whyEn:
-      "“recovering 4%” is the bounce after a fall: a rally pushes prices up, a selloff slams them down.",
+    why: "「adding 4%」表示油价又涨了 4%，涨势已经延续到第三天，因此用 rally。selloff 指集中卖出带来的价格下跌。",
+    whyEn: "“Adding 4%” means prices rose for a third day, extending the rally. A selloff would bring prices down.",
   },
   {
     id: "h-selloff-rally",
@@ -30,9 +29,9 @@ export const HEADLINE_DRILLS = [
     b: "rally",
     text: "A broad ____ in government bonds pushed yields to their highest level in a decade.",
     answer: "selloff",
-    why: "收益率创高意味着价格在跌：selloff 压低价格，rally 把价格推高、压低收益率。",
+    why: "这则标题说政府债券价格下跌，推动收益率上升，因此用 selloff。债券价格明显上涨时可用 rally。",
     whyEn:
-      "Yields at a decade high mean prices are falling: a selloff pushes prices down, a rally pushes yields down.",
+      "In this headline, government bond prices fell and drove yields higher, so the blank is selloff. A rally would lift bond prices.",
   },
   {
     id: "h-slump-rebound",
@@ -40,9 +39,9 @@ export const HEADLINE_DRILLS = [
     b: "rebound",
     text: "Copper extended its ____ into a fourth week as Chinese demand kept weakening.",
     answer: "slump",
-    why: "「extended into a fourth week」是延续下跌：slump 一直往下走，rebound 是跌完弹回来。",
+    why: "「extended into a fourth week」说明铜价已低迷数周，需求仍在走弱。这里用 slump。若价格在下跌后回升，才用 rebound。",
     whyEn:
-      "“Extended into a fourth week” means the decline continues: a slump keeps going down, a rebound bounces back.",
+      "“Extended into a fourth week” and weakening demand point to a prolonged slump. A rebound would require a recovery after the drop.",
   },
   {
     id: "h-rebound-slump",
@@ -50,9 +49,9 @@ export const HEADLINE_DRILLS = [
     b: "slump",
     text: "Shares staged a modest ____ on Tuesday, clawing back part of Monday's losses.",
     answer: "rebound",
-    why: "「clawing back losses」是收复失地：rebound 弹回来，slump 让亏损继续扩大。",
+    why: "「clawing back part of Monday’s losses」表示收复部分跌幅，因此这里用 rebound。slump 描述大跌或低迷期。",
     whyEn:
-      "“Clawing back losses” is recovery: a rebound bounces up, a slump deepens the loss.",
+      "“Clawing back part of Monday’s losses” describes a rebound after the previous session’s decline. A slump is a steep decline or a period of weakness.",
   },
   {
     id: "h-rout-selloff",

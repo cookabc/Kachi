@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "investing-basics",
-  "contentVersion": "2026.11.15-basics.1",
+  "contentVersion": "2026.12.02-basics.2",
   "locale": "en-US",
-  "generatedAt": "2026.11.15-basics.1",
+  "generatedAt": "2026.12.02-basics.2",
   "units": [
     {
       "id": 1,
@@ -24,6 +24,11 @@
       "id": 4,
       "title": "Value, price, and costs",
       "blurb": "Separate what assets are worth, what you pay, and how fees are charged."
+    },
+    {
+      "id": 5,
+      "title": "Read stock quotes and orders",
+      "blurb": "Read both sides of a US stock quote and tell when an order activates and what price it can fill at."
     }
   ],
   "concepts": [
@@ -50,6 +55,7 @@
       "sourceIds": [
         "basics-stocks"
       ],
+      "termZh": "股票",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -64,7 +70,7 @@
         "misconception": "A maturity date does not prevent default or a loss on an earlier sale."
       },
       "caption": "Lend to an issuer under agreed repayment terms.",
-      "definition": "A debt security with contractual payment terms, exposed to default and market-price risk.",
+      "definition": "A debt security with contractual payments and default and price risk.",
       "example": "The bond promises repayment at maturity rather than ownership of the issuer.",
       "mixUp": "stock",
       "mixUpWhy": "Bondholders lend; stockholders own. A payment obligation is not a risk-free guarantee.",
@@ -72,6 +78,7 @@
       "sourceIds": [
         "basics-bonds"
       ],
+      "termZh": "债券",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -97,6 +104,7 @@
       "sourceIds": [
         "basics-stocks"
       ],
+      "termZh": "普通股",
       "relations": [
         {
           "type": "prereq",
@@ -128,6 +136,7 @@
       "sourceIds": [
         "basics-stocks"
       ],
+      "termZh": "优先股",
       "relations": [
         {
           "type": "prereq",
@@ -158,6 +167,7 @@
       "sourceIds": [
         "basics-mutual"
       ],
+      "termZh": "共同基金（常见开放式基金）",
       "relations": [],
       "risk": "jurisdictional",
       "jurisdiction": "US",
@@ -187,6 +197,7 @@
       "sourceIds": [
         "basics-etf"
       ],
+      "termZh": "交易所交易基金",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -212,6 +223,7 @@
       "sourceIds": [
         "basics-index"
       ],
+      "termZh": "指数基金",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -238,6 +250,7 @@
         "basics-etf",
         "basics-index"
       ],
+      "termZh": "主动管理基金",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -263,6 +276,7 @@
       "sourceIds": [
         "basics-stock-fund"
       ],
+      "termZh": "股票基金",
       "relations": [
         {
           "type": "prereq",
@@ -290,6 +304,7 @@
       "sourceIds": [
         "basics-bond-fund"
       ],
+      "termZh": "债券基金",
       "relations": [
         {
           "type": "prereq",
@@ -320,6 +335,7 @@
       "sourceIds": [
         "basics-money-market"
       ],
+      "termZh": "货币市场基金",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -346,6 +362,7 @@
       "sourceIds": [
         "basics-nav"
       ],
+      "termZh": "基金净资产值／单位净值",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -369,6 +386,7 @@
       "sourceIds": [
         "basics-etf"
       ],
+      "termZh": "基金份额市价",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -394,6 +412,7 @@
       "sourceIds": [
         "basics-expense"
       ],
+      "termZh": "基金年度费用率",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -419,6 +438,158 @@
       "sourceIds": [
         "basics-load"
       ],
+      "termZh": "基金销售收费",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "bid",
+      "unit": 5,
+      "term": "bid",
+      "aliases": [
+        "bid price"
+      ],
+      "learning": {
+        "workedExample": "In a hypothetical quote, the highest buyer offers $24.90 and the lowest seller asks $25.10. The spread is $0.20.",
+        "application": "Read price and size together. If a market sell order exhausts the shares available at the best bid, the rest may fill at lower prices.",
+        "misconception": "Quotes can change. The execution report shows what the shares actually sold for."
+      },
+      "caption": "The highest quoted price on the buying side.",
+      "definition": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+      "example": "The bid rose to $24.90 after a buyer offered to pay more.",
+      "mixUp": "ask",
+      "mixUpWhy": "The bid comes from buyers and the ask comes from sellers. For an immediate sale, look at the bid and the size available there.",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "basics-quote"
+      ],
+      "termZh": "买方报价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "ask",
+      "unit": 5,
+      "term": "ask",
+      "aliases": [
+        "ask price",
+        "offer price"
+      ],
+      "learning": {
+        "workedExample": "Suppose only 100 shares are offered at the best ask of $25.10. A purchase of 150 shares may fill the remaining 50 at a higher price.",
+        "application": "Read the ask and last trade separately. The last trade can already be below the current best ask.",
+        "misconception": "The lowest displayed selling price applies to the size available there at that moment."
+      },
+      "caption": "The lowest quoted price on the selling side.",
+      "definition": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+      "example": "The ask rose to $25.15 after sellers withdrew their cheaper offers.",
+      "mixUp": "bid",
+      "mixUpWhy": "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there.",
+      "mixUpType": "opposite",
+      "sourceIds": [
+        "basics-quote"
+      ],
+      "termZh": "卖方报价",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "market order",
+      "unit": 5,
+      "term": "market order",
+      "learning": {
+        "workedExample": "Suppose an order fills 100 shares at $25.10 and 50 at $25.15. The average fill is about $25.12, weighted by the number of shares.",
+        "application": "Check the filled quantity and average price on the execution report. Quotes may have moved between submission and execution.",
+        "misconception": "The last traded price only describes the previous trade."
+      },
+      "caption": "Seeks a prompt fill at the prices available.",
+      "definition": "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.",
+      "example": "The market order had no price cap and filled above the last traded price.",
+      "mixUp": "limit order",
+      "mixUpWhy": "A market order prioritizes prompt execution. A limit order waits for a price within its boundary.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "市价单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "limit order",
+      "unit": 5,
+      "term": "limit order",
+      "learning": {
+        "workedExample": "Suppose a buy has a $24.95 limit. It can fill at $24.93 if shares are available, but $25.00 exceeds the limit.",
+        "application": "Check the side of the order, its limit, and the number of shares actually filled.",
+        "misconception": "Even if the last trade touches the limit, queue priority and available size can affect whether your own order fills."
+      },
+      "caption": "Sets a maximum buy price or a minimum sell price.",
+      "definition": "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.",
+      "example": "The limit order could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.",
+      "mixUp": "market order",
+      "mixUpWhy": "A limit order bounds the price. A market order can take the available prices without a stated limit.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "限价单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "stop order",
+      "unit": 5,
+      "term": "stop order",
+      "aliases": [
+        "stop-loss order"
+      ],
+      "learning": {
+        "workedExample": "Suppose a sell order triggers at $24.00 and fills at $23.60 after a gap. The fill is $0.40 per share below the trigger.",
+        "application": "Check whether your broker triggers on trades or quotes, then read the execution report for the actual price.",
+        "misconception": "The trigger controls when the order activates. Gaps or thin liquidity can put the execution price far from that level."
+      },
+      "caption": "Becomes a market order when triggered.",
+      "definition": "An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it.",
+      "example": "The sell stop order waited for the trigger and then sought a fill at any available price.",
+      "mixUp": "stop-limit order",
+      "mixUpWhy": "Both orders wait for a trigger. A stop order then becomes a market order and a stop-limit order becomes a limit order.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "止损单",
+      "relations": [],
+      "risk": "evergreen",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "stop-limit order",
+      "unit": 5,
+      "term": "stop-limit order",
+      "aliases": [
+        "stop limit order"
+      ],
+      "learning": {
+        "workedExample": "Suppose a sell order triggers at $24.00 with a $23.90 limit. Once activated, it keeps waiting if buyers offer only $23.60.",
+        "application": "Locate the trigger and the limit separately, then check whether the order is triggered, partially filled, or completely filled.",
+        "misconception": "Triggered means the limit order is active. Quotes and available size still determine whether it can fill."
+      },
+      "caption": "Becomes a limit order when triggered.",
+      "definition": "An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled.",
+      "example": "The sell stop-limit order activated but stayed open because bids were below its minimum sell price.",
+      "mixUp": "stop order",
+      "mixUpWhy": "A stop-limit order keeps a price boundary after it activates. A stop order then takes the market prices available.",
+      "mixUpType": "coexist",
+      "sourceIds": [
+        "basics-order-types"
+      ],
+      "termZh": "止损限价单",
       "relations": [],
       "risk": "evergreen",
       "reviewStatus": "draft"
@@ -446,7 +617,7 @@
               "art": "stock"
             },
             {
-              "text": "A debt security with contractual payment terms, exposed to default and market-price risk.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -471,7 +642,7 @@
           "stem": "What does bond mean?",
           "options": [
             {
-              "text": "A debt security with contractual payment terms, exposed to default and market-price risk.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             },
             {
@@ -497,7 +668,7 @@
           "termIds": [
             "stock"
           ],
-          "story": "A slice of ownership in a business.",
+          "story": "Identify the broad security class, regardless of share class: it represents ownership in a company.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -548,7 +719,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security with contractual payment terms, exposed to default and market-price risk."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1l1-stock-t",
@@ -675,7 +846,7 @@
               "art": "stock"
             },
             {
-              "text": "A debt security with contractual payment terms, exposed to default and market-price risk.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             }
           ],
@@ -704,7 +875,7 @@
               "art": "stock"
             },
             {
-              "text": "A debt security with contractual payment terms, exposed to default and market-price risk.",
+              "text": "A debt security with contractual payments and default and price risk.",
               "art": "bond"
             }
           ],
@@ -881,7 +1052,7 @@
           "termIds": [
             "stock"
           ],
-          "story": "A slice of ownership in a business.",
+          "story": "Identify the broad security class, regardless of share class: it represents ownership in a company.",
           "stem": "Which word is this?",
           "options": [
             {
@@ -932,7 +1103,7 @@
             }
           ],
           "answer": 0,
-          "why": "bond: A debt security with contractual payment terms, exposed to default and market-price risk."
+          "why": "bond: A debt security with contractual payments and default and price risk."
         },
         {
           "id": "u1r-common stock-s",
@@ -2954,6 +3125,975 @@
           "why": "NAV: Fund assets minus liabilities give total NAV. Dividing by outstanding shares gives per-share NAV, often shortened to NAV in quotes."
         }
       ]
+    },
+    {
+      "id": "u5l1",
+      "unit": 5,
+      "title": "Read stock quotes and orders",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u5l1-bid-m",
+          "type": "meaning",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "What does bid mean?",
+          "options": [
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            },
+            {
+              "text": "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.",
+              "art": "market order"
+            },
+            {
+              "text": "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "The bid comes from buyers and the ask comes from sellers. For an immediate sale, look at the bid and the size available there."
+        },
+        {
+          "id": "u5l1-ask-m",
+          "type": "meaning",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "What does ask mean?",
+          "options": [
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            },
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.",
+              "art": "market order"
+            },
+            {
+              "text": "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there."
+        },
+        {
+          "id": "u5l1-market order-m",
+          "type": "meaning",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "What does market order mean?",
+          "options": [
+            {
+              "text": "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.",
+              "art": "market order"
+            },
+            {
+              "text": "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.",
+              "art": "limit order"
+            },
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "A market order prioritizes prompt execution. A limit order waits for a price within its boundary."
+        },
+        {
+          "id": "u5l1-bid-s",
+          "type": "scenario",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "The quote shows $24.90 and $25.10. Buyers are currently willing to pay up to $24.90.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5l1-ask-s",
+          "type": "scenario",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "The quote shows $24.90 and $25.10. Sellers are currently willing to accept as little as $25.10.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "ask: On a stock quote, the lowest price a seller is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5l1-market order-s",
+          "type": "scenario",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "A buy order is active on submission, with no trigger or maximum purchase price. The report shows 100 shares filled at $25.10 and 50 at $25.15.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "market order: An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices."
+        },
+        {
+          "id": "u5l1-bid-t",
+          "type": "truefalse",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "bid means: The highest quoted price on the buying side.",
+          "answer": true,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5l1-ask-t",
+          "type": "truefalse",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "ask means: The highest quoted price on the buying side.",
+          "answer": false,
+          "why": "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there."
+        },
+        {
+          "id": "u5l1-market order-t",
+          "type": "truefalse",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "market order means: Seeks a prompt fill at the prices available.",
+          "answer": true,
+          "why": "market order: An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices."
+        },
+        {
+          "id": "u5l1-bid-f",
+          "type": "fill",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "The ____ rose to $24.90 after a buyer offered to pay more.",
+          "bank": [
+            "bid",
+            "ask",
+            "market order"
+          ],
+          "answer": "bid",
+          "why": "The bid comes from buyers and the ask comes from sellers. For an immediate sale, look at the bid and the size available there."
+        },
+        {
+          "id": "u5l1-ask-f",
+          "type": "fill",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "The ____ rose to $25.15 after sellers withdrew their cheaper offers.",
+          "bank": [
+            "ask",
+            "bid",
+            "market order"
+          ],
+          "answer": "ask",
+          "why": "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there."
+        },
+        {
+          "id": "u5l1-market order-f",
+          "type": "fill",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "The ____ had no price cap and filled above the last traded price.",
+          "bank": [
+            "market order",
+            "limit order",
+            "bid",
+            "ask"
+          ],
+          "answer": "market order",
+          "why": "A market order prioritizes prompt execution. A limit order waits for a price within its boundary."
+        },
+        {
+          "id": "u5l1-match",
+          "type": "match",
+          "termIds": [
+            "bid",
+            "ask",
+            "market order"
+          ],
+          "pairs": [
+            {
+              "id": "bid",
+              "left": "bid",
+              "right": "The highest quoted price on the buying side."
+            },
+            {
+              "id": "ask",
+              "left": "ask",
+              "right": "The lowest quoted price on the selling side."
+            },
+            {
+              "id": "market order",
+              "left": "market order",
+              "right": "Seeks a prompt fill at the prices available."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u5l1-listen",
+          "type": "listen",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        }
+      ]
+    },
+    {
+      "id": "u5l2",
+      "unit": 5,
+      "title": "Read stock quotes and orders, continued",
+      "icon": "📈",
+      "review": false,
+      "prompts": [
+        {
+          "id": "u5l2-limit order-m",
+          "type": "meaning",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "What does limit order mean?",
+          "options": [
+            {
+              "text": "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.",
+              "art": "limit order"
+            },
+            {
+              "text": "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.",
+              "art": "market order"
+            },
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "A limit order bounds the price. A market order can take the available prices without a stated limit."
+        },
+        {
+          "id": "u5l2-stop order-m",
+          "type": "meaning",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "What does stop order mean?",
+          "options": [
+            {
+              "text": "An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it.",
+              "art": "stop order"
+            },
+            {
+              "text": "An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled.",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "Both orders wait for a trigger. A stop order then becomes a market order and a stop-limit order becomes a limit order."
+        },
+        {
+          "id": "u5l2-stop-limit order-m",
+          "type": "meaning",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "What does stop-limit order mean?",
+          "options": [
+            {
+              "text": "An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled.",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it.",
+              "art": "stop order"
+            },
+            {
+              "text": "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.",
+              "art": "bid"
+            },
+            {
+              "text": "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "A stop-limit order keeps a price boundary after it activates. A stop order then takes the market prices available."
+        },
+        {
+          "id": "u5l2-limit order-s",
+          "type": "scenario",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "A buy order will pay up to $24.95 per share. Sellers currently want at least $25.10, so it stays unfilled.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order: An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled."
+        },
+        {
+          "id": "u5l2-stop order-s",
+          "type": "scenario",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "A sell order has a $24.00 trigger. The stock gaps down. The triggered order takes the available price and fills at $23.60.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop order: An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it."
+        },
+        {
+          "id": "u5l2-stop-limit order-s",
+          "type": "scenario",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "A sell order has a $24.00 trigger and a minimum sale price of $23.90. After it activates, the best buyer offers $23.60 and nothing fills.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop-limit order: An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled."
+        },
+        {
+          "id": "u5l2-limit order-t",
+          "type": "truefalse",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "limit order means: Sets a maximum buy price or a minimum sell price.",
+          "answer": true,
+          "why": "limit order: An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled."
+        },
+        {
+          "id": "u5l2-stop order-t",
+          "type": "truefalse",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "stop order means: Becomes a limit order when triggered.",
+          "answer": false,
+          "why": "Both orders wait for a trigger. A stop order then becomes a market order and a stop-limit order becomes a limit order."
+        },
+        {
+          "id": "u5l2-stop-limit order-t",
+          "type": "truefalse",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "stop-limit order means: Becomes a limit order when triggered.",
+          "answer": true,
+          "why": "stop-limit order: An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled."
+        },
+        {
+          "id": "u5l2-limit order-f",
+          "type": "fill",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "The ____ could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.",
+          "bank": [
+            "limit order",
+            "market order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "answer": "limit order",
+          "why": "A limit order bounds the price. A market order can take the available prices without a stated limit."
+        },
+        {
+          "id": "u5l2-stop order-f",
+          "type": "fill",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "The sell ____ waited for the trigger and then sought a fill at any available price.",
+          "bank": [
+            "stop order",
+            "stop-limit order",
+            "limit order"
+          ],
+          "answer": "stop order",
+          "why": "Both orders wait for a trigger. A stop order then becomes a market order and a stop-limit order becomes a limit order."
+        },
+        {
+          "id": "u5l2-stop-limit order-f",
+          "type": "fill",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "The sell ____ activated but stayed open because bids were below its minimum sell price.",
+          "bank": [
+            "stop-limit order",
+            "stop order",
+            "limit order"
+          ],
+          "answer": "stop-limit order",
+          "why": "A stop-limit order keeps a price boundary after it activates. A stop order then takes the market prices available."
+        },
+        {
+          "id": "u5l2-match",
+          "type": "match",
+          "termIds": [
+            "limit order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "pairs": [
+            {
+              "id": "limit order",
+              "left": "limit order",
+              "right": "Sets a maximum buy price or a minimum sell price."
+            },
+            {
+              "id": "stop order",
+              "left": "stop order",
+              "right": "Becomes a market order when triggered."
+            },
+            {
+              "id": "stop-limit order",
+              "left": "stop-limit order",
+              "right": "Becomes a limit order when triggered."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u5l2-listen",
+          "type": "listen",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order: An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled."
+        }
+      ]
+    },
+    {
+      "id": "u5r",
+      "unit": 5,
+      "title": "Read stock quotes and orders · review",
+      "icon": "🏆",
+      "review": true,
+      "prompts": [
+        {
+          "id": "u5r-bid-s",
+          "type": "scenario",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "story": "For an immediate sale, the other side of the quote shows a buyer offering up to $48.80.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5r-ask-s",
+          "type": "scenario",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "story": "The last trade was $49.00. The cheapest offer to sell a share now is $49.20. Identify the quote at $49.20.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "ask: On a stock quote, the lowest price a seller is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5r-market order-s",
+          "type": "scenario",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "story": "A sell order fills at the available price as soon as it is submitted. It has no minimum sell price or trigger.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "market order: An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices."
+        },
+        {
+          "id": "u5r-limit order-s",
+          "type": "scenario",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "story": "From submission, a sell order accepts $49.20 per share or higher. Some shares later fill at $49.25.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "limit order",
+              "art": "limit order"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "limit order: An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled."
+        },
+        {
+          "id": "u5r-stop order-s",
+          "type": "scenario",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "story": "A buy order activates when the price rises to $50.00, takes the available price, and fills at $50.30.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop order: An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it."
+        },
+        {
+          "id": "u5r-stop-limit order-s",
+          "type": "scenario",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "story": "A buy order activates when the price rises to $50.00 and can pay at most $50.10. It stays open when the cheapest shares cost $50.30.",
+          "stem": "Which word is this?",
+          "options": [
+            {
+              "text": "stop-limit order",
+              "art": "stop-limit order"
+            },
+            {
+              "text": "stop order",
+              "art": "stop order"
+            },
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            }
+          ],
+          "answer": 0,
+          "why": "stop-limit order: An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled."
+        },
+        {
+          "id": "u5r-bid-t",
+          "type": "truefalse",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "bid means: The highest quoted price on the buying side.",
+          "answer": true,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        },
+        {
+          "id": "u5r-ask-t",
+          "type": "truefalse",
+          "termId": "ask",
+          "termIds": [
+            "ask"
+          ],
+          "stem": "ask means: The highest quoted price on the buying side.",
+          "answer": false,
+          "why": "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there."
+        },
+        {
+          "id": "u5r-market order-t",
+          "type": "truefalse",
+          "termId": "market order",
+          "termIds": [
+            "market order"
+          ],
+          "stem": "market order means: Seeks a prompt fill at the prices available.",
+          "answer": true,
+          "why": "market order: An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices."
+        },
+        {
+          "id": "u5r-limit order-t",
+          "type": "truefalse",
+          "termId": "limit order",
+          "termIds": [
+            "limit order"
+          ],
+          "stem": "limit order means: Seeks a prompt fill at the prices available.",
+          "answer": false,
+          "why": "A limit order bounds the price. A market order can take the available prices without a stated limit."
+        },
+        {
+          "id": "u5r-stop order-t",
+          "type": "truefalse",
+          "termId": "stop order",
+          "termIds": [
+            "stop order"
+          ],
+          "stem": "stop order means: Becomes a market order when triggered.",
+          "answer": true,
+          "why": "stop order: An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it."
+        },
+        {
+          "id": "u5r-stop-limit order-t",
+          "type": "truefalse",
+          "termId": "stop-limit order",
+          "termIds": [
+            "stop-limit order"
+          ],
+          "stem": "stop-limit order means: Becomes a market order when triggered.",
+          "answer": false,
+          "why": "A stop-limit order keeps a price boundary after it activates. A stop order then takes the market prices available."
+        },
+        {
+          "id": "u5r-match",
+          "type": "match",
+          "termIds": [
+            "bid",
+            "ask",
+            "market order",
+            "limit order",
+            "stop order",
+            "stop-limit order"
+          ],
+          "pairs": [
+            {
+              "id": "bid",
+              "left": "bid",
+              "right": "The highest quoted price on the buying side."
+            },
+            {
+              "id": "ask",
+              "left": "ask",
+              "right": "The lowest quoted price on the selling side."
+            },
+            {
+              "id": "market order",
+              "left": "market order",
+              "right": "Seeks a prompt fill at the prices available."
+            },
+            {
+              "id": "limit order",
+              "left": "limit order",
+              "right": "Sets a maximum buy price or a minimum sell price."
+            },
+            {
+              "id": "stop order",
+              "left": "stop order",
+              "right": "Becomes a market order when triggered."
+            },
+            {
+              "id": "stop-limit order",
+              "left": "stop-limit order",
+              "right": "Becomes a limit order when triggered."
+            }
+          ],
+          "why": "Match each term to what it means."
+        },
+        {
+          "id": "u5r-listen",
+          "type": "listen",
+          "termId": "bid",
+          "termIds": [
+            "bid"
+          ],
+          "stem": "Which term did you hear?",
+          "options": [
+            {
+              "text": "bid",
+              "art": "bid"
+            },
+            {
+              "text": "ask",
+              "art": "ask"
+            },
+            {
+              "text": "market order",
+              "art": "market order"
+            },
+            {
+              "text": "limit order",
+              "art": "limit order"
+            }
+          ],
+          "answer": 0,
+          "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        }
+      ]
     }
   ],
   "sources": [
@@ -3053,6 +4193,24 @@
       "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
       "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/sales-charge-or-load",
       "accessedAt": "2026-11-15",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "basics-quote",
+      "title": "Bid Price",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-price",
+      "accessedAt": "2026-12-02",
+      "kind": "primary",
+      "rightsBasis": "facts-only"
+    },
+    {
+      "id": "basics-order-types",
+      "title": "Understanding Order Types – Investor Bulletin",
+      "publisher": "SEC Office of Investor Education and Advocacy / Investor.gov",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14",
+      "accessedAt": "2026-12-02",
       "kind": "primary",
       "rightsBasis": "facts-only"
     }

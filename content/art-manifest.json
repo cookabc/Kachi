@@ -1,6 +1,36 @@
 {
   "_comment": "Generated art assets: concept id -> { file, bg }. Populated by scripts/generate-art.mjs. Concepts absent here resolve from the hand-drawn SVGs in src/art.tsx.",
   "concepts": {
+    "bid": {
+      "file": "/art/demand.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
+    "ask": {
+      "file": "/art/supply.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
+    "market order": {
+      "file": "/art/price.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
+    "limit order": {
+      "file": "/art/slippage.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
+    "stop order": {
+      "file": "/art/selloff.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
+    "stop-limit order": {
+      "file": "/art/strike-price.webp",
+      "bg": "transparent",
+      "pack": "investing-basics"
+    },
     "rally": {
       "file": "/art/rally.webp",
       "bg": "transparent",

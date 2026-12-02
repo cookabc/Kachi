@@ -1,10 +1,10 @@
-// Investment products and funds: an optional foundation before T1.
+// Investment products, funds, and stock orders before T1.
 // Explanations, examples and drills are original. The short corpus excerpts
 // establish terminology only; product mechanics are checked against Investor.gov.
 export const PACK = {
   packId: "investing-basics",
-  contentVersion: "2026.11.15-basics.1",
-  title: "投资品种与基金",
+  contentVersion: "2026.12.02-basics.2",
+  title: "投资品种与下单",
   citationMode: "explicit",
 };
 
@@ -13,6 +13,7 @@ export const UNITS = [
   { id: 2, title: "基金怎么交易、怎么管理", blurb: "交易形式与投资策略是两个维度。美国基金术语按常见美国用法讲解。", titleEn: "How funds trade and invest", blurbEn: "Trading structure and investment strategy are different dimensions. Fund terminology follows common US usage." },
   { id: 3, title: "基金里面装了什么", blurb: "看持仓，区分股票、债券和短期现金管理。", titleEn: "What does the fund hold?", blurbEn: "Equity, debt, and short-term cash management." },
   { id: 4, title: "看懂净值、价格和费用", blurb: "同一只基金，账面值、成交价和收费口径各不相同。", titleEn: "Value, price, and costs", blurbEn: "Separate what assets are worth, what you pay, and how fees are charged." },
+  { id: 5, title: "读懂美股报价与下单", blurb: "先辨认买卖报价，再看订单何时生效、按什么条件成交。", titleEn: "Read stock quotes and orders", blurbEn: "Read both sides of a US stock quote and tell when an order activates and what price it can fill at." },
 ];
 
 // Each meaning has one identity. Aliases are spellings of that meaning;
@@ -21,21 +22,22 @@ export const CONCEPTS = [
   {
     id: "stock", term: "stock", aliases: ["share", "shares", "stocks"], unit: 1, zh: "股票",
     caption: "买下一家公司的部分所有权。",
+    scenario: "只区分所有权和债权，不判断具体股份类别。哪一类证券代表对公司的所有权？",
     definition: "代表公司所有权的证券；持有人承担经营与价格风险，可能获得分红和资本利得。",
     example: "Buying this stock makes you a part-owner, not a lender to the company.",
     mixUp: "bond", mixUpType: "coexist",
     mixUpWhy: "stock 是所有权；bond 是债权。股东分红不保证，债券偿付也有违约风险。share 在这里是股票份额的常见说法，不另算一种产品。",
     learning: { workedExample: "教学假设：公司共有 1,000 股，你持有 10 股，就持有 1% 的股份。", application: "读产品说明时先判断拿到的是股东权益，还是还本付息的债权。", misconception: "买了股票不等于公司必须分红，也不保证将来能按买入价卖出。" },
-    en: { caption: "A slice of ownership in a business.", definition: "A security representing company ownership, with business and price risk and possible dividends or capital gains.", example: "Buying this stock makes you a part-owner, not a lender to the company.", mixUpWhy: "Stock means ownership; a bond is debt. Neither dividends nor repayment is risk-free. Share is a common ownership-unit expression, not another product here.", learning: { workedExample: "Hypothetical: owning 10 of a company's 1,000 shares gives you a 1% stake.", application: "Identify whether a product gives you ownership or a claim for repayment.", misconception: "Share ownership does not guarantee dividends or recovery of the purchase price." } },
+    en: { caption: "A slice of ownership in a business.", scenario: "Identify the broad security class, regardless of share class: it represents ownership in a company.", definition: "A security representing company ownership, with business and price risk and possible dividends or capital gains.", example: "Buying this stock makes you a part-owner, not a lender to the company.", mixUpWhy: "Stock means ownership; a bond is debt. Neither dividends nor repayment is risk-free. Share is a common ownership-unit expression, not another product here.", learning: { workedExample: "Hypothetical: owning 10 of a company's 1,000 shares gives you a 1% stake.", application: "Identify whether a product gives you ownership or a claim for repayment.", misconception: "Share ownership does not guarantee dividends or recovery of the purchase price." } },
   },
   {
     id: "bond", term: "bond", unit: 1, zh: "债券",
     caption: "把钱借给发行人，拿到约定偿付的凭证。",
-    definition: "发行人向投资者融资形成的债务证券，利息和本金按条款约定偿付，但存在违约与价格风险。",
+    definition: "由发行人按条款承担偿付义务的债务证券。债券可能违约，市场价格也可能下跌。",
     example: "The bond promises repayment at maturity rather than ownership of the issuer.",
     mixUp: "stock", mixUpType: "coexist", mixUpWhy: "bond 的持有人是债权人；stock 的持有人是股东。还本付息是合同义务，不是无风险保证。",
     learning: { workedExample: "教学假设：面值 1,000 元、年票息 3% 的债券，每年约定利息为 30 元；这是票息，不一定是买入收益率。", application: "核对发行人、偿付条款与信用风险，再区分债券价格和面值。", misconception: "债券有到期日，也可能违约；提前卖出的价格可能低于买入价。" },
-    en: { caption: "Lend to an issuer under agreed repayment terms.", definition: "A debt security with contractual payment terms, exposed to default and market-price risk.", example: "The bond promises repayment at maturity rather than ownership of the issuer.", mixUpWhy: "Bondholders lend; stockholders own. A payment obligation is not a risk-free guarantee.", learning: { workedExample: "Hypothetical: a 1,000-face-value bond with a 3% annual coupon promises 30 a year. That coupon is not necessarily your purchase yield.", application: "Read the issuer and repayment terms, and distinguish face value from the trading price.", misconception: "A maturity date does not prevent default or a loss on an earlier sale." } },
+    en: { caption: "Lend to an issuer under agreed repayment terms.", definition: "A debt security with contractual payments and default and price risk.", example: "The bond promises repayment at maturity rather than ownership of the issuer.", mixUpWhy: "Bondholders lend; stockholders own. A payment obligation is not a risk-free guarantee.", learning: { workedExample: "Hypothetical: a 1,000-face-value bond with a 3% annual coupon promises 30 a year. That coupon is not necessarily your purchase yield.", application: "Read the issuer and repayment terms, and distinguish face value from the trading price.", misconception: "A maturity date does not prevent default or a loss on an earlier sale." } },
   },
   {
     id: "common stock", term: "common stock", aliases: ["ordinary shares"], unit: 1, zh: "普通股",
@@ -159,9 +161,81 @@ export const CONCEPTS = [
     learning: { workedExample: "教学假设：投入总额 1,000 元，前端销售费按总额的 2% 收取，则费用 20 元，实际投入 980 元。", application: "确认收费基数、前端或后端安排，以及减免条件。其他地区的收费名称和规则可能不同。", misconception: "no-load 只说明没有这类销售收费，不代表基金运营费用为零。" },
     en: { caption: "A sales charge on buying or redeeming some fund shares.", definition: "A sales-related purchase or redemption charge used by some funds, distinct from operating expenses and other transaction charges; read the fee table.", example: "A front-end sales load reduced the amount of the payment that was invested.", mixUpWhy: "A load is tied to purchase or redemption; expense ratio covers ongoing operations. No load does not mean no costs.", learning: { workedExample: "Hypothetical: a 2% front-end load on a 1,000 payment takes 20, leaving 980 invested.", application: "Check the fee base, purchase or redemption timing, and waivers. Local terminology and rules can differ.", misconception: "No-load funds can still charge operating and other expenses." } },
   },
+  {
+    id: "bid", term: "bid", aliases: ["bid price"], unit: 5, zh: "买方报价",
+    caption: "报价栏里，买方目前报出的最高价格。",
+    definition: "在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。",
+    example: "The bid rose to $24.90 after a buyer offered to pay more.",
+    reviewScenario: "想立即卖出时，交易界面显示对手方最多愿意付 48.80 美元。",
+    scenario: "报价栏显示 24.90 和 25.10 美元。24.90 美元是买家目前愿意支付的最高价。",
+    mixUp: "ask", mixUpType: "opposite",
+    mixUpWhy: "bid 来自买方，ask 来自卖方。想立即卖出时，先看买方报价和挂单数量。",
+    learning: { workedExample: "教学假设中，买方最高报 24.90 美元，卖方最低报 25.10 美元。两边报价相差 0.20 美元。", application: "读报价时同时看价格和挂单数量。市价卖单如果吃完最优买价的挂单，剩余数量可能以更低价成交。", misconception: "挂在报价栏里的价格会变，成交回报里的价格才说明实际卖了多少钱。" },
+    en: { caption: "The highest quoted price on the buying side.", definition: "On a stock quote, the highest price a buyer is currently offering for a stated number of shares.", example: "The bid rose to $24.90 after a buyer offered to pay more.", reviewScenario: "For an immediate sale, the other side of the quote shows a buyer offering up to $48.80.", scenario: "The quote shows $24.90 and $25.10. Buyers are currently willing to pay up to $24.90.", mixUpWhy: "The bid comes from buyers and the ask comes from sellers. For an immediate sale, look at the bid and the size available there.", learning: { workedExample: "In a hypothetical quote, the highest buyer offers $24.90 and the lowest seller asks $25.10. The spread is $0.20.", application: "Read price and size together. If a market sell order exhausts the shares available at the best bid, the rest may fill at lower prices.", misconception: "Quotes can change. The execution report shows what the shares actually sold for." } },
+  },
+  {
+    id: "ask", term: "ask", aliases: ["ask price", "offer price"], unit: 5, zh: "卖方报价",
+    caption: "报价栏里，卖方目前报出的最低价格。",
+    definition: "在股票报价栏中，指卖方目前愿意出售一定数量股票的最低报价。",
+    example: "The ask rose to $25.15 after sellers withdrew their cheaper offers.",
+    reviewScenario: "最新成交价为 49.00 美元，目前最便宜的卖单报 49.20 美元。题目问当前最低卖价这一栏。",
+    scenario: "报价栏显示 24.90 和 25.10 美元。25.10 美元是卖家目前愿意接受的最低价。",
+    mixUp: "bid", mixUpType: "opposite",
+    mixUpWhy: "ask 来自卖方，bid 来自买方。想立即买入时，先看卖方报价和挂单数量。",
+    learning: { workedExample: "教学假设中，最优卖价 25.10 美元只有 100 股。买入 150 股时，其余 50 股可能要以更高价成交。", application: "把卖方报价和最近成交价分开读。最近一笔成交的价格可能已经低于当前最低卖价。", misconception: "买方下单时看到的最低卖价只对应当时可供成交的一定数量。" },
+    en: { caption: "The lowest quoted price on the selling side.", definition: "On a stock quote, the lowest price a seller is currently offering for a stated number of shares.", example: "The ask rose to $25.15 after sellers withdrew their cheaper offers.", reviewScenario: "The last trade was $49.00. The cheapest offer to sell a share now is $49.20. Identify the quote at $49.20.", scenario: "The quote shows $24.90 and $25.10. Sellers are currently willing to accept as little as $25.10.", mixUpWhy: "The ask comes from sellers and the bid comes from buyers. For an immediate purchase, look at the ask and the size available there.", learning: { workedExample: "Suppose only 100 shares are offered at the best ask of $25.10. A purchase of 150 shares may fill the remaining 50 at a higher price.", application: "Read the ask and last trade separately. The last trade can already be below the current best ask.", misconception: "The lowest displayed selling price applies to the size available there at that moment." } },
+  },
+  {
+    id: "market order", term: "market order", unit: 5, zh: "市价单",
+    caption: "按市场当时可成交的价格尽快买卖。",
+    definition: "按市场当前可获得的价格尽快买卖。成交价可能变化，一笔订单也可能分多笔成交。",
+    example: "The market order had no price cap and filled above the last traded price.",
+    reviewScenario: "交易回报显示一张卖单按当时的可得价格立即成交，提交时没有设最低卖价，也无须等待触发。",
+    scenario: "买单从提交时立即生效，没有触发条件，也没有最高买价。成交回报显示，100 股以 25.10 美元成交，另 50 股以 25.15 美元成交。",
+    mixUp: "limit order", mixUpType: "coexist",
+    mixUpWhy: "市价单优先尽快成交。限价单提供价格边界，等待符合价格条件的对手盘。",
+    learning: { workedExample: "教学假设中，150 股买单分成 100 股按 25.10 美元、50 股按 25.15 美元成交。按股数加权，平均成交价约为 25.12 美元。", application: "核对成交回报的成交股数和均价。报价在提交订单和成交之间可能已经变化。", misconception: "下单前看到的最近成交价只记录上一笔交易。" },
+    en: { caption: "Seeks a prompt fill at the prices available.", definition: "An instruction to buy or sell promptly at available prices. The execution price can change and a single order can fill at multiple prices.", example: "The market order had no price cap and filled above the last traded price.", reviewScenario: "A sell order fills at the available price as soon as it is submitted. It has no minimum sell price or trigger.", scenario: "A buy order is active on submission, with no trigger or maximum purchase price. The report shows 100 shares filled at $25.10 and 50 at $25.15.", mixUpWhy: "A market order prioritizes prompt execution. A limit order waits for a price within its boundary.", learning: { workedExample: "Suppose an order fills 100 shares at $25.10 and 50 at $25.15. The average fill is about $25.12, weighted by the number of shares.", application: "Check the filled quantity and average price on the execution report. Quotes may have moved between submission and execution.", misconception: "The last traded price only describes the previous trade." } },
+  },
+  {
+    id: "limit order", term: "limit order", unit: 5, zh: "限价单",
+    caption: "买入设最高价，卖出设最低价。",
+    definition: "只在指定价格或更有利的价格买卖。买入价不得高于限价，卖出价不得低于限价。订单可能只成交一部分，也可能一直未成交。",
+    example: "The limit order could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.",
+    reviewScenario: "一张卖单从提交起就接受每股 49.20 美元或更高的价格。后来部分股票以 49.25 美元成交。",
+    scenario: "买单最多接受每股 24.95 美元。当前卖家至少要 25.10 美元，所以订单仍未成交。",
+    mixUp: "market order", mixUpType: "coexist",
+    mixUpWhy: "限价单约束成交价格。市价单按当时可获得的价格成交，订单本身没有指定限价。",
+    learning: { workedExample: "教学假设中，买入限价为 24.95 美元。有对手盘时可以在 24.93 美元成交，25.00 美元则超出限价。", application: "读订单时先看买卖方向，再看限价和已成交股数。", misconception: "即使最新成交价触及限价，排队顺序和可成交数量也会影响自己的订单能否成交。" },
+    en: { caption: "Sets a maximum buy price or a minimum sell price.", definition: "An instruction to trade at a specified price or better. A buy can fill at or below the limit and a sell at or above it. The order can fill partially or remain unfilled.", example: "The limit order could buy immediately at $24.95 or better, with no trigger. It stayed open while sellers asked $25.10.", reviewScenario: "From submission, a sell order accepts $49.20 per share or higher. Some shares later fill at $49.25.", scenario: "A buy order will pay up to $24.95 per share. Sellers currently want at least $25.10, so it stays unfilled.", mixUpWhy: "A limit order bounds the price. A market order can take the available prices without a stated limit.", learning: { workedExample: "Suppose a buy has a $24.95 limit. It can fill at $24.93 if shares are available, but $25.00 exceeds the limit.", application: "Check the side of the order, its limit, and the number of shares actually filled.", misconception: "Even if the last trade touches the limit, queue priority and available size can affect whether your own order fills." } },
+  },
+  {
+    id: "stop order", term: "stop order", aliases: ["stop-loss order"], unit: 5, zh: "止损单",
+    caption: "到达触发价后，转为市价单。",
+    definition: "满足券商规定的触发条件后转为市价单。卖出止损单通常设在当前价格下方，买入止损单通常设在上方。",
+    example: "The sell stop order waited for the trigger and then sought a fill at any available price.",
+    reviewScenario: "一张买单在价格上涨至 50.00 美元时触发，随后接受当时可得的价格，最后以 50.30 美元成交。",
+    scenario: "一张卖单设有 24.00 美元的触发价。价格跳空下跌，订单触发后按当时可得价格执行，以 23.60 美元成交。",
+    mixUp: "stop-limit order", mixUpType: "coexist",
+    mixUpWhy: "两者都要先触发。止损单触发后转为市价单，止损限价单触发后转为限价单。",
+    learning: { workedExample: "教学假设中，卖单触发价是 24.00 美元。价格跳空后按 23.60 美元成交，每股比触发价低 0.40 美元。", application: "查看券商使用成交价还是报价作为触发依据，再从成交回报核对实际价格。", misconception: "触发价决定订单何时生效。跳空或流动性不足时，成交价可能明显偏离触发价。" },
+    en: { caption: "Becomes a market order when triggered.", definition: "An instruction that becomes a market order when the broker's trigger condition is met. A sell stop is usually set below the current price and a buy stop above it.", example: "The sell stop order waited for the trigger and then sought a fill at any available price.", reviewScenario: "A buy order activates when the price rises to $50.00, takes the available price, and fills at $50.30.", scenario: "A sell order has a $24.00 trigger. The stock gaps down. The triggered order takes the available price and fills at $23.60.", mixUpWhy: "Both orders wait for a trigger. A stop order then becomes a market order and a stop-limit order becomes a limit order.", learning: { workedExample: "Suppose a sell order triggers at $24.00 and fills at $23.60 after a gap. The fill is $0.40 per share below the trigger.", application: "Check whether your broker triggers on trades or quotes, then read the execution report for the actual price.", misconception: "The trigger controls when the order activates. Gaps or thin liquidity can put the execution price far from that level." } },
+  },
+  {
+    id: "stop-limit order", term: "stop-limit order", aliases: ["stop limit order"], unit: 5, zh: "止损限价单",
+    caption: "到达触发价后，转为限价单。",
+    definition: "满足券商规定的触发条件后转为限价单。限价限定可接受的成交价格，订单触发后仍可能未成交。",
+    example: "The sell stop-limit order activated but stayed open because bids were below its minimum sell price.",
+    reviewScenario: "一张买单在价格上涨至 50.00 美元时触发，但最高接受 50.10 美元。最低卖价升至 50.30 美元时，订单仍未成交。",
+    scenario: "一张卖单设有 24.00 美元的触发价和 23.90 美元的最低卖价。触发后，买方最高只报 23.60 美元，订单仍未成交。",
+    mixUp: "stop order", mixUpType: "coexist",
+    mixUpWhy: "止损限价单触发后仍有价格边界。普通止损单触发后按市场当时可获得的价格执行。",
+    learning: { workedExample: "教学假设中，卖单以 24.00 美元为触发价、23.90 美元为限价。触发后如最高买价只有 23.60 美元，订单会继续等待。", application: "在订单详情中分别找出触发价和限价，再看状态是已触发、部分成交还是已全部成交。", misconception: "「已触发」表示限价单已生效，能否成交还取决于报价和可成交数量。" },
+    en: { caption: "Becomes a limit order when triggered.", definition: "An instruction that becomes a limit order when the broker's trigger condition is met. The limit bounds the fill price, and the activated order may remain unfilled.", example: "The sell stop-limit order activated but stayed open because bids were below its minimum sell price.", reviewScenario: "A buy order activates when the price rises to $50.00 and can pay at most $50.10. It stays open when the cheapest shares cost $50.30.", scenario: "A sell order has a $24.00 trigger and a minimum sale price of $23.90. After it activates, the best buyer offers $23.60 and nothing fills.", mixUpWhy: "A stop-limit order keeps a price boundary after it activates. A stop order then takes the market prices available.", learning: { workedExample: "Suppose a sell order triggers at $24.00 with a $23.90 limit. Once activated, it keeps waiting if buyers offer only $23.60.", application: "Locate the trigger and the limit separately, then check whether the order is triggered, partially filled, or completely filled.", misconception: "Triggered means the limit order is active. Quotes and available size still determine whether it can fill." } },
+  },
 ];
 
-const BASE = "https://www.investor.gov/introduction-investing/investing-basics/";
+const INVESTOR_GOV = "https://www.investor.gov/introduction-investing/";
 export const SOURCES = [
   ["stocks", "Stocks - FAQs", "investment-products/stocks"],
   ["bonds", "Bonds - FAQs", "investment-products/bonds-or-fixed-income-products/bonds"],
@@ -174,9 +248,11 @@ export const SOURCES = [
   ["nav", "Net Asset Value", "glossary/net-asset-value"],
   ["expense", "Expense Ratio", "glossary/expense-ratio"],
   ["load", "Sales Charge or Sales Load", "glossary/sales-charge-or-load"],
-].map(([key, title, route]) => ({
+  ["quote", "Bid Price", "glossary/bid-price", "2026-12-02"],
+  ["order-types", "Understanding Order Types – Investor Bulletin", "general-resources/news-alerts/alerts-bulletins/investor-bulletins-14", "2026-12-02"],
+].map(([key, title, route, accessedAt = "2026-11-15"]) => ({
   id: `basics-${key}`, title, publisher: "SEC Office of Investor Education and Advocacy / Investor.gov",
-  url: `${BASE}${route}`, accessedAt: "2026-11-15", kind: "primary", rightsBasis: "facts-only",
+  url: `${INVESTOR_GOV}${route.startsWith("general-resources/") ? "" : "investing-basics/"}${route}`, accessedAt, kind: "primary", rightsBasis: "facts-only",
   file: `investing-basics/${key}.txt`,
 }));
 
@@ -194,4 +270,6 @@ export const CITES = {
   "basics-nav": ["nav"],
   "basics-expense": ["expense ratio"],
   "basics-load": ["sales load"],
+  "basics-quote": ["bid", "ask"],
+  "basics-order-types": ["market order", "limit order", "stop order", "stop-limit order"],
 };
