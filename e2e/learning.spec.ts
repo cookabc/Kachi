@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import packRegistry from "../content/packs/index.json" with { type: "json" };
 
 test("progress figures and captions remain readable on every colored tile", async ({ page }) => {
   await page.goto("/");
@@ -267,6 +268,125 @@ test("foundation editions and new recorded pronunciation are available offline",
   await page.getByRole("button", { name: "学习", exact: true }).click();
   await expect(page.locator(".level-btn")).toContainText("投资品种与下单");
   await context.setOffline(false);
+});
+
+test("all published courses open in both languages with the network disabled", async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await page.goto("/");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+
+  for (const lang of ["en-US", "zh-CN"] as const) {
+    if (lang === "zh-CN") {
+      await page.getByRole("button", { name: "Me", exact: true }).click();
+      await page.getByRole("button", { name: "中文", exact: true }).click();
+      await page.getByRole("button", { name: "学习", exact: true }).click();
+    }
+    for (const pack of packRegistry.packs.filter((pack) => pack.status !== "planned")) {
+      const title = lang === "zh-CN" ? pack.title : pack.titleEn;
+      await page.locator(".level-btn").click();
+      await page.locator(".level-item").getByText(title, { exact: true }).click();
+      await expect(page.locator(".level-btn")).toContainText(title);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator(".today-title")).toBeVisible();
+    }
+  }
+  const restoredTitle = await page.locator(".level-btn b").textContent();
+  await page.reload();
+  await expect(page.locator(".level-btn b")).toHaveText(restoredTitle!);
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+});
+
+test("progress can be saved after a temporary write failure and restored from a backup", async ({
+  page,
+  browser,
+}) => {
+  await page.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      if (this.name === "snapshots" && sessionStorage.getItem("fail-progress-write")) {
+        throw new DOMException("Simulated storage quota", "QuotaExceededError");
+      }
+      return put.call(this, value, key);
+    };
+  });
+  await page.goto("/");
+  await expect(page.locator(".today")).toBeVisible();
+  await page.evaluate(() => sessionStorage.setItem("fail-progress-write", "1"));
+  await page.locator(".today .btn").click();
+  await page.getByRole("button", { name: "Got it!", exact: true }).click();
+  await page.getByRole("button", { name: "Quit lesson", exact: true }).click();
+  await expect(page.locator(".tab-badge")).toBeVisible();
+  const retry = page.getByRole("button", { name: "Retry saving", exact: true });
+  await expect(retry).toBeVisible();
+  await retry.click();
+  await expect(retry).toBeVisible();
+  await page.evaluate(() => sessionStorage.removeItem("fail-progress-write"));
+  await retry.click();
+  await expect(retry).toHaveCount(0);
+  await page.reload();
+  const savedCount = await page.locator(".tab-badge").textContent();
+  await page.getByRole("button", { name: "Me", exact: true }).click();
+  const downloadEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const backup = await downloadEvent;
+
+  const restoredContext = await browser.newContext();
+  try {
+    const restored = await restoredContext.newPage();
+    await restored.goto(page.url());
+    await expect(restored.locator(".tab-badge")).toHaveCount(0);
+    await restored.getByRole("button", { name: "Me", exact: true }).click();
+    const imported = restored.waitForEvent("dialog");
+    const upload = restored.locator(".file-btn input").setInputFiles((await backup.path())!);
+    const dialog = await imported;
+    expect(dialog.message()).toBe("Learning data imported.");
+    await dialog.accept();
+    await upload;
+    await restored.reload();
+    await expect(restored.locator(".tab-badge")).toHaveText(savedCount!);
+    await restored.getByRole("button", { name: /^Pairs/ }).click();
+    await expect(restored.getByRole("button", { name: "rally / selloff", exact: true })).toBeVisible();
+  } finally {
+    await restoredContext.close();
+  }
+});
+
+test("album search matches both languages and aliases without revealing locked pairs", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/");
+  await page.locator(".level-btn").click();
+  await page.locator(".level-item").filter({ hasText: "Investment products and orders" }).click();
+  await page.locator(".today .btn").click();
+  await page.getByRole("button", { name: "Got it!" }).click();
+  await page.locator(".icon-btn").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Quit lesson" }).click();
+  await page.getByRole("button", { name: /^Pairs/ }).click();
+
+  const input = page.getByRole("searchbox", { name: "Search unlocked pairs" });
+  const stock = page.getByRole("button", { name: "stock / bond", exact: true });
+  await input.fill("shares");
+  await expect(stock).toBeVisible();
+  await input.fill("股票");
+  await expect(stock).toBeVisible();
+  await expect(page.locator(".pcard.locked")).toHaveCount(0);
+
+  await page
+    .getByRole("group", { name: "Filter by mix-up type" })
+    .getByRole("button", { name: "Opposites", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("No matching pairs");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await input.fill("limit order");
+  await expect(page.getByRole("status")).toContainText("No matching pairs");
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
+  await expect(page.locator(".pcard.locked").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
 test("pair cards trap keyboard focus, download PNG and return to their opener", async ({ page }) => {

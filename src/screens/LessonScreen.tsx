@@ -111,26 +111,28 @@ export function LessonScreen(props: LessonScreenProps) {
   const { phase, presented, t } = props;
   const pct = props.total ? Math.min(100, (props.answered / props.total) * 100) : 0;
   const footRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   // Teach 卡没有可丢的进度，直接退；进了题目才需要确认。
   const [confirming, setConfirming] = useState(false);
 
-  // Move focus to the primary control whenever the step changes, so keyboard
-  // and screen-reader users land on what to do next. The step key is the
-  // trigger; the effect body only reads the ref.
-  const stepKey = `${phase}:${props.teachIndex}:${presented?.id ?? ""}`;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: stepKey is the intended trigger
+  // biome-ignore lint/correctness/useExhaustiveDependencies: focus follows each teaching card and question.
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      footRef.current
-        ?.querySelector<HTMLButtonElement>("button:not([disabled])")
-        ?.focus({ preventScroll: true });
+      if (phase === "feedback") {
+        feedbackRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
+      const target = phase === "question" ? bodyRef.current : footRef.current?.querySelector("button");
+      target?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(id);
-  }, [stepKey]);
+  }, [phase, props.teachIndex, presented?.id]);
 
   return (
-    <main className="lesson" aria-label={props.title}>
-      <div className="lesson-top">
+    <main className="lesson" aria-labelledby="lesson-title">
+      <header className="lesson-top">
         <button
           type="button"
           className="icon-btn"
@@ -142,22 +144,28 @@ export function LessonScreen(props: LessonScreenProps) {
         >
           <Icon name="close" />
         </button>
-        <div
-          className="lesson-bar"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={props.total}
-          aria-valuenow={props.answered}
-          aria-label={t.lesson.progressAria(props.answered, props.total)}
-        >
-          <i style={{ width: `${pct}%` }} />
+        <div className="lesson-context">
+          <div className="lesson-context-line">
+            <h1 id="lesson-title">{props.title}</h1>
+            <span aria-hidden="true">{t.lesson.progressAria(props.answered, props.total)}</span>
+          </div>
+          <div
+            className="lesson-bar"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={props.total}
+            aria-valuenow={props.answered}
+            aria-label={t.lesson.progressAria(props.answered, props.total)}
+          >
+            <i style={{ width: `${pct}%` }} />
+          </div>
         </div>
         <span className={`combo${props.combo >= 3 ? " on" : ""}`} key={props.combo} aria-live="polite">
           {props.combo >= 3 ? t.lesson.combo(props.combo) : ""}
         </span>
-      </div>
+      </header>
 
-      <div className="lesson-body">
+      <div className="lesson-body" ref={bodyRef} tabIndex={phase === "question" ? -1 : undefined}>
         {phase === "teach" ? (
           props.teachMode === "recap" ? (
             <Recap terms={props.teachTerms} course={props.course} t={t} />
@@ -219,6 +227,7 @@ export function LessonScreen(props: LessonScreenProps) {
 
       {phase === "feedback" && presented && (
         <Feedback
+          focusRef={feedbackRef}
           presented={presented}
           course={props.course}
           correct={props.lastCorrect}
@@ -683,12 +692,14 @@ function Question(props: QuestionProps) {
 /* ───────────────────────── feedback ───────────────────────── */
 
 function Feedback({
+  focusRef,
   presented,
   course,
   correct,
   t,
   onContinue,
 }: {
+  focusRef: React.Ref<HTMLDivElement>;
   presented: PresentedExercise;
   course: Course;
   correct: boolean;
@@ -715,11 +726,16 @@ function Feedback({
   const why =
     presented.type === "match" ? (correct ? "" : presented.why) : presented.why || concept?.mixUpWhy;
   return (
-    <div className={`feedback ${correct ? "ok" : "no"}`} role="status" aria-live="assertive">
+    <section
+      className={`feedback ${correct ? "ok" : "no"}`}
+      ref={focusRef}
+      tabIndex={-1}
+      aria-labelledby="feedback-result"
+    >
       <div className="feedback-row">
         <Mascot mood={correct ? "cheer" : "oops"} size={72} />
         <div>
-          <h3>{title}</h3>
+          <h3 id="feedback-result">{title}</h3>
           {!correct && answer && presented.type !== "match" && (
             <p className="feedback-answer">
               {t.feedback.answer} <b>{answer}</b>
@@ -735,6 +751,6 @@ function Feedback({
       >
         {correct ? t.feedback.continue : t.feedback.again}
       </button>
-    </div>
+    </section>
   );
 }

@@ -73,6 +73,11 @@ export interface UiText {
     all: string;
     hidden: string;
     lockedHint: string;
+    search: string;
+    clearSearch: string;
+    filterByType: string;
+    searchResults: (count: number) => string;
+    noResults: string;
     count: (met: number, total: number) => string;
     strength: [string, string, string, string];
     share: string;
@@ -180,6 +185,8 @@ export interface UiText {
   panelLoadFailed: string;
   reloadPage: string;
   storageUnavailable: string;
+  storageSaveFailed: string;
+  retrySave: string;
   doc: { title: string; description: string };
 }
 
@@ -223,7 +230,12 @@ export const UI: Record<Lang, UiText> = {
       copy: "每个词都有一个容易搞混的「双胞胎」。学过的会在这里点亮。",
       all: "全部",
       hidden: "?",
-      lockedHint: "学到这一课就会解锁这组词对。",
+      lockedHint: "在对应课节认识词对后即可解锁。",
+      search: "搜索已解锁的词对",
+      clearSearch: "清空搜索",
+      filterByType: "按混淆类型筛选",
+      searchResults: (count) => `找到 ${count} 组词对`,
+      noResults: "没有匹配的词对。可以更换关键词或筛选类型。",
       count: (met, total) => `${met}/${total}`,
       strength: ["新认识", "有点熟", "很熟了", "牢牢记住"],
       share: "做成卡片",
@@ -349,6 +361,8 @@ export const UI: Record<Lang, UiText> = {
     panelLoadFailed: "暂时打不开这个页面。联网后刷新，进度不会丢。",
     reloadPage: "刷新页面",
     storageUnavailable: "这台设备暂时读不到学习记录，这次的进度可能存不下来。",
+    storageSaveFailed: "学习进度暂未保存。请重试，或在「我的」导出进度。",
+    retrySave: "重试保存",
     doc: {
       title: "Kachi — 分清财经英语里的双胞胎词",
       description: "一次学一对容易搞混的财经英语词。每天五分钟，离线可用，无需账号。",
@@ -394,6 +408,11 @@ export const UI: Record<Lang, UiText> = {
       all: "All",
       hidden: "?",
       lockedHint: "Reach the lesson with this pair to unlock it.",
+      search: "Search unlocked pairs",
+      clearSearch: "Clear search",
+      filterByType: "Filter by mix-up type",
+      searchResults: (count) => (count === 1 ? "1 matching pair" : `${count} matching pairs`),
+      noResults: "No matching pairs. Try another term or filter.",
       count: (met, total) => `${met}/${total}`,
       strength: ["Just met", "Getting there", "Solid", "Locked in"],
       share: "Make a card",
@@ -523,6 +542,8 @@ export const UI: Record<Lang, UiText> = {
     panelLoadFailed: "This view couldn’t load. Reload online — your progress is safe.",
     reloadPage: "Reload page",
     storageUnavailable: "Can’t read saved progress on this device. This session may not be saved.",
+    storageSaveFailed: "Your progress hasn’t been saved. Try again or export your progress from Me.",
+    retrySave: "Retry saving",
     doc: {
       title: "Kachi — Tell finance English twins apart",
       description:

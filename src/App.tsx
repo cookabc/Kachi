@@ -1,5 +1,4 @@
 import { type ChangeEvent, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { prefersGeneratedArt, TermArt } from "./art";
 import { Nav, type Tab } from "./chrome";
 import { LazyPanel } from "./components/LazyPanel";
 import {
@@ -85,7 +84,9 @@ function App() {
   const [loadingPack, setLoadingPack] = useState<string | null>(null);
   const [levelsOpen, setLevelsOpen] = useState(false);
   const [shareCards, setShareCards] = useState<PairCardInput[] | null>(null);
-  const [storageFailed, setStorageFailed] = useState(false);
+  const [storageIssue, setStorageIssue] = useState<"read" | "write" | null>(null);
+  const [saveAttempt, retrySave] = useState(0);
+  const progressReadFailed = storageIssue === "read";
   const [motion, setMotionState] = useState<number>(() => effectiveLevel(loadMotionLevel()));
   const questionShownAt = useRef(0);
 
@@ -122,7 +123,7 @@ function App() {
     void Promise.all([learner, pack]).then(([learnerResult, packResult]) => {
       if (!alive) return;
       setFlowState((current) => ({ ...current, learner: learnerResult.loaded }));
-      setStorageFailed(learnerResult.failed);
+      setStorageIssue(learnerResult.failed ? "read" : null);
       setCourse(packResult.loadedCourse);
       setPackIdState(packResult.packId);
       if (packResult.lang !== initialLang) {
@@ -140,17 +141,23 @@ function App() {
     };
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retry saves the current snapshot again.
   useEffect(() => {
-    if (!ready || storageFailed) return;
+    if (!ready || progressReadFailed) return;
     let active = true;
-    void saveLearnerState(state).catch((error: unknown) => {
-      console.error("Failed to save learning progress", error);
-      if (active) setStorageFailed(true);
-    });
+    void saveLearnerState(state).then(
+      () => {
+        if (active) setStorageIssue(null);
+      },
+      (error: unknown) => {
+        console.error("Failed to save learning progress", error);
+        if (active) setStorageIssue("write");
+      },
+    );
     return () => {
       active = false;
     };
-  }, [state, ready, storageFailed]);
+  }, [state, ready, progressReadFailed, saveAttempt]);
 
   useEffect(() => {
     applyMotion(motion);
@@ -363,6 +370,7 @@ function App() {
     if (!file) return;
     try {
       setState(await importLearnerData(file));
+      setStorageIssue(null);
       alert(t.me.imported);
     } catch (error) {
       const incompatible = error instanceof Error && error.message === INCOMPATIBLE_LEARNER_FILE;
@@ -445,20 +453,9 @@ function App() {
     );
   }
 
-  const stagePairs = coursePairs(course).slice(0, 6);
   return (
-    <div className="app">
-      <div className="stage" aria-hidden="true">
-        {stagePairs.map((pair) => (
-          <span className="sticker" key={pair.id}>
-            <TermArt id={pair.a} size="lg" preferGenerated={prefersGeneratedArt(course)} />
-            {conceptOf(course, pair.a)?.term}
-            <i>/</i>
-            {conceptOf(course, pair.b)?.term}
-          </span>
-        ))}
-      </div>
-      <div className="app-col">
+    <div className={tab === "me" ? "app" : "app app-wide"}>
+      <main className="app-col">
         {updateReady && (
           <button type="button" className="banner" onClick={activateUpdate}>
             {t.updateBanner}
@@ -478,10 +475,15 @@ function App() {
             </button>
           </div>
         )}
-        {storageFailed && (
-          <p className="banner alert" role="alert">
-            {t.storageUnavailable}
-          </p>
+        {storageIssue && (
+          <div className="banner alert" role="alert">
+            <p>{progressReadFailed ? t.storageUnavailable : t.storageSaveFailed}</p>
+            {storageIssue === "write" && (
+              <button type="button" className="btn btn-white btn-sm" onClick={() => retrySave((n) => n + 1)}>
+                {t.retrySave}
+              </button>
+            )}
+          </div>
         )}
 
         {tab === "learn" && (
@@ -541,7 +543,7 @@ function App() {
           </LazyPanel>
         )}
         {shareLayer}
-      </div>
+      </main>
       <Nav
         tab={tab}
         t={t}

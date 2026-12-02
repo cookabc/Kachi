@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { prefersGeneratedArt, TermArt } from "../art";
 import { speak } from "../audio";
 import { Icon, PairGlyph, TopBar } from "../chrome";
@@ -36,8 +36,24 @@ export function PairsScreen({
   const pairs = coursePairs(course);
   const [filter, setFilter] = useState<MixUpType | "all">("all");
   const [open, setOpen] = useState<Pair | null>(null);
-  const [toast, setToast] = useState(false);
+  const [search, setSearch] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const query = search.normalize("NFKC").trim().toLowerCase();
   const met = pairs.filter((pair) => isPairMet(state, pair)).length;
+  const visiblePairs = pairs.filter((pair) => {
+    if (filter !== "all" && pair.type !== filter) return false;
+    if (!query) return true;
+    if (!isPairMet(state, pair)) return false;
+    return [pair.a, pair.b].some((id) => {
+      const concept = conceptOf(course, id);
+      return (
+        concept &&
+        [concept.term, zhTermFor(concept), ...(concept.aliases ?? [])].some((term) =>
+          term?.normalize("NFKC").toLowerCase().includes(query),
+        )
+      );
+    });
+  });
   const dueIds = new Set(duePairs(state, course, new Date()).map((pair) => pair.id));
   const types = (Object.keys(t.mixTypes) as MixUpType[]).filter((type) =>
     pairs.some((pair) => pair.type === type),
@@ -53,6 +69,7 @@ export function PairsScreen({
       </TopBar>
       <h1 className="page-title display">{t.pairs.title}</h1>
       <p className="page-copy">{t.pairs.copy}</p>
+      {met < pairs.length && <p className="pair-unlock-note">{t.pairs.lockedHint}</p>}
       <div
         className="meter"
         role="progressbar"
@@ -63,7 +80,31 @@ export function PairsScreen({
       >
         {met > 0 && <i style={{ width: `${(met / Math.max(pairs.length, 1)) * 100}%` }} />}
       </div>
-      <fieldset className="filters" aria-label={t.pairs.all}>
+      {met > 0 && (
+        <search className="pair-search">
+          <input
+            ref={searchInput}
+            type="search"
+            aria-label={t.pairs.search}
+            placeholder={t.pairs.search}
+            value={search}
+            onChange={(event) => setSearch(event.currentTarget.value)}
+          />
+          {search && (
+            <button
+              type="button"
+              className="btn btn-white"
+              onClick={() => {
+                setSearch("");
+                searchInput.current?.focus();
+              }}
+            >
+              {t.pairs.clearSearch}
+            </button>
+          )}
+        </search>
+      )}
+      <fieldset className="filters" aria-label={t.pairs.filterByType}>
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
           {t.pairs.all}
         </button>
@@ -74,18 +115,23 @@ export function PairsScreen({
           </button>
         ))}
       </fieldset>
+      {met > 0 && (
+        <p className="pair-search-status" role="status">
+          {query && (visiblePairs.length ? t.pairs.searchResults(visiblePairs.length) : t.pairs.noResults)}
+        </p>
+      )}
       {course.units.map((unit) => {
-        const list = pairs.filter(
-          (pair) => pair.unit === unit.id && (filter === "all" || pair.type === filter),
-        );
+        const list = visiblePairs.filter((pair) => pair.unit === unit.id);
         if (!list.length) return null;
         return (
           <section className="album-unit" key={unit.id}>
             <h2 className="display">
               {unit.title}
-              <small>
-                {list.filter((pair) => isPairMet(state, pair)).length}/{list.length}
-              </small>
+              {!query && (
+                <small>
+                  {list.filter((pair) => isPairMet(state, pair)).length}/{list.length}
+                </small>
+              )}
             </h2>
             <div className="album-grid">
               {list.map((pair) => {
@@ -94,19 +140,18 @@ export function PairsScreen({
                 const b = conceptOf(course, pair.b);
                 if (!a || !b) return null;
                 const strength = pairStrength(state.mastery[pair.id]);
+                const Card = isMet ? "button" : "div";
                 return (
-                  <button
-                    type="button"
+                  <Card
                     key={pair.id}
                     className={`pcard${isMet ? "" : " locked"}`}
-                    aria-label={isMet ? `${a.term} / ${b.term}` : t.pairs.lockedHint}
-                    onClick={() => {
-                      if (isMet) setOpen(pair);
-                      else {
-                        setToast(true);
-                        setTimeout(() => setToast(false), 2000);
-                      }
-                    }}
+                    {...(isMet
+                      ? {
+                          type: "button",
+                          "aria-label": `${a.term} / ${b.term}`,
+                          onClick: () => setOpen(pair),
+                        }
+                      : {})}
                   >
                     <span className="pcard-pics" aria-hidden="true">
                       <TermArt id={a.id} size="lg" preferGenerated={generated} />
@@ -126,18 +171,13 @@ export function PairsScreen({
                         ))}
                       </span>
                     )}
-                  </button>
+                  </Card>
                 );
               })}
             </div>
           </section>
         );
       })}
-      {toast && (
-        <p className="toast" role="status">
-          {t.pairs.lockedHint}
-        </p>
-      )}
       {open && (
         <Sheet
           label={`${conceptOf(course, open.a)?.term} / ${conceptOf(course, open.b)?.term}`}

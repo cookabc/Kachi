@@ -179,7 +179,7 @@ describe("startup failures", () => {
     expect(document.querySelector("[role='alert']")?.textContent).toContain("read saved progress");
   });
 
-  it("shows the storage alert and logs when a save fails", async () => {
+  it("retries a failed snapshot write without reloading the app", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
     // The boot transaction writes the fresh profile. The next snapshot write
     // is the save effect, and that one fails.
@@ -196,8 +196,16 @@ describe("startup failures", () => {
         await new Promise((resolve) => setTimeout(resolve, 10));
       });
     }
-    expect(document.querySelector("[role='alert']")?.textContent).toContain("read saved progress");
+    expect(document.querySelector("[role='alert']")?.textContent).toContain("progress hasn’t been saved");
     expect(errorSpy).toHaveBeenCalledWith("Failed to save learning progress", expect.any(Error));
+    failSnapshotPutsAfter = Number.POSITIVE_INFINITY;
+    const retry = document.querySelector<HTMLButtonElement>("[role='alert'] button");
+    expect(retry?.textContent).toBe("Retry saving");
+    await act(async () => retry!.click());
+    await vi.waitFor(async () => {
+      await act(async () => {});
+      expect(document.querySelector("[role='alert']")).toBeNull();
+    });
     errorSpy.mockRestore();
   });
 
