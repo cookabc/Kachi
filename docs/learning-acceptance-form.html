@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kachi 阅读与计算测验</title>
+<style>
+  * { box-sizing: border-box; }
+  body { max-width: 50rem; margin: 0 auto; padding: 1.25rem; font: 1rem/1.55 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+  h1, h2 { line-height: 1.2; }
+  h2 { margin-top: 0; }
+  section, fieldset { margin: 1.25rem 0; padding: 1rem; border: 1px solid GrayText; border-radius: .6rem; min-width: 0; }
+  label { display: block; margin: 0 0 .8rem; }
+  .question > span { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input, textarea { font: inherit; }
+  input:not([type="checkbox"]), textarea { display: block; width: 100%; margin-top: .25rem; padding: .5rem; }
+  textarea { resize: vertical; }
+  input[type="checkbox"] { margin-inline-end: .5rem; }
+  button { font: inherit; font-weight: 650; min-height: 2.75rem; padding: .5rem 1rem; cursor: pointer; }
+  #status { min-height: 1.55rem; }
+  @media print { footer { display: none; } label { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Kachi 阅读与计算测验</h1>
+<p>学完指定课程后再打开题面。用中文或英文独立作答。可以使用计算器。新闻题只读标题，长材料题可打开题目提供的原文。保留计算过程和单位。</p>
+<form>
+<fieldset>
+<legend>匿名学习记录</legend>
+<label>受试编号<input name="participant" value="P01" autocomplete="off" maxlength="20"></label>
+<label>测试日期<input name="date" type="date"></label>
+<label>英语阅读水平与投资学习经历<textarea name="background" rows="2" placeholder="例如：能读日常英文短文；没有系统学过投资"></textarea></label>
+<label>完成的课节及是否使用提示<textarea name="course" rows="2" placeholder="列出已完成的课节，注明是否用过提示"></textarea></label>
+<label>作答用时（分钟）<input name="minutes" type="number" min="1" max="999" inputmode="numeric"></label>
+</fieldset>
+<section aria-labelledby="part-A"><h2 id="part-A">A. 财经标题</h2><p>每题用一句话概括，写清主体、方向及主要比较或条件。</p><label class="question" for="A1"><span>A1. US stocks rise after the Fed cuts rates and hopes build for more</span><textarea id="A1" name="A1" rows="2"></textarea></label><label class="question" for="A2"><span>A2. Stocks gain, US yields drop as markets weigh likely Fed rate cut</span><textarea id="A2" name="A2" rows="2"></textarea></label><label class="question" for="A3"><span>A3. Wall Street ends lower as yields climb; crypto stocks drop</span><textarea id="A3" name="A3" rows="2"></textarea></label><label class="question" for="A4"><span>A4. Wall Street pulls near its all-time high</span><textarea id="A4" name="A4" rows="2"></textarea></label><label class="question" for="A5"><span>A5. Wall Street ends lower; fears of AI bubble and inflation send investors away</span><textarea id="A5" name="A5" rows="2"></textarea></label><label class="question" for="A6"><span>A6. Wall Street ends higher as Federal Reserve rate cut bets gather momentum</span><textarea id="A6" name="A6" rows="2"></textarea></label><label class="question" for="A7"><span>A7. Stocks edge up on Amazon boost, dollar rises after Fed comments</span><textarea id="A7" name="A7" rows="2"></textarea></label><label class="question" for="A8"><span>A8. S&amp;P 500 ends down for a 4th day as valuation worries weigh, Home Depot drops</span><textarea id="A8" name="A8" rows="2"></textarea></label><label class="question" for="A9"><span>A9. Stocks falls on megacap drag, yen stumbles after BOJ announcement</span><textarea id="A9" name="A9" rows="2"></textarea></label><label class="question" for="A10"><span>A10. S&amp;P 500, Dow close at record highs as Oracle sparks rush out of AI trade into broader market</span><textarea id="A10" name="A10" rows="2"></textarea></label><label class="question" for="A11"><span>A11. S&amp;P 500 closes lower Monday as investors sell tech names into year-end: Live updates</span><textarea id="A11" name="A11" rows="2"></textarea></label><label class="question" for="A12"><span>A12. Walmart bumps up outlook ahead of holidays, plans listing switch to Nasdaq</span><textarea id="A12" name="A12" rows="2"></textarea></label><label class="question" for="A13"><span>A13. Tractor maker Deere flags higher 2026 tariff hit, weak profit</span><textarea id="A13" name="A13" rows="2"></textarea></label><label class="question" for="A14"><span>A14. ADM cuts 2025 profit outlook on biofuel and trade uncertainty, shares sink</span><textarea id="A14" name="A14" rows="2"></textarea></label><label class="question" for="A15"><span>A15. AstraZeneca holds forecasts as cancer, heart drugs lift earnings</span><textarea id="A15" name="A15" rows="2"></textarea></label><label class="question" for="A16"><span>A16. Nvidia Q3 earnings beat estimates, boost tech stocks - as it happened</span><textarea id="A16" name="A16" rows="2"></textarea></label><label class="question" for="A17"><span>A17. Telefonica books lower than expected third quarter net profit</span><textarea id="A17" name="A17" rows="2"></textarea></label><label class="question" for="A18"><span>A18. Novo Nordisk trims outlook as obesity drug maker loses ground to Eli Lilly</span><textarea id="A18" name="A18" rows="2"></textarea></label><label class="question" for="A19"><span>A19. Stocks climb after upbeat earnings, economic data; Treasury yields jump</span><textarea id="A19" name="A19" rows="2"></textarea></label><label class="question" for="A20"><span>A20. US manufacturing slows in November as high prices curb demand</span><textarea id="A20" name="A20" rows="2"></textarea></label></section>
+<section aria-labelledby="part-B"><h2 id="part-B">B. 投资净回报</h2>期初投入 1,000，期末扣费前价值为 1,080。期末扣费 30，物价同期上涨 4%。忽略税费。分别计算名义净回报率和实际净回报率。<p>分别列出公式和结果。</p><label class="question" for="B1"><span>B1. 名义净回报率</span><textarea id="B1" name="B1" rows="2"></textarea></label><label class="question" for="B2"><span>B2. 实际净回报率</span><textarea id="B2" name="B2" rows="2"></textarea></label></section>
+<section aria-labelledby="part-C"><h2 id="part-C">C. 财报</h2><p><a href="https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf" target="_blank" rel="noopener noreferrer">Apple 合并财务报表</a></p><label class="question" for="C1"><span>C1. 找出 Apple 2025 财年最后一季和上年同期的净销售额，写出单位。</span><textarea id="C1" name="C1" rows="2"></textarea></label><label class="question" for="C2"><span>C2. 以经营现金流减去资本开支，计算 2025 财年自由现金流，并说明数据覆盖的期间。</span><textarea id="C2" name="C2" rows="2"></textarea></label><label class="question" for="C3"><span>C3. 当季净销售额和全年自由现金流各自同比如何变化？说明为什么需要分别判断。</span><textarea id="C3" name="C3" rows="2"></textarea></label></section>
+<section aria-labelledby="part-D"><h2 id="part-D">D. 债券</h2><p><a href="https://www.fedinvest.gov/instit/annceresult/press/preanre/2025/R_20251124_3.pdf" target="_blank" rel="noopener noreferrer">美国财政部拍卖结果</a></p><label class="question" for="D1"><span>D1. 找出美国财政部 2025 年 11 月 24 日两年期国债拍卖的票面利率、中标最高收益率与报价。</span><textarea id="D1" name="D1" rows="2"></textarea></label><label class="question" for="D2"><span>D2. 换算每 1,000 美元面值的未计应计利息价格与年度票息。</span><textarea id="D2" name="D2" rows="2"></textarea></label><label class="question" for="D3"><span>D3. 哪项利率更高？结合报价和到期现金流解释。</span><textarea id="D3" name="D3" rows="2"></textarea></label></section>
+<section aria-labelledby="part-E"><h2 id="part-E">E. 外汇</h2><p><a href="https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2025-12-01&amp;endPeriod=2025-12-02&amp;format=csvdata" target="_blank" rel="noopener noreferrer">欧洲央行日度序列</a></p><label class="question" for="E1"><span>E1. 找出 2025 年 12 月 1 日与 12 月 2 日的欧元兑美元参考汇率。</span><textarea id="E1" name="E1" rows="2"></textarea></label><label class="question" for="E2"><span>E2. 说明这组报价的计量方向，计算两天分别以参考价折算 100 欧元要多少美元。</span><textarea id="E2" name="E2" rows="2"></textarea></label><label class="question" for="E3"><span>E3. 哪种货币相对另一种升值？给出大致百分比并说明参考价的口径。</span><textarea id="E3" name="E3" rows="2"></textarea></label></section>
+<footer>
+<p>导出后，把答卷文件发回对话即可。答题期间若要离开页面，请先导出一份副本。</p>
+<button type="submit">导出匿名答卷</button>
+<p id="status" role="status"></p>
+</footer>
+</form>
+</main>
+<script>
+const form = document.querySelector("form");
+const status = document.querySelector("#status");
+const questions = Array.from(form.querySelectorAll(".question textarea"), (field) => field.name);
+const metadata = ["participant", "date", "background", "course", "minutes"];
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fields = new FormData(form);
+  const record = {
+    assessment: "kachi-reading-pilot-v1",
+    participant: Object.fromEntries(metadata.map((name) => [name, String(fields.get(name) ?? "").trim()])),
+    answers: Object.fromEntries(questions.map((name) => [name, String(fields.get(name) ?? "").trim()])),
+  };
+  const filled = Object.values(record.answers).filter(Boolean).length;
+  if (!filled) {
+    status.textContent = "请至少填写一道题再导出。";
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "kachi-reading-answers.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = new Intl.NumberFormat("zh-CN").format(filled) + " / " + questions.length + " 道已填写。答卷已导出。";
+});
+</script>
+</body>
+</html>

@@ -129,4 +129,4 @@ Short attributable Investor.gov excerpts in `content/corpus/investing-basics/` e
 
 Art reuses registered assets. New headword clips are generated with installed macOS Samantha (US) and Daniel (GB) voices using `node scripts/generate-audio.mjs --pack investing-basics --local`; their provider is recorded per term in the audio manifest. MP3s are precached by the PWA. Example sentences still use runtime speech synthesis.
 
-The return, risk, and allocation unit adds four application lessons. Earnings, bonds, and FX each have one capstone case based on previously taught concepts. The classroom materials and figures are hypothetical.
+The return, risk, and allocation unit adds four application lessons. Earnings, bonds, and FX each have one capstone case based on previously taught concepts. The classroom materials and figures are hypothetical. [Held-out reading assessment](learning-acceptance.zh-CN.md)
