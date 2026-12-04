@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t4-forex-macro",
-  "contentVersion": "2026.11.01-t4.2",
+  "contentVersion": "2026.12.03-t4.3",
   "locale": "en-US",
-  "generatedAt": "2026.11.01-t4.2",
+  "generatedAt": "2026.12.03-t4.3",
   "units": [
     {
       "id": 1,
@@ -7053,6 +7053,85 @@
           ],
           "answer": 0,
           "why": "risk appetite: Investors' willingness to bear risk: when it is high money chases higher-yielding assets, when it is low it retreats to havens."
+        }
+      ]
+    },
+    {
+      "id": "u7-case-fx",
+      "unit": 7,
+      "title": "Case: Which currency strengthened?",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u7-case-fx-1",
+          "type": "scenario",
+          "termId": "exchange rate",
+          "termIds": [
+            "exchange rate",
+            "euro"
+          ],
+          "story": "Fictional FX brief: EUR/USD closed at 1.0800 yesterday and 1.1000 today. The quote gives US dollars per euro. The euro-area central bank held its policy rate steady and signaled that cuts might come later. Ignore conversion fees.",
+          "stem": "How many US dollars buy €100 at today's close?",
+          "options": [
+            {
+              "text": "$90.91"
+            },
+            {
+              "text": "$108"
+            },
+            {
+              "text": "$110"
+            },
+            {
+              "text": "$118"
+            }
+          ],
+          "answer": 2,
+          "why": "Multiply €100 by $1.1000 per euro to get $110."
+        },
+        {
+          "id": "u7-case-fx-2",
+          "type": "audit",
+          "termId": "appreciate",
+          "termIds": [
+            "appreciate",
+            "depreciate",
+            "exchange rate"
+          ],
+          "story": "Fictional FX brief: EUR/USD closed at 1.0800 yesterday and 1.1000 today. The quote gives US dollars per euro. The euro-area central bank held its policy rate steady and signaled that cuts might come later. Ignore conversion fees.",
+          "stem": "Which statement correctly describes the move?",
+          "options": [
+            {
+              "text": "The dollar gained about 1.85% against the euro"
+            },
+            {
+              "text": "The euro gained about 1.85% against the dollar"
+            },
+            {
+              "text": "The euro fell about 1.85% against the dollar"
+            },
+            {
+              "text": "The euro gained 0.02% against the dollar"
+            }
+          ],
+          "answer": 1,
+          "why": "A euro buys more dollars, so it gained about 1.85%: 1.10 ÷ 1.08 − 1. The dollar weakened against the euro."
+        },
+        {
+          "id": "u7-case-fx-3",
+          "type": "truefalse",
+          "termId": "central bank",
+          "termIds": [
+            "central bank",
+            "rate cut",
+            "exchange rate"
+          ],
+          "story": "Fictional FX brief: EUR/USD closed at 1.0800 yesterday and 1.1000 today. The quote gives US dollars per euro. The euro-area central bank held its policy rate steady and signaled that cuts might come later. Ignore conversion fees.",
+          "stem": "The brief proves that the central-bank signal was the sole cause of the currency move.",
+          "answer": false,
+          "why": "The brief records the price move and the policy signal. It provides too little evidence to attribute the entire move to that one factor."
         }
       ]
     }

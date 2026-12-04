@@ -1,5 +1,40 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import packRegistry from "../content/packs/index.json" with { type: "json" };
+import foundation from "../content/packs/investing-basics/en-US/course.json" with { type: "json" };
+
+test("foundation application lessons open from the learning path and explain the calculation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Me", exact: true }).click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const download = await downloading;
+  const backup = JSON.parse(await readFile((await download.path())!, "utf8"));
+  backup.learnerState.completedLessonIds = foundation.lessons
+    .filter((lesson) => lesson.unit < 6)
+    .map((lesson) => `${foundation.packId}/${lesson.id}`);
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.locator(".file-btn input").setInputFiles({
+    name: "foundation-progress.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await page.locator(".level-btn").click();
+  await page.getByText("Investment products and orders", { exact: true }).click();
+  await expect(page.locator(".today-title")).toHaveText("Total return and compounding");
+  await page.locator(".today .btn").click();
+  await expect(page.locator(".q-scenario")).toContainText("Worked example");
+  await page.getByRole("button", { name: "$10", exact: true }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.locator(".q-audit")).toContainText("Read the case");
+  await page.getByRole("button", { name: "10.25%", exact: true }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.locator(".feedback")).toContainText("220.50");
+});
 
 test("progress figures and captions remain readable on every colored tile", async ({ page }) => {
   await page.goto("/");

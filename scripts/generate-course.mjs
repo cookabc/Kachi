@@ -20,6 +20,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { APPLICATION_LESSONS } from "../content/packs/application-lessons.mjs";
 import { FILL_OVERRIDES } from "../content/packs/fill-overrides.mjs";
 import { blankTerm, fillLeaksAnswer } from "../src/fill.ts";
 import { corpusHasTerm } from "./corpus-terms.mjs";
@@ -239,6 +240,29 @@ function auditPrompt(drill, id, termIds, locale) {
   };
 }
 
+function applicationLesson(lesson, locale) {
+  const language = locale === "en-US" ? "en" : "zh";
+  return {
+    id: lesson.id,
+    unit: lesson.unit,
+    title: lesson[language].title,
+    icon: "📋",
+    review: true,
+    application: true,
+    prompts: lesson.questions.map((question, index) => ({
+      id: `${lesson.id}-${index + 1}`,
+      type: question.type,
+      termId: question.terms[0],
+      termIds: question.terms,
+      story: question[language].story ?? lesson[language].story,
+      stem: question[language].stem,
+      ...(question[language].options && { options: question[language].options.map((text) => ({ text })) }),
+      answer: question.answer,
+      why: question[language].why,
+    })),
+  };
+}
+
 /**
  * The listen exercise: the term is spoken, options are terms. Synthesis happens
  * at runtime, so the prompt carries only which term is the answer — no audio
@@ -346,7 +370,7 @@ function buildCourse(locale) {
 
   const lessons = [];
   for (const unit of UNITS) {
-    for (const lesson of lessonsFor(unit, locale)) {
+    for (const lesson of lessonsFor(unit, locale).filter(({ concepts }) => concepts.length > 0)) {
       const perConcept = lesson.concepts.map((concept, i) => {
         const all = promptsFor(concept, i, lesson.concepts, lesson, locale);
         // A review lesson re-covers the whole unit, so it takes only the two
@@ -399,6 +423,9 @@ function buildCourse(locale) {
         review: lesson.review,
         prompts,
       });
+    }
+    for (const lesson of APPLICATION_LESSONS[PACK.packId] ?? []) {
+      if (lesson.unit === unit.id) lessons.push(applicationLesson(lesson, locale));
     }
   }
 

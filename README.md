@@ -7,7 +7,7 @@ coupon / yield, hedge / pledge. In a headline, one wrong word flips the story,
 so every word arrives beside the twin it gets confused with, and every question
 is decided by the difference.
 
-**1 foundation pack + 7 reading levels · 281 entries (244 distinct meanings) · 167 confusion pairs · 152 lessons · 2,007 prompts.**
+**1 foundation pack + 7 reading levels · 281 entries (244 distinct meanings) · 167 confusion pairs · 159 lessons · 2,028 prompts.**
 Offline PWA, no account, progress stays on the device. English interface by
 default, 中文 one tap away. Live at [kachi-game.vercel.app](https://kachi-game.vercel.app).
 
@@ -72,7 +72,7 @@ structurally identical. Original headline drills live in
 not quotations or actual fund results. Fill sentences for words whose corpus example
 never uses the term itself live in `content/packs/fill-overrides.mjs`.
 
-The 21 foundation entries include original bilingual worked examples, uses, and common traps, expandable in twin cards and pair details. ETF structure and index strategy are separate dimensions. The final unit covers bid and ask, market and limit orders, and stop and stop-limit orders through hypothetical quotes and fills. Sources are traceable short Investor.gov excerpts, with US-specific mutual-fund usage labelled. Aliases share one identity; profit margin and trading collateral have separate ids. New headwords ship with MP3s recorded using installed macOS Samantha (US) and Daniel (GB) voices; existing recordings are reused.
+The 21 foundation entries include original bilingual worked examples, uses, and common traps, expandable in twin cards and pair details. ETF structure and index strategy are separate dimensions. The stock-order unit covers bid and ask, market and limit orders, and stop and stop-limit orders through hypothetical quotes and fills. Sources are traceable short Investor.gov excerpts, with US-specific mutual-fund usage labelled. Aliases share one identity; profit margin and trading collateral have separate ids. New headwords ship with MP3s recorded using installed macOS Samantha (US) and Daniel (GB) voices; existing recordings are reused.
 
 Level 7's terminology excerpts come from public investor-education material by the SEC, FINRA, OIC, Cboe and SIFMA, all traceable short quotes; numeric examples are hypothetical. The options words level 6 already teaches (`call`, `put`, `option`, `premium`) keep their identities untouched; level 7 expands them under new two-word entries (`call option` and friends).
 

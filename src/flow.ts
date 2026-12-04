@@ -127,6 +127,7 @@ export function teachPlan(
   lesson: Course["lessons"][number],
   course: Course,
 ): { mode: TeachMode; terms: string[] } {
+  if (lesson.application) return { mode: "recap", terms: [] };
   if (lesson.review)
     return { mode: "recap", terms: pairLeads(course, unitTermIds(course, lesson.unit), new Set()) };
   return {

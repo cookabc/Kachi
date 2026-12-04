@@ -106,36 +106,51 @@ export function LearnHome({
             </section>
           )}
 
-          {a && b && !finished && (
+          {featured.application && !finished ? (
             <section className="today" aria-labelledby="today-title">
-              <div className="today-meta">
-                <span>{t.home.upNext}</span>
-                <span>{featured.review ? t.home.bossRound : featured.title}</span>
-              </div>
-              <div className="duo" aria-hidden="true">
-                <span className="duo-card l">
-                  <TermArt id={a.id} size="hero" preferGenerated={generated} />
-                </span>
-                <span className="vs">vs</span>
-                <span className="duo-card r">
-                  <TermArt id={b.id} size="hero" preferGenerated={generated} />
-                </span>
-              </div>
+              <div className="today-meta">{t.home.upNext}</div>
               <h1 id="today-title" className="today-title display">
-                {a.term}
-                <span className="slash" aria-hidden="true">
-                  /
-                </span>
-                {b.term}
+                {featured.title}
               </h1>
-              <p className="today-copy">
-                {t.mixTypes[featuredPair.type].tip} {t.home.canYou}
-              </p>
               <button type="button" className="btn btn-ink btn-block" onClick={() => onStart(featured.id)}>
                 <Icon name="play" size={18} fill />
                 {t.home.play}
               </button>
             </section>
+          ) : (
+            a &&
+            b &&
+            !finished && (
+              <section className="today" aria-labelledby="today-title">
+                <div className="today-meta">
+                  <span>{t.home.upNext}</span>
+                  <span>{featured.review ? t.home.bossRound : featured.title}</span>
+                </div>
+                <div className="duo" aria-hidden="true">
+                  <span className="duo-card l">
+                    <TermArt id={a.id} size="hero" preferGenerated={generated} />
+                  </span>
+                  <span className="vs">vs</span>
+                  <span className="duo-card r">
+                    <TermArt id={b.id} size="hero" preferGenerated={generated} />
+                  </span>
+                </div>
+                <h1 id="today-title" className="today-title display">
+                  {a.term}
+                  <span className="slash" aria-hidden="true">
+                    /
+                  </span>
+                  {b.term}
+                </h1>
+                <p className="today-copy">
+                  {t.mixTypes[featuredPair.type].tip} {t.home.canYou}
+                </p>
+                <button type="button" className="btn btn-ink btn-block" onClick={() => onStart(featured.id)}>
+                  <Icon name="play" size={18} fill />
+                  {t.home.play}
+                </button>
+              </section>
+            )
           )}
 
           {due > 0 && (

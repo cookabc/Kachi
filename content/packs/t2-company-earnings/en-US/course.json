@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t2-company-earnings",
-  "contentVersion": "2026.11.15-t2.3",
+  "contentVersion": "2026.12.03-t2.4",
   "locale": "en-US",
-  "generatedAt": "2026.11.15-t2.3",
+  "generatedAt": "2026.12.03-t2.4",
   "units": [
     {
       "id": 1,
@@ -8920,6 +8920,85 @@
           ],
           "answer": 0,
           "why": "market cap: Share price multiplied by shares outstanding, a measure of the market value of a company’s equity."
+        }
+      ]
+    },
+    {
+      "id": "u7-case-earnings",
+      "unit": 7,
+      "title": "Case: Did cash keep up with earnings?",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u7-case-earnings-1",
+          "type": "scenario",
+          "termId": "revenue",
+          "termIds": [
+            "revenue",
+            "earnings"
+          ],
+          "story": "Fictional earnings release. All amounts in millions, with prior-year comparatives in parentheses.\nIncome statement: revenue 120 (100); net income 12 (10).\nCash flow statement: operating cash flow 8 (14); capex 5 (4).\nBalance sheet: closing cash 18 (20); interest-bearing debt 40 (32).\nManagement cuts full-year revenue guidance from 480–500 to 460–480.",
+          "stem": "What is net income for the current quarter?",
+          "options": [
+            {
+              "text": "8"
+            },
+            {
+              "text": "10"
+            },
+            {
+              "text": "12"
+            },
+            {
+              "text": "18"
+            }
+          ],
+          "answer": 2,
+          "why": "The income statement gives 12. The figure in parentheses, 10, is the prior-year result."
+        },
+        {
+          "id": "u7-case-earnings-2",
+          "type": "audit",
+          "termId": "free cash flow",
+          "termIds": [
+            "free cash flow",
+            "capex",
+            "net debt"
+          ],
+          "story": "Fictional earnings release. All amounts in millions, with prior-year comparatives in parentheses.\nIncome statement: revenue 120 (100); net income 12 (10).\nCash flow statement: operating cash flow 8 (14); capex 5 (4).\nBalance sheet: closing cash 18 (20); interest-bearing debt 40 (32).\nManagement cuts full-year revenue guidance from 480–500 to 460–480.",
+          "stem": "Using operating cash flow less capex and interest-bearing debt less cash, what are current free cash flow and net debt?",
+          "options": [
+            {
+              "text": "Free cash flow 8; net debt 22"
+            },
+            {
+              "text": "Free cash flow 3; net debt 22"
+            },
+            {
+              "text": "Free cash flow 3; net debt 40"
+            },
+            {
+              "text": "Free cash flow 10; net debt 12"
+            }
+          ],
+          "answer": 1,
+          "why": "Free cash flow is 8 − 5 = 3 and net debt is 40 − 18 = 22. The comparatives were 10 and 12."
+        },
+        {
+          "id": "u7-case-earnings-3",
+          "type": "truefalse",
+          "termId": "earnings",
+          "termIds": [
+            "earnings",
+            "guidance",
+            "free cash flow"
+          ],
+          "story": "Fictional earnings release. All amounts in millions, with prior-year comparatives in parentheses.\nIncome statement: revenue 120 (100); net income 12 (10).\nCash flow statement: operating cash flow 8 (14); capex 5 (4).\nBalance sheet: closing cash 18 (20); interest-bearing debt 40 (32).\nManagement cuts full-year revenue guidance from 480–500 to 460–480.",
+          "stem": "Net income and free cash flow both rose year over year, and management raised revenue guidance.",
+          "answer": false,
+          "why": "Net income rose from 10 to 12, free cash flow fell from 10 to 3, and management lowered guidance. Read those three signals separately."
         }
       ]
     }

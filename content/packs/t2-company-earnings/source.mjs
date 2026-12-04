@@ -10,7 +10,7 @@
 
 export const PACK = {
   packId: "t2-company-earnings",
-  contentVersion: "2026.11.15-t2.3",
+  contentVersion: "2026.12.03-t2.4",
   title: "读公司财报",
 };
 

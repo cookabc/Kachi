@@ -15,16 +15,16 @@ done.
 
 | Pack                                        | Concepts | Lessons | Acceptance                                                                 |
 | ------------------------------------------- | -------: | ------: | -------------------------------------------------------------------------- |
-| Foundation · Investment products and orders |       21 |      15 | Distinguish products, fund costs, stock quotes, and order types            |
+| Foundation · Investment products and orders |       21 |      19 | Distinguish products, fund costs, stock quotes, and order types            |
 | T1 · Read the finance front page            |       42 |      21 | Open any finance app's first screen and understand every headline          |
-| T2 · Read an earnings release               |       48 |      21 | Read a quarterly earnings bulletin and know whether it is good or bad news |
-| T3 · Bonds and rates                        |       38 |      21 | Follow bond-market news — yields, auctions, maturities                     |
-| T4 · FX and macro                           |       37 |      21 | Understand news about exchange rates, central banks and policy             |
+| T2 · Read an earnings release               |       48 |      22 | Read a quarterly earnings bulletin and know whether it is good or bad news |
+| T3 · Bonds and rates                        |       38 |      22 | Follow bond-market news — yields, auctions, maturities                     |
+| T4 · FX and macro                           |       37 |      22 | Understand news about exchange rates, central banks and policy             |
 | T5 · Research and quant                     |       32 |      18 | Spot where a backtest conclusion does not hold up                          |
 | T6 · Borrow and hedge                       |       40 |      23 | Read private-bank and structured-product material                          |
 | T7 · Read an options quote                  |       23 |      12 | Follow the option chain and basic strategy terms                           |
 
-**281 course entries / 244 distinct meanings / 8 packs / 152 lessons.**
+**281 course entries / 244 distinct meanings / 8 packs / 159 lessons.**
 
 Word lists live in `content/packs/<id>/source.mjs` under `UNITS` and `CONCEPTS`.
 Read them there rather than here; a copy in prose goes stale.
@@ -123,8 +123,10 @@ The identity gate rejects conflicting senses under one id and competing ids for 
 
 ## 7. Investment products and orders
 
-`content/packs/investing-basics/source.mjs` authors 5 units, 21 concepts (including the existing bond identity), 15 lessons and 154 prompts in both languages. Optional `learning.workedExample`, `learning.application` and `learning.misconception` fields expand in teach cards and pair details. The stock-order scenarios use hypothetical quotes and fills to distinguish price limits, triggers, and actual fills.
+`content/packs/investing-basics/source.mjs` authors 6 units, 21 concepts (including the existing bond identity), 19 lessons and 166 prompts in both languages. Optional `learning.workedExample`, `learning.application` and `learning.misconception` fields expand in teach cards and pair details. The stock-order scenarios use hypothetical quotes and fills to distinguish price limits, triggers, and actual fills.
 
 Short attributable Investor.gov excerpts in `content/corpus/investing-basics/` establish terminology. `SOURCES` holds the source URLs and `CITES` records conceptual coverage. All lesson prose is original. US open-end mutual-fund usage is labelled with jurisdiction and review dates.
 
 Art reuses registered assets. New headword clips are generated with installed macOS Samantha (US) and Daniel (GB) voices using `node scripts/generate-audio.mjs --pack investing-basics --local`; their provider is recorded per term in the audio manifest. MP3s are precached by the PWA. Example sentences still use runtime speech synthesis.
+
+The return, risk, and allocation unit adds four application lessons. Earnings, bonds, and FX each have one capstone case based on previously taught concepts. The classroom materials and figures are hypothetical.

@@ -9,7 +9,7 @@
 
 export const PACK = {
   packId: "t4-forex-macro",
-  contentVersion: "2026.11.01-t4.2",
+  contentVersion: "2026.12.03-t4.3",
   title: "读外汇与宏观",
 };
 

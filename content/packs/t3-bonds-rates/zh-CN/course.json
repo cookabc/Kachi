@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t3-bonds-rates",
-  "contentVersion": "2026.11.01-t3.2",
+  "contentVersion": "2026.12.03-t3.3",
   "locale": "zh-CN",
-  "generatedAt": "2026.11.01-t3.2",
+  "generatedAt": "2026.12.03-t3.3",
   "units": [
     {
       "id": 1,
@@ -7191,6 +7191,85 @@
           ],
           "answer": 0,
           "why": "credit rating：评级机构对发行人偿债能力的评估等级，如 AAA 到 D。"
+        }
+      ]
+    },
+    {
+      "id": "u7-case-bond",
+      "unit": 7,
+      "title": "案例：同一只债券的三种收益率",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u7-case-bond-1",
+          "type": "scenario",
+          "termId": "coupon",
+          "termIds": [
+            "coupon",
+            "principal"
+          ],
+          "story": "虚构债券报价，金额单位为元。\n面值 1,000，剩余两年，每年付息一次，票面利率 4%。\n刚付完本期票息，当前成交价 960。假设按约定付息并在到期时按面值还本，忽略税费。",
+          "stem": "每年付多少票息？",
+          "options": [
+            {
+              "text": "40 元"
+            },
+            {
+              "text": "38.40 元"
+            },
+            {
+              "text": "4 元"
+            },
+            {
+              "text": "960 元"
+            }
+          ],
+          "answer": 0,
+          "why": "按面值算票息，1,000 × 4%＝40 元。成交价变动不改变这只固定利率债券的现金票息。"
+        },
+        {
+          "id": "u7-case-bond-2",
+          "type": "audit",
+          "termId": "yield",
+          "termIds": [
+            "yield",
+            "price",
+            "maturity"
+          ],
+          "story": "虚构债券报价，金额单位为元。\n面值 1,000，剩余两年，每年付息一次，票面利率 4%。\n刚付完本期票息，当前成交价 960。假设按约定付息并在到期时按面值还本，忽略税费。",
+          "stem": "哪一项最接近当期收益率？",
+          "options": [
+            {
+              "text": "3.84%"
+            },
+            {
+              "text": "4.00%"
+            },
+            {
+              "text": "4.17%"
+            },
+            {
+              "text": "6.19%"
+            }
+          ],
+          "answer": 2,
+          "why": "当期收益率是年度票息 ÷ 成交价，即 40 ÷ 960，约等于 4.17%。"
+        },
+        {
+          "id": "u7-case-bond-3",
+          "type": "truefalse",
+          "termId": "yield",
+          "termIds": [
+            "yield",
+            "coupon",
+            "maturity"
+          ],
+          "story": "虚构债券报价，金额单位为元。\n面值 1,000，剩余两年，每年付息一次，票面利率 4%。\n刚付完本期票息，当前成交价 960。假设按约定付息并在到期时按面值还本，忽略税费。",
+          "stem": "在这些假设下，到期收益率高于当期收益率，因为到期还本额也高于买入价。",
+          "answer": true,
+          "why": "到期收益率对两笔未来现金流折现：一年后 40 元，两年后 1,040 元。在 960 元的价格下，解得约 6.19%，高于 4.17%。"
         }
       ]
     }

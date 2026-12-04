@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "investing-basics",
-  "contentVersion": "2026.12.02-basics.2",
+  "contentVersion": "2026.12.03-basics.3",
   "locale": "zh-CN",
-  "generatedAt": "2026.12.02-basics.2",
+  "generatedAt": "2026.12.03-basics.3",
   "units": [
     {
       "id": 1,
@@ -29,6 +29,11 @@
       "id": 5,
       "title": "读懂美股报价与下单",
       "blurb": "先辨认买卖报价，再看订单何时生效、按什么条件成交。"
+    },
+    {
+      "id": 6,
+      "title": "收益、风险与组合",
+      "blurb": "算净回报，读懂回撤，按资金使用期限考虑资产配置。"
     }
   ],
   "concepts": [
@@ -4092,6 +4097,305 @@
           ],
           "answer": 0,
           "why": "bid：在股票报价栏中，指买方目前愿意为一定数量股票支付的最高报价。"
+        }
+      ]
+    },
+    {
+      "id": "u6-total-return",
+      "unit": 6,
+      "title": "总回报与复利",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-total-return-1",
+          "type": "scenario",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "教学算例：投入 100 元，期末市值 106 元，另收到 4 元现金分红。忽略费用和税费，总回报是（106＋4－100）÷ 100＝10%。若 110 元全部继续投资，下一年再涨 10%，期末就是 121 元。",
+          "stem": "按算例，第一年每 100 元投入赚了多少？",
+          "options": [
+            {
+              "text": "6 元"
+            },
+            {
+              "text": "10 元"
+            },
+            {
+              "text": "4 元"
+            },
+            {
+              "text": "110 元"
+            }
+          ],
+          "answer": 1,
+          "why": "市值增加 6 元，再加现金分红 4 元，共赚 10 元。"
+        },
+        {
+          "id": "u6-total-return-2",
+          "type": "audit",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "新情境：投入 200 元，连续两年每年回报 5%，每年收益全部留在投资里。",
+          "stem": "两年累计回报率是多少？",
+          "options": [
+            {
+              "text": "5%"
+            },
+            {
+              "text": "10%"
+            },
+            {
+              "text": "10.25%"
+            },
+            {
+              "text": "21%"
+            }
+          ],
+          "answer": 2,
+          "why": "200 × 1.05²＝220.50 元。以 200 元为基准，累计回报率为 10.25%。"
+        },
+        {
+          "id": "u6-total-return-3",
+          "type": "truefalse",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "教学算例：投入 100 元，期末市值 106 元，另收到 4 元现金分红。忽略费用和税费，总回报是（106＋4－100）÷ 100＝10%。若 110 元全部继续投资，下一年再涨 10%，期末就是 121 元。",
+          "stem": "先上涨 20%，再下跌 20%，最终回到起点。",
+          "answer": false,
+          "why": "100 × 1.20 × 0.80＝96 元，最终比起点低 4%。"
+        }
+      ]
+    },
+    {
+      "id": "u6-net-real-return",
+      "unit": 6,
+      "title": "费用与实际回报",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-net-real-return-1",
+          "type": "scenario",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "教学算例：100 元投资期末在扣费前值 108 元。期末扣 3 元费用，剩 105 元，名义净回报率为 5%。同期物价上涨 2%，购买力的回报为 1.05 ÷ 1.02－1，约为 2.94%。算例忽略税费。",
+          "stem": "按算例，哪一个数字可以用来计算扣费后的实际回报？",
+          "options": [
+            {
+              "text": "扣费后的 105 元"
+            },
+            {
+              "text": "扣费前的 108 元"
+            },
+            {
+              "text": "3 元费用"
+            },
+            {
+              "text": "初始投入的 100 元"
+            }
+          ],
+          "answer": 0,
+          "why": "先以扣费后的金额计算名义净回报，再按物价涨幅折算购买力。"
+        },
+        {
+          "id": "u6-net-real-return-2",
+          "type": "audit",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "新情境：200 元投资期末扣费前为 212 元，期末扣 4 元费用。同期物价涨 3%，忽略税费。",
+          "stem": "扣费后的实际回报率最接近多少？",
+          "options": [
+            {
+              "text": "6%"
+            },
+            {
+              "text": "4%"
+            },
+            {
+              "text": "0.97%"
+            },
+            {
+              "text": "−1.00%"
+            }
+          ],
+          "answer": 2,
+          "why": "扣费后期末价值为 208 元，名义净回报率为 4%。实际净回报率是 1.04 ÷ 1.03－1，约为 0.97%。"
+        },
+        {
+          "id": "u6-net-real-return-3",
+          "type": "truefalse",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "教学算例：100 元投资期末在扣费前值 108 元。期末扣 3 元费用，剩 105 元，名义净回报率为 5%。同期物价上涨 2%，购买力的回报为 1.05 ÷ 1.02－1，约为 2.94%。算例忽略税费。",
+          "stem": "若收益报告已扣同一笔基金费用，核算净回报时应避免重复扣减。",
+          "answer": true,
+          "why": "先检查报告所用的费用口径。已计入的费用只扣一次。"
+        }
+      ]
+    },
+    {
+      "id": "u6-drawdown",
+      "unit": 6,
+      "title": "波动与回撤",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-drawdown-1",
+          "type": "scenario",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "教学算例：账户依次值 100、125、100、115 元。回撤从此前最高点算起，125 元跌到 100 元的回撤幅度为 20%。最后账户仍比初始高 15%。波动反映收益起伏，回撤描述从高点跌了多少。",
+          "stem": "计算 125 元跌到 100 元的回撤时，分母是多少？",
+          "options": [
+            {
+              "text": "125 元"
+            },
+            {
+              "text": "100 元"
+            },
+            {
+              "text": "115 元"
+            },
+            {
+              "text": "25 元"
+            }
+          ],
+          "answer": 0,
+          "why": "回撤的分母是当时的历史高点 125 元。"
+        },
+        {
+          "id": "u6-drawdown-2",
+          "type": "audit",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "新情境：基金净值依次为 100、160、112、128 元。",
+          "stem": "这段记录中，最大回撤是多大？",
+          "options": [
+            {
+              "text": "20%"
+            },
+            {
+              "text": "30%"
+            },
+            {
+              "text": "48%"
+            },
+            {
+              "text": "60%"
+            }
+          ],
+          "answer": 1,
+          "why": "从 160 元跌到 112 元，跌去 48 元。48 ÷ 160＝30%，大于后续任何跌幅。"
+        },
+        {
+          "id": "u6-drawdown-3",
+          "type": "truefalse",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "教学算例：账户依次值 100、125、100、115 元。回撤从此前最高点算起，125 元跌到 100 元的回撤幅度为 20%。最后账户仍比初始高 15%。波动反映收益起伏，回撤描述从高点跌了多少。",
+          "stem": "两个基金只要期初和期末价值相同，中间的最大回撤就必定相同。",
+          "answer": false,
+          "why": "最大回撤取决于期间的高点和之后的低点。期初和期末无法说明整个价格路径。"
+        }
+      ]
+    },
+    {
+      "id": "u6-asset-allocation",
+      "unit": 6,
+      "title": "投资期限与资产配置",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-asset-allocation-1",
+          "type": "scenario",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "教学算例：一个组合将 60% 投入股票基金、40% 投入债券基金。期间股票基金跌 20%，债券基金涨 5%，不交易且忽略费用，组合回报为 60% ×（−20%）＋ 40% × 5%＝−10%。不同持仓可能降低对单一风险的依赖，组合仍可能亏损。",
+          "stem": "假设半年后必须付学费，另一笔钱十年后才计划使用。评估学费资金时先看什么？",
+          "options": [
+            {
+              "text": "用钱日期、资金可用性和本金波动"
+            },
+            {
+              "text": "哪只基金去年涨得最多"
+            },
+            {
+              "text": "哪只基金的简称最短"
+            },
+            {
+              "text": "哪只基金份额价格最高"
+            }
+          ],
+          "answer": 0,
+          "why": "先明确何时需要用钱、能否及时变现，以及在此之前是否承担得起本金下跌。"
+        },
+        {
+          "id": "u6-asset-allocation-2",
+          "type": "audit",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "新情境：组合期初有 25% 的股票基金、75% 的债券基金，期间各自回报为 −12% 和 4%。忽略费用，中途无交易。",
+          "stem": "组合的这段持有期回报是多少？",
+          "options": [
+            {
+              "text": "−8%"
+            },
+            {
+              "text": "0%"
+            },
+            {
+              "text": "4%"
+            },
+            {
+              "text": "12%"
+            }
+          ],
+          "answer": 1,
+          "why": "25% ×（−12%）＋ 75% × 4%＝−3%＋3%＝0%。"
+        },
+        {
+          "id": "u6-asset-allocation-3",
+          "type": "truefalse",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "教学算例：一个组合将 60% 投入股票基金、40% 投入债券基金。期间股票基金跌 20%，债券基金涨 5%，不交易且忽略费用，组合回报为 60% ×（−20%）＋ 40% × 5%＝−10%。不同持仓可能降低对单一风险的依赖，组合仍可能亏损。",
+          "stem": "持有两只跟踪同一股票指数的基金，通常就能把股票风险和债券风险分散开。",
+          "answer": false,
+          "why": "两只基金仍然跟踪相同股票，风险暴露可能高度重叠。判断分散程度要看底层持仓。"
         }
       ]
     }

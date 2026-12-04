@@ -454,7 +454,10 @@ function withBlank(story: string, blank: React.ReactNode) {
 function Question(props: QuestionProps) {
   const { presented, t, course } = props;
   const generated = prefersGeneratedArt(course);
-  const kind = t.lesson.kinds[presented.type];
+  const kind =
+    presented.type === "audit" && course.packId !== "t5-quant-research"
+      ? t.lesson.readCase
+      : t.lesson.kinds[presented.type];
 
   useEffect(() => {
     if (presented.type !== "listen" || props.locked) return;
@@ -557,13 +560,17 @@ function Question(props: QuestionProps) {
       const isZhStyle = !/ means: /.test(presented.stem ?? "");
       body = (
         <>
-          <div className="tf-head">
-            {concept && <TermArt id={concept.id} size="lg" preferGenerated={generated} />}
-            <div>
-              <b className="tf-term">{concept?.term}</b>
-              <span className="tf-means">{t.lesson.tf.means}</span>
+          {presented.story ? (
+            <blockquote className="claim">{presented.story}</blockquote>
+          ) : (
+            <div className="tf-head">
+              {concept && <TermArt id={concept.id} size="lg" preferGenerated={generated} />}
+              <div>
+                <b className="tf-term">{concept?.term}</b>
+                <span className="tf-means">{t.lesson.tf.means}</span>
+              </div>
             </div>
-          </div>
+          )}
           <div className="bubble arrow">“{isZhStyle ? presented.stem : statement}”</div>
           <div className="tf">
             {[true, false].map((value, index) => (
@@ -706,7 +713,7 @@ function Feedback({
   t: UiText;
   onContinue: () => void;
 }) {
-  const audit = presented.type === "audit";
+  const audit = presented.type === "audit" && course.packId === "t5-quant-research";
   const title = correct
     ? pick(audit ? t.feedback.auditNice : t.feedback.nice, hash(presented.id))
     : audit

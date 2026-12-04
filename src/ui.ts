@@ -121,6 +121,7 @@ export interface UiText {
     trick: string;
     inContext: string;
     gotIt: string;
+    readCase: string;
     letsGo: string;
     speakAria: (term: string) => string;
     speakExampleAria: string;
@@ -288,6 +289,7 @@ export const UI: Record<Lang, UiText> = {
       trick: "窍门",
       inContext: "在新闻里",
       gotIt: "懂了！",
+      readCase: "读案例",
       letsGo: "来吧",
       speakAria: (term) => `朗读 ${term}`,
       speakExampleAria: "朗读例句",
@@ -467,6 +469,7 @@ export const UI: Record<Lang, UiText> = {
       trick: "The trick",
       inContext: "In the news",
       gotIt: "Got it!",
+      readCase: "Read the case",
       letsGo: "Let’s go",
       speakAria: (term) => `Hear ${term}`,
       speakExampleAria: "Hear the example",

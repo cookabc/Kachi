@@ -86,7 +86,7 @@ function validateExercise(
       issues.push({ path: exercise.id, message: `Unknown term reference: ${id}` });
     }
   });
-  if (["meaning", "scenario", "headline"].includes(exercise.type)) {
+  if (["meaning", "scenario", "headline", "audit"].includes(exercise.type)) {
     if (!exercise.options?.length || typeof exercise.answer !== "number") {
       issues.push({
         path: exercise.id,

@@ -272,8 +272,12 @@ function comparePacks(a, b) {
   for (const lesson of a.course.lessons) {
     const other = b.course.lessons.find((item) => item.id === lesson.id);
     if (!other) continue;
-    if (lesson.unit !== other.unit || Boolean(lesson.review) !== Boolean(other.review)) {
-      fail(`${tag} lesson ${lesson.id} unit/review differs`);
+    if (
+      lesson.unit !== other.unit ||
+      Boolean(lesson.review) !== Boolean(other.review) ||
+      lesson.application !== other.application
+    ) {
+      fail(`${tag} lesson ${lesson.id} unit/review/application differs`);
     }
     if (!sameIds(`lesson ${lesson.id} prompt order`, ids(lesson.prompts), ids(other.prompts))) continue;
     lesson.prompts.forEach((prompt, index) => {

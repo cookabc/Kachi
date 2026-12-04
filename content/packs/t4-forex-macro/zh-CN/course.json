@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t4-forex-macro",
-  "contentVersion": "2026.11.01-t4.2",
+  "contentVersion": "2026.12.03-t4.3",
   "locale": "zh-CN",
-  "generatedAt": "2026.11.01-t4.2",
+  "generatedAt": "2026.12.03-t4.3",
   "units": [
     {
       "id": 1,
@@ -7053,6 +7053,85 @@
           ],
           "answer": 0,
           "why": "risk appetite：投资者承担风险的意愿，高涨时资金流向高收益资产，低迷时涌向避险资产。"
+        }
+      ]
+    },
+    {
+      "id": "u7-case-fx",
+      "unit": 7,
+      "title": "案例：汇率上升，谁升值了？",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u7-case-fx-1",
+          "type": "scenario",
+          "termId": "exchange rate",
+          "termIds": [
+            "exchange rate",
+            "euro"
+          ],
+          "story": "虚构外汇简报：EUR/USD 昨收 1.0800，今收 1.1000。这个报价以 USD 为单位，表示 1 EUR 值多少 USD。同期欧元区央行维持利率不变，并暗示可能更晚降息。假设换汇不收费用。",
+          "stem": "今天买 100 EUR 需要多少 USD？",
+          "options": [
+            {
+              "text": "90.91 USD"
+            },
+            {
+              "text": "108 USD"
+            },
+            {
+              "text": "110 USD"
+            },
+            {
+              "text": "118 USD"
+            }
+          ],
+          "answer": 2,
+          "why": "用 100 EUR 乘以每欧元 1.1000 USD，得到 110 USD。"
+        },
+        {
+          "id": "u7-case-fx-2",
+          "type": "audit",
+          "termId": "appreciate",
+          "termIds": [
+            "appreciate",
+            "depreciate",
+            "exchange rate"
+          ],
+          "story": "虚构外汇简报：EUR/USD 昨收 1.0800，今收 1.1000。这个报价以 USD 为单位，表示 1 EUR 值多少 USD。同期欧元区央行维持利率不变，并暗示可能更晚降息。假设换汇不收费用。",
+          "stem": "哪项正确描述了这次变动？",
+          "options": [
+            {
+              "text": "美元兑欧元升值约 1.85%"
+            },
+            {
+              "text": "欧元兑美元升值约 1.85%"
+            },
+            {
+              "text": "欧元兑美元贬值约 1.85%"
+            },
+            {
+              "text": "欧元兑美元升值 0.02%"
+            }
+          ],
+          "answer": 1,
+          "why": "1 EUR 能换到更多 USD，欧元兑美元升值，涨幅约为（1.10 ÷ 1.08－1）＝1.85%。美元兑欧元贬值。"
+        },
+        {
+          "id": "u7-case-fx-3",
+          "type": "truefalse",
+          "termId": "central bank",
+          "termIds": [
+            "central bank",
+            "rate cut",
+            "exchange rate"
+          ],
+          "story": "虚构外汇简报：EUR/USD 昨收 1.0800，今收 1.1000。这个报价以 USD 为单位，表示 1 EUR 值多少 USD。同期欧元区央行维持利率不变，并暗示可能更晚降息。假设换汇不收费用。",
+          "stem": "简报已经证明央行表态是当天汇率变动的唯一原因。",
+          "answer": false,
+          "why": "简报记录了同一天的汇价和政策信号。它没有比较其他消息，也没有提供足够证据把全部变动归因于央行。"
         }
       ]
     }

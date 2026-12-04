@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "investing-basics",
-  "contentVersion": "2026.12.02-basics.2",
+  "contentVersion": "2026.12.03-basics.3",
   "locale": "en-US",
-  "generatedAt": "2026.12.02-basics.2",
+  "generatedAt": "2026.12.03-basics.3",
   "units": [
     {
       "id": 1,
@@ -29,6 +29,11 @@
       "id": 5,
       "title": "Read stock quotes and orders",
       "blurb": "Read both sides of a US stock quote and tell when an order activates and what price it can fill at."
+    },
+    {
+      "id": 6,
+      "title": "Return, risk, and allocation",
+      "blurb": "Calculate net returns, read drawdowns, and match allocations to spending horizons."
     }
   ],
   "concepts": [
@@ -4092,6 +4097,305 @@
           ],
           "answer": 0,
           "why": "bid: On a stock quote, the highest price a buyer is currently offering for a stated number of shares."
+        }
+      ]
+    },
+    {
+      "id": "u6-total-return",
+      "unit": 6,
+      "title": "Total return and compounding",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-total-return-1",
+          "type": "scenario",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "Worked example: An investment costs $100, ends the year worth $106, and pays $4 in cash. Ignoring costs and taxes, its total return is ($106 + $4 − $100) ÷ $100 = 10%. Leave all $110 invested and a further 10% gain takes it to $121.",
+          "stem": "How much did the investment earn in the first year?",
+          "options": [
+            {
+              "text": "$6"
+            },
+            {
+              "text": "$10"
+            },
+            {
+              "text": "$4"
+            },
+            {
+              "text": "$110"
+            }
+          ],
+          "answer": 1,
+          "why": "The $6 price gain and $4 cash payment add up to $10."
+        },
+        {
+          "id": "u6-total-return-2",
+          "type": "audit",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "New case: You invest $200 and earn 5% in each of two years. All gains stay invested.",
+          "stem": "What is the cumulative two-year return?",
+          "options": [
+            {
+              "text": "5%"
+            },
+            {
+              "text": "10%"
+            },
+            {
+              "text": "10.25%"
+            },
+            {
+              "text": "21%"
+            }
+          ],
+          "answer": 2,
+          "why": "$200 × 1.05² = $220.50, which is a gain of 10.25% on the original $200."
+        },
+        {
+          "id": "u6-total-return-3",
+          "type": "truefalse",
+          "termId": "stock",
+          "termIds": [
+            "stock"
+          ],
+          "story": "Worked example: An investment costs $100, ends the year worth $106, and pays $4 in cash. Ignoring costs and taxes, its total return is ($106 + $4 − $100) ÷ $100 = 10%. Leave all $110 invested and a further 10% gain takes it to $121.",
+          "stem": "A 20% gain followed by a 20% loss brings the investment back to its starting value.",
+          "answer": false,
+          "why": "$100 × 1.20 × 0.80 = $96, which is 4% below the starting value."
+        }
+      ]
+    },
+    {
+      "id": "u6-net-real-return",
+      "unit": 6,
+      "title": "Fees and inflation-adjusted returns",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-net-real-return-1",
+          "type": "scenario",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "Worked example: A $100 investment is worth $108 before costs at year-end. A $3 fee leaves $105, a 5% nominal net return. If prices rose 2%, the gain in purchasing power is 1.05 ÷ 1.02 − 1, about 2.94%. Ignore taxes.",
+          "stem": "Which closing value should you use to calculate the real return after fees?",
+          "options": [
+            {
+              "text": "$105 after fees"
+            },
+            {
+              "text": "$108 before fees"
+            },
+            {
+              "text": "The $3 fee"
+            },
+            {
+              "text": "The $100 starting value"
+            }
+          ],
+          "answer": 0,
+          "why": "Use the net ending value first, then adjust its growth for inflation."
+        },
+        {
+          "id": "u6-net-real-return-2",
+          "type": "audit",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "New case: A $200 investment ends at $212 before a $4 closing fee. Inflation is 3%. Ignore taxes.",
+          "stem": "What is the approximate real net return?",
+          "options": [
+            {
+              "text": "6%"
+            },
+            {
+              "text": "4%"
+            },
+            {
+              "text": "0.97%"
+            },
+            {
+              "text": "−1.00%"
+            }
+          ],
+          "answer": 2,
+          "why": "The net ending value is $208, a 4% nominal gain. The real net return is 1.04 ÷ 1.03 − 1, about 0.97%."
+        },
+        {
+          "id": "u6-net-real-return-3",
+          "type": "truefalse",
+          "termId": "expense ratio",
+          "termIds": [
+            "expense ratio"
+          ],
+          "story": "Worked example: A $100 investment is worth $108 before costs at year-end. A $3 fee leaves $105, a 5% nominal net return. If prices rose 2%, the gain in purchasing power is 1.05 ÷ 1.02 − 1, about 2.94%. Ignore taxes.",
+          "stem": "If the reported return already includes the fund fee, avoid subtracting that fee again.",
+          "answer": true,
+          "why": "Check which costs the report includes. Count each fee once."
+        }
+      ]
+    },
+    {
+      "id": "u6-drawdown",
+      "unit": 6,
+      "title": "Volatility and drawdown",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-drawdown-1",
+          "type": "scenario",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "Worked example: An account is worth $100, $125, $100, then $115. Drawdown uses the previous peak: the fall from $125 to $100 is 20%. The account still ends 15% above its initial value. Volatility describes how much returns vary; drawdown describes a decline from a peak.",
+          "stem": "What is the denominator for the drawdown from $125 to $100?",
+          "options": [
+            {
+              "text": "$125"
+            },
+            {
+              "text": "$100"
+            },
+            {
+              "text": "$115"
+            },
+            {
+              "text": "$25"
+            }
+          ],
+          "answer": 0,
+          "why": "Use the prior peak of $125 as the denominator."
+        },
+        {
+          "id": "u6-drawdown-2",
+          "type": "audit",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "New case: Fund values are $100, $160, $112, then $128.",
+          "stem": "What is the maximum drawdown in this series?",
+          "options": [
+            {
+              "text": "20%"
+            },
+            {
+              "text": "30%"
+            },
+            {
+              "text": "48%"
+            },
+            {
+              "text": "60%"
+            }
+          ],
+          "answer": 1,
+          "why": "The fall from $160 to $112 is $48. Dividing by the $160 peak gives 30%, the largest decline shown."
+        },
+        {
+          "id": "u6-drawdown-3",
+          "type": "truefalse",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund"
+          ],
+          "story": "Worked example: An account is worth $100, $125, $100, then $115. Drawdown uses the previous peak: the fall from $125 to $100 is 20%. The account still ends 15% above its initial value. Volatility describes how much returns vary; drawdown describes a decline from a peak.",
+          "stem": "Two funds that start and end at the same values must have the same maximum drawdown.",
+          "answer": false,
+          "why": "Maximum drawdown depends on the peaks and later troughs along each path."
+        }
+      ]
+    },
+    {
+      "id": "u6-asset-allocation",
+      "unit": 6,
+      "title": "Investment horizon and asset allocation",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u6-asset-allocation-1",
+          "type": "scenario",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "Worked example: A portfolio starts 60% in a stock fund and 40% in a bond fund. Stocks fall 20% and bonds gain 5%. With no trades or costs, the portfolio return is 60% × (−20%) + 40% × 5% = −10%. Diversification reduces dependence on a single exposure. Losses remain possible.",
+          "stem": "Tuition is due in six months, and a separate goal is ten years away. What should you assess first for the tuition money?",
+          "options": [
+            {
+              "text": "The deadline, access to cash, and risk of loss"
+            },
+            {
+              "text": "Which fund gained the most last year"
+            },
+            {
+              "text": "Which fund has the shortest ticker"
+            },
+            {
+              "text": "Which fund has the highest share price"
+            }
+          ],
+          "answer": 0,
+          "why": "Start with the payment date, access to the money, and whether a loss before that date would be affordable."
+        },
+        {
+          "id": "u6-asset-allocation-2",
+          "type": "audit",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "New case: A portfolio starts 25% in a stock fund and 75% in a bond fund. Their returns are −12% and 4%. Ignore costs; there are no trades.",
+          "stem": "What is the portfolio's return over the period?",
+          "options": [
+            {
+              "text": "−8%"
+            },
+            {
+              "text": "0%"
+            },
+            {
+              "text": "4%"
+            },
+            {
+              "text": "12%"
+            }
+          ],
+          "answer": 1,
+          "why": "25% × (−12%) + 75% × 4% = −3% + 3% = 0%."
+        },
+        {
+          "id": "u6-asset-allocation-3",
+          "type": "truefalse",
+          "termId": "stock fund",
+          "termIds": [
+            "stock fund",
+            "bond fund"
+          ],
+          "story": "Worked example: A portfolio starts 60% in a stock fund and 40% in a bond fund. Stocks fall 20% and bonds gain 5%. With no trades or costs, the portfolio return is 60% × (−20%) + 40% × 5% = −10%. Diversification reduces dependence on a single exposure. Losses remain possible.",
+          "stem": "Buying two funds that track the same stock index generally diversifies the portfolio across stocks and bonds.",
+          "answer": false,
+          "why": "Both funds still follow the same stocks. Look through the holdings to see which risks the portfolio actually bears."
         }
       ]
     }

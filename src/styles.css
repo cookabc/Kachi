@@ -2051,6 +2051,7 @@ dialog.sheet::backdrop {
   box-shadow: 0 2px 0 var(--line);
 }
 .claim {
+  white-space: pre-line;
   margin-bottom: 16px;
   padding: 14px 16px;
   border-radius: 18px;
@@ -2059,6 +2060,9 @@ dialog.sheet::backdrop {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
+}
+.question .bubble {
+  white-space: pre-line;
 }
 .match {
   display: grid;

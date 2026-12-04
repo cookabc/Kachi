@@ -3,7 +3,7 @@
 // establish terminology only; product mechanics are checked against Investor.gov.
 export const PACK = {
   packId: "investing-basics",
-  contentVersion: "2026.12.02-basics.2",
+  contentVersion: "2026.12.03-basics.3",
   title: "投资品种与下单",
   citationMode: "explicit",
 };
@@ -14,6 +14,7 @@ export const UNITS = [
   { id: 3, title: "基金里面装了什么", blurb: "看持仓，区分股票、债券和短期现金管理。", titleEn: "What does the fund hold?", blurbEn: "Equity, debt, and short-term cash management." },
   { id: 4, title: "看懂净值、价格和费用", blurb: "同一只基金，账面值、成交价和收费口径各不相同。", titleEn: "Value, price, and costs", blurbEn: "Separate what assets are worth, what you pay, and how fees are charged." },
   { id: 5, title: "读懂美股报价与下单", blurb: "先辨认买卖报价，再看订单何时生效、按什么条件成交。", titleEn: "Read stock quotes and orders", blurbEn: "Read both sides of a US stock quote and tell when an order activates and what price it can fill at." },
+  { id: 6, title: "收益、风险与组合", blurb: "算净回报，读懂回撤，按资金使用期限考虑资产配置。", titleEn: "Return, risk, and allocation", blurbEn: "Calculate net returns, read drawdowns, and match allocations to spending horizons." },
 ];
 
 // Each meaning has one identity. Aliases are spellings of that meaning;

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "packId": "t3-bonds-rates",
-  "contentVersion": "2026.11.01-t3.2",
+  "contentVersion": "2026.12.03-t3.3",
   "locale": "en-US",
-  "generatedAt": "2026.11.01-t3.2",
+  "generatedAt": "2026.12.03-t3.3",
   "units": [
     {
       "id": 1,
@@ -7191,6 +7191,85 @@
           ],
           "answer": 0,
           "why": "credit rating: An assessment of an issuer's ability to repay, graded from AAA down to D."
+        }
+      ]
+    },
+    {
+      "id": "u7-case-bond",
+      "unit": 7,
+      "title": "Case: Three rates on one bond",
+      "icon": "📋",
+      "review": true,
+      "application": true,
+      "prompts": [
+        {
+          "id": "u7-case-bond-1",
+          "type": "scenario",
+          "termId": "coupon",
+          "termIds": [
+            "coupon",
+            "principal"
+          ],
+          "story": "Fictional bond quote; amounts in dollars.\nFace value $1,000; two years remaining; a 4% coupon paid annually.\nThe bond has just paid a coupon and trades at $960. Assume all payments occur as scheduled and face value is repaid at maturity. Ignore taxes and fees.",
+          "stem": "How much coupon cash does the bond pay each year?",
+          "options": [
+            {
+              "text": "$40"
+            },
+            {
+              "text": "$38.40"
+            },
+            {
+              "text": "$4"
+            },
+            {
+              "text": "$960"
+            }
+          ],
+          "answer": 0,
+          "why": "Apply the 4% coupon rate to the $1,000 face value. The trading price does not change this fixed coupon payment."
+        },
+        {
+          "id": "u7-case-bond-2",
+          "type": "audit",
+          "termId": "yield",
+          "termIds": [
+            "yield",
+            "price",
+            "maturity"
+          ],
+          "story": "Fictional bond quote; amounts in dollars.\nFace value $1,000; two years remaining; a 4% coupon paid annually.\nThe bond has just paid a coupon and trades at $960. Assume all payments occur as scheduled and face value is repaid at maturity. Ignore taxes and fees.",
+          "stem": "Which value is closest to current yield?",
+          "options": [
+            {
+              "text": "3.84%"
+            },
+            {
+              "text": "4.00%"
+            },
+            {
+              "text": "4.17%"
+            },
+            {
+              "text": "6.19%"
+            }
+          ],
+          "answer": 2,
+          "why": "Current yield is the annual coupon divided by the price: $40 ÷ $960 ≈ 4.17%."
+        },
+        {
+          "id": "u7-case-bond-3",
+          "type": "truefalse",
+          "termId": "yield",
+          "termIds": [
+            "yield",
+            "coupon",
+            "maturity"
+          ],
+          "story": "Fictional bond quote; amounts in dollars.\nFace value $1,000; two years remaining; a 4% coupon paid annually.\nThe bond has just paid a coupon and trades at $960. Assume all payments occur as scheduled and face value is repaid at maturity. Ignore taxes and fees.",
+          "stem": "Under these assumptions, yield to maturity is higher than current yield because repayment at maturity exceeds the purchase price.",
+          "answer": true,
+          "why": "Discount $40 in one year and $1,040 in two years to the $960 price. The implied annual rate is about 6.19%, above the 4.17% current yield."
         }
       ]
     }

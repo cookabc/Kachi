@@ -122,6 +122,7 @@ export interface Lesson {
   title: string;
   icon: string;
   review: boolean;
+  application?: true;
   prompts: Exercise[];
 }
 
