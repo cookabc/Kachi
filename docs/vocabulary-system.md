@@ -59,7 +59,7 @@ the label directly, so an unlisted value would otherwise render nothing.
 
 ## 3. Cross-pack deduplication
 
-The 281 entries contain 244 distinct concept ids and 37 cross-pack repeats.
+The counts line above is verified against the content source by `test/doc-counts-freshness.test.ts`; cross-pack repeats make entries exceed distinct ids.
 Different meanings must not share an id just because their spelling matches.
 
 Rules:
