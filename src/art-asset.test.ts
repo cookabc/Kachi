@@ -12,6 +12,19 @@ describe("generated art assets", () => {
     // An empty manifest is the correct state before generation runs.
     expect(hasAsset("__probe")).toBe(false);
     expect(artAssetElement("__probe", "hero")).toBeNull();
+    expect(artAssetElement("constructor", "xs")).toBeNull();
+  });
+
+  it("uses the shared image's thumbnail for chips and loads full-size hero art eagerly", () => {
+    for (const chip of ["xs", "sm"] as const) {
+      const html = artAssetElement("bid", chip);
+      expect(html).toContain('src="/art/demand@128.webp"');
+      expect(html).toContain('loading="lazy"');
+    }
+    expect(artAssetElement("bid", "lg")).toContain('src="/art/demand.webp"');
+    const hero = artAssetElement("bid", "hero");
+    expect(hero).toContain('src="/art/demand.webp"');
+    expect(hero).toContain('loading="eager"');
   });
 
   it("keeps hand-written inline SVG when no asset exists", () => {

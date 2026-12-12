@@ -44,11 +44,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Art is 42+ generated images per pack; without webp here they would be
-        // fetched on every cold start instead of living in the offline bundle.
-        // Audio is 402 term clips (6MB). Without mp3 here the clips would be
-        // re-fetched on every cold start instead of living in the offline bundle.
-        globPatterns: ["**/*.{js,css,html,svg,json,woff2,webp,png,mp3}"],
+        // Offline course switching should work in the original tab as soon
+        // as installation finishes. Updates still wait for the user's prompt.
+        clientsClaim: true,
+        // Manifest icons are included by the plugin. Only cache the runtime
+        // media, not the social preview or the obsolete icon in art/.
+        globPatterns: ["**/*.{js,css,html,json,woff2,webp,mp3}", "apple-touch-icon.png"],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
     }),
@@ -56,5 +57,14 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    // Course and UI edits can reuse the cached React runtime. Both files
+    // remain eager and are counted together by scripts/verify-build.mjs.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }],
+        },
+      },
+    },
   },
 });

@@ -17,11 +17,11 @@ interface ArtEntry {
 const MANIFEST = artManifest as { concepts: Record<string, ArtEntry> };
 
 export function assetFor(id: string): ArtEntry | undefined {
-  return MANIFEST.concepts[id];
+  return Object.hasOwn(MANIFEST.concepts, id) ? MANIFEST.concepts[id] : undefined;
 }
 
 export function hasAsset(id: string): boolean {
-  return Boolean(MANIFEST.concepts[id]);
+  return Boolean(assetFor(id));
 }
 
 /** Pixel size per art slot; xs/sm are chips, lg is an answer tile, hero is the teach stage. */
@@ -31,7 +31,11 @@ export function artAssetElement(id: string, size: ArtSize): string | null {
   const entry = assetFor(id);
   if (!entry) return null;
   const px = SIZE_PX[size];
-  return `<img class="term-art-img ${size}" src="${entry.file}" width="${px}" height="${px}" alt="" decoding="async" loading="lazy" />`;
+  // The 128px variant covers 3× displays for both chip sizes. The teaching
+  // and home pair sit above the fold and should load before the lesson list.
+  const src = size === "xs" || size === "sm" ? entry.file.replace(/\.webp$/, "@128.webp") : entry.file;
+  const loading = size === "hero" ? "eager" : "lazy";
+  return `<img class="term-art-img ${size}" src="${src}" width="${px}" height="${px}" alt="" decoding="async" loading="${loading}" />`;
 }
 
 export { SIZE_PX };
