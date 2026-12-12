@@ -96,3 +96,32 @@ test("registry conceptCount 与各 pack 内容源一致", async () => {
     }
   }
 });
+
+test("both READMEs count the prompts and word pairs in each published language", () => {
+  const english = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  const chinese = fs.readFileSync(path.join(root, "README.zh-CN.md"), "utf8");
+  for (const locale of ["en-US", "zh-CN"]) {
+    const contrasts = new Set<string>();
+    let prompts = 0;
+    for (const { id, status } of packs) {
+      if (status === "planned") continue;
+      const course = JSON.parse(
+        fs.readFileSync(path.join(root, "content/packs", id, locale, "course.json"), "utf8"),
+      );
+      for (const lesson of course.lessons) prompts += lesson.prompts.length;
+      const ids = new Set(course.concepts.map((concept) => concept.id));
+      for (const { id, mixUp } of course.concepts) {
+        if (ids.has(mixUp) && id !== mixUp) contrasts.add([id, mixUp].sort().join("::"));
+      }
+    }
+    const pairs = contrasts.size;
+    if (
+      !english.includes(`${prompts.toLocaleString("en-US")} prompts`) ||
+      !chinese.includes(`${prompts} 道题`) ||
+      !english.includes(`${pairs} confusion pairs`) ||
+      !chinese.includes(`${pairs} 组易混词对`)
+    ) {
+      throw new Error(`README totals do not match ${locale}: ${prompts} prompts, ${pairs} pairs`);
+    }
+  }
+});

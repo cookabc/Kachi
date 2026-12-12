@@ -70,7 +70,7 @@ form.addEventListener("submit", (event) => {
   link.download = "kachi-reading-answers.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = new Intl.NumberFormat("zh-CN").format(filled) + " / " + questions.length + " 道已填写。答卷已导出。";
+  status.textContent = `${new Intl.NumberFormat("zh-CN").format(filled)} / ${questions.length} 道已填写。答卷已导出。`;
 });
 </script>
 </body>

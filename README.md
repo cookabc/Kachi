@@ -7,24 +7,25 @@ coupon / yield, hedge / pledge. In a headline, one wrong word flips the story,
 so every word arrives beside the twin it gets confused with, and every question
 is decided by the difference.
 
-**1 foundation pack + 7 reading levels · 281 entries (244 distinct meanings) · 167 confusion pairs · 159 lessons · 2,028 prompts.**
+**1 foundation pack + 7 reading levels · 281 entries (244 distinct meanings) · 167 confusion pairs · 159 lessons · 2,032 prompts.**
 Offline PWA, no account, progress stays on the device. English interface by
 default, 中文 one tap away. Live at [kachi-game.vercel.app](https://kachi-game.vercel.app).
 
 <p align="center">
-  <img src="docs/images/home.png" width="880" alt="Kachi home on desktop: the level picker, the next pair (rally vs selloff) and the learning path, with pair stickers either side">
+  <img src="docs/images/home.png" width="880" alt="Kachi home on desktop: the level picker, the next pair (rally vs selloff) and the learning path with lesson progress">
 </p>
 <p align="center">
-  <img src="docs/images/teach.png" width="300" alt="A twin teach card: rally and selloff side by side with art, IPA and audio, the trick that separates them, and a real example">
+  <img src="docs/images/teach.png" width="300" alt="A twin teach card: rally and selloff side by side with art, IPA and audio, the trick that separates them, and an example for each word">
 </p>
 
 ## How it works
 
-- **Twin teach cards.** A new pair shows up as two cards side by side: art,
-  IPA, recorded audio and a plain caption for each, plus the one-line trick that
-  separates them. Each pair is tagged with one of seven mix-up kinds, named so a
-  twelve-year-old gets them: Opposites, Which way?, Which moment?, Whole vs.
-  slice, Family, Look-alikes, Sentence buddies.
+- **Try a pair.** Tap either illustration on the home screen to hear the word
+  and preview its meaning. Start a lesson to add the pair to your album.
+- **Twin teach cards.** Each word has an illustration, IPA, audio and a short
+  definition. A tip and two example sentences show how the words differ.
+  Each pair carries one of seven labels, including Opposites, Look-alikes
+  and Sentence buddies.
 - **Questions decided by the twin.** Meaning, scenario and true/false items
   always offer the twin as a distractor, and fill-in word banks always contain
   it. A lesson interleaves its words (rally, selloff, slump, then round two)
@@ -35,12 +36,14 @@ default, 中文 one tap away. Live at [kachi-game.vercel.app](https://kachi-game
 - **Research and quant practice.** Level 5 has 36 original English report cases: 24
   in lessons and 12 fresh cases leading the six reviews. Diagnose flawed claims,
   check calculations, choose validation methods and judge what the evidence supports.
-- **No hearts, no failing.** A miss comes back once at the end of the lesson as
-  a rehearsal (no XP, no mastery credit). Combos reward runs; the hedgehog
-  mascot, a soft chime and a short vibration give feedback. All motion, sound
-  and haptics follow one Effects slider.
+- **Try again.** A missed question comes back once at the end of the lesson.
+  Correct retries earn no XP or mastery credit. The lesson summary shows
+  your best combo. The Effects slider controls the hedgehog’s animations,
+  feedback sounds and vibrations.
 - **Spaced review.** Mastery is tracked per pair on a 1, 3, 7, 14, 30, 60-day
   ladder. Due pairs appear on the home screen and are badged in the album.
+  Practice from a pair card targets that contrast. New scenario questions
+  stay in the lesson until the learner has attempted them.
 - **Three tabs.** _Learn_ is the path, with the next pair up front. _Pairs_ is
   an album of every confusion pair; unmet ones show as silhouettes. _Me_ holds
   your streak, the pairs you slip on most, language, effects and your data.
@@ -93,15 +96,17 @@ pnpm run generate:icons   # rebuild PNG icons from public/icon.svg (needs rsvg-c
 ## Notes
 
 - **Offline first.** Level 1's English edition is in the main bundle (about
-  519 kB initial JS against a 650 kB budget), so the first screen always
+  542 kB of initial JS, including the shared runtime, against a 650 kB budget), so the first screen always
   renders. Every other edition, including level 1 in Chinese, is a lazy chunk
   that the service worker precaches. If a stored Chinese preference cannot load,
-  the app falls back to the bundled English.
+  the app temporarily uses the bundled English edition and keeps the saved preference.
 - **Switching is atomic.** Level and language switch together only after the
   course has loaded. A failure keeps the current course and offers a retry
   inside the level picker. The chosen level and language are remembered.
 - **Your data.** Progress lives in IndexedDB on this device. Export and import
-  are under _Me_, and nothing is sent anywhere.
+  are under _Me_. You can compare completed lessons and XP before replacing
+  existing progress. If another tab has saved changes, export the current
+  session before reloading to avoid losing your work.
 - **Art.** Term art is transparent WebP. Generated images get their white
   ground removed by `scripts/strip-art-background.mjs`; interior whites survive
   and the drop shadow becomes translucent ink.
