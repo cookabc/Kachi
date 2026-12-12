@@ -78,7 +78,7 @@ export function idleFlow(): LessonFlow {
 
 export type FlowEvent =
   | { type: "startLesson"; lessonId: string }
-  | { type: "startPractice"; focusIds?: string[] }
+  | { type: "startPractice"; focusIds?: string[]; pairOnly?: boolean }
   | { type: "select"; value: string | boolean }
   | { type: "selectChip"; side: "left" | "right"; id: string }
   | { type: "submit"; latencyMs: number; answer?: string | boolean }
@@ -162,7 +162,7 @@ export function reduceFlow(state: FlowState, event: FlowEvent, ctx: FlowContext)
       if (!lesson || !isLessonUnlocked(learner, course, event.lessonId)) return keep(flow);
       const fresh = {
         ...startSession(course, event.lessonId, environment),
-        priorPaidExerciseIds: paidExerciseIds(learner),
+        priorPaidExerciseIds: paidExerciseIds(learner, course),
       };
       const plan = teachPlan(lesson, course);
       const base: LessonFlow = {
@@ -191,7 +191,7 @@ export function reduceFlow(state: FlowState, event: FlowEvent, ctx: FlowContext)
       const picked = practicePool(
         learner,
         course,
-        event.focusIds,
+        event.pairOnly && event.focusIds ? { pair: event.focusIds } : event.focusIds,
         PRACTICE_ROUND,
         environment.now(),
         environment.random,
@@ -199,7 +199,7 @@ export function reduceFlow(state: FlowState, event: FlowEvent, ctx: FlowContext)
       if (!picked.length) return keep(flow);
       const fresh = {
         ...startPracticeSession(picked, environment),
-        priorPaidExerciseIds: paidExerciseIds(learner),
+        priorPaidExerciseIds: paidExerciseIds(learner, course),
       };
       const first = currentExercise(course, fresh);
       if (!first) return keep(flow);

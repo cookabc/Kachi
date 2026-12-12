@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { loadCourse, PACKS } from "./course";
 import type { AttemptEvent, Course, LearnerState } from "./domain";
 import {
   applyAnswer,
@@ -8,6 +9,7 @@ import {
   missHistory,
   startSession,
 } from "./engine";
+import { coursePairs } from "./pairs";
 import { authoredCourse as course } from "./test-fixtures/authored-course";
 
 // "Verified mastery" is a product promise: three correct answers in a row, in
@@ -38,23 +40,11 @@ function correctAnswerFor(exercise: { type: string; answer?: unknown; options?: 
 function playLessonClean(course: Course, state: LearnerState, lessonId: string) {
   let session = startSession(course, lessonId, environment);
   let working = state;
-  for (let i = 0; i < session.promptIds.length; i += 1) {
-    const exercise = course.lessons
-      .flatMap((lesson) => lesson.prompts)
-      .find((prompt) => prompt.id === session.promptIds[session.index]);
-    if (!exercise) break;
-    const pairs = exercise.pairs?.map((pair) => [pair.id, pair.id] as [string, string]);
-    const result = applyAnswer(
-      course,
-      working,
-      session,
-      correctAnswerFor(exercise),
-      environment,
-      pairs?.[0] ? { confusionPair: pairs[0] } : {},
-    );
+  const lesson = course.lessons.find((item) => item.id === lessonId)!;
+  for (const exercise of lesson.prompts) {
+    const result = applyAnswer(course, working, session, correctAnswerFor(exercise), environment);
     working = result.state;
     session = result.session;
-    if (session.index >= session.promptIds.length) break;
   }
   return working;
 }
@@ -97,18 +87,19 @@ describe("verified mastery is reachable", () => {
     expect(isFirstEncounter(state, scenario, session)).toBe(false);
   });
 
-  it("reaches verified mastery for a pair after clean lessons", () => {
-    // Three clean runs over the same confusion pair, which is what a learner
-    // does by playing unit 1 then its review lesson.
-    let state = emptyLearnerState();
-    for (const lessonId of ["u1l1", "u1l2", "u1r"]) {
-      state = playLessonClean(course, state, lessonId);
+  it.each(PACKS)("can verify every pair in $id with first-encounter scenario evidence", async (pack) => {
+    for (const lang of ["en-US", "zh-CN"] as const) {
+      const published = await loadCourse(pack.id, lang);
+      let learner = emptyLearnerState();
+      for (const lesson of published.lessons) {
+        learner = playLessonClean(published, learner, lesson.id);
+      }
+      for (const pair of coursePairs(published)) {
+        const evidence = learner.mastery[pair.id];
+        expect(evidence?.unseenScenarioCorrect, `${lang} ${pair.id} needs a scenario`).toBe(true);
+        expect(isVerifiedMastery(evidence), `${lang} ${pair.id}`).toBe(true);
+      }
     }
-
-    const verified = Object.values(state.mastery).filter((entry) => isVerifiedMastery(entry));
-    expect(verified.length).toBeGreaterThan(0);
-    // The scenario evidence flag must be set.
-    expect(Object.values(state.mastery).some((entry) => entry.unseenScenarioCorrect)).toBe(true);
   });
 
   it("still withholds verified mastery when evidence is one format only", () => {

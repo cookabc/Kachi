@@ -147,6 +147,8 @@ export interface Course {
 export interface AttemptEvent {
   eventId: string;
   deviceId: string;
+  /** Exercise ids are local to a pack. Older backups only carried contentVersion. */
+  packId?: string;
   contentVersion: string;
   engineVersion: string;
   exerciseId: string;
@@ -195,6 +197,8 @@ export interface LearnerState {
 export interface SessionState {
   lessonId: string;
   mode: "lesson" | "practice";
+  /** Identifies a lesson's first-encounter evidence across language switches. */
+  packId?: string;
   promptIds: string[];
   index: number;
   results: AttemptEvent[];

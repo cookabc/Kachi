@@ -59,6 +59,34 @@ export function pairStrength(mastery: MasteryState | undefined): 0 | 1 | 2 | 3 {
   return 0;
 }
 
+/** One miss per contrast per graded attempt, even when both words were in the question. */
+export function missedPairs(state: LearnerState, course: Course) {
+  const pairByTerm = new Map(
+    course.concepts.map((term) => [term.id, pairIdForConcepts(term.id, term.mixUp)]),
+  );
+  const records = new Map<string, { conceptId: string; misses: number; last: number }>();
+  for (const attempt of state.attempts) {
+    if (attempt.correct || attempt.isRetry) continue;
+    const counted = new Set<string>();
+    for (const conceptId of attempt.conceptIds) {
+      const pair = pairByTerm.get(conceptId);
+      if (!pair || counted.has(pair)) continue;
+      // A term can have a different twin in another course.
+      if (attempt.confusionPairId && attempt.exerciseType !== "match" && attempt.confusionPairId !== pair)
+        continue;
+      counted.add(pair);
+      const prior = records.get(pair);
+      const last = Date.parse(attempt.occurredAt);
+      records.set(pair, {
+        conceptId,
+        misses: (prior?.misses ?? 0) + 1,
+        last: Math.max(last, prior?.last ?? last),
+      });
+    }
+  }
+  return [...records.values()].sort((a, b) => b.misses - a.misses || b.last - a.last);
+}
+
 /** Pairs of this course whose review date has passed. */
 export function duePairs(state: LearnerState, course: Course, now: Date): Pair[] {
   return coursePairs(course).filter((pair) => {

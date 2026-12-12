@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packId": "hedge-or-pledge",
-  "contentVersion": "2026.11.15-en-US-identity.1",
+  "contentVersion": "2026.12.12-en-US-scenarios.1",
   "locale": "en-US",
   "generatedAt": "2026-10-03T10:00:00.000Z",
   "units": [
@@ -3451,6 +3451,66 @@
           ],
           "answer": "premium",
           "why": "Ticket price of the put. Notional would be the size of stock it covers."
+        },
+        {
+          "id": "u3ri",
+          "type": "scenario",
+          "termId": "notional",
+          "termIds": [
+            "notional"
+          ],
+          "story": "A trade confirmation shows $2,000 paid for an option. A separate column lists $100,000, the value of the shares it covers.",
+          "stem": "Which heading belongs above the $100,000 column?",
+          "options": [
+            {
+              "text": "Premium",
+              "art": "premium"
+            },
+            {
+              "text": "Notional",
+              "art": "notional"
+            },
+            {
+              "text": "Liquidity",
+              "art": "liquidity"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            }
+          ],
+          "answer": 1,
+          "why": "The notional measures the size of the underlying position. The $2,000 paid for the option is its premium."
+        },
+        {
+          "id": "u3rj",
+          "type": "scenario",
+          "termId": "premium",
+          "termIds": [
+            "premium"
+          ],
+          "story": "A bond priced at $100 pays $5 a year. The same report shows a put bought for $3 per share.",
+          "stem": "Which term labels the $3 per share?",
+          "options": [
+            {
+              "text": "Yield",
+              "art": "yield"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            },
+            {
+              "text": "Premium",
+              "art": "premium"
+            },
+            {
+              "text": "Notional",
+              "art": "notional"
+            }
+          ],
+          "answer": 2,
+          "why": "The $3 is the premium paid for the put. The bond’s current yield is the annual $5 payment divided by its $100 price, or 5%."
         }
       ]
     },
@@ -4696,6 +4756,36 @@
           "why": "Two borrowing words, two derivative words. Don't let the nickname do the thinking."
         },
         {
+          "id": "u5ri",
+          "type": "scenario",
+          "termId": "capital gains",
+          "termIds": [
+            "capital gains"
+          ],
+          "story": "In a US example, an investor sells shares for $4 million. The adjusted basis was $1 million. A second investor keeps their own shares and borrows against them.",
+          "stem": "Which heading fits the $3 million difference in the seller’s records?",
+          "options": [
+            {
+              "text": "Buy-borrow-die",
+              "art": "buy-borrow-die"
+            },
+            {
+              "text": "Securities-backed loan",
+              "art": "securities-backed loan"
+            },
+            {
+              "text": "Pledge",
+              "art": "pledge"
+            },
+            {
+              "text": "Capital gains",
+              "art": "capital gains"
+            }
+          ],
+          "answer": 3,
+          "why": "The sale proceeds exceeded the adjusted basis by $3 million. That difference is a capital gain. Buy-borrow-die describes a pattern of holding assets and borrowing against them."
+        },
+        {
           "id": "u5rf",
           "type": "scenario",
           "termId": "swap",
@@ -5425,6 +5515,36 @@
           ],
           "answer": 0,
           "why": "The buyer is the central bank, the money is newly created, the target is bonds. That triple is QE."
+        },
+        {
+          "id": "u6rj",
+          "type": "scenario",
+          "termId": "inflation",
+          "termIds": [
+            "inflation"
+          ],
+          "story": "A borrower pays 5% a year on a loan. Over the same year, prices across the economy keep rising. A representative basket of goods that cost $100 now costs $106.",
+          "stem": "Which term describes the 6% increase in the cost of the basket?",
+          "options": [
+            {
+              "text": "Interest rate",
+              "art": "interest rate"
+            },
+            {
+              "text": "Inflation",
+              "art": "inflation"
+            },
+            {
+              "text": "Yield",
+              "art": "yield"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            }
+          ],
+          "answer": 1,
+          "why": "The basket tracks the general rise in prices, or inflation. The 5% on the loan is the interest rate."
         }
       ]
     },

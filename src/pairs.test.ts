@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { course } from "./course";
 import { emptyLearnerState } from "./engine";
-import { coursePairs, duePairs, isPairMet, lessonPairs, pairStrength } from "./pairs";
+import { coursePairs, duePairs, isPairMet, lessonPairs, missedPairs, pairStrength } from "./pairs";
 import { authoredCourse } from "./test-fixtures/authored-course";
 
 describe("course pairs", () => {
@@ -22,6 +22,32 @@ describe("course pairs", () => {
     expect(isPairMet(state, pair)).toBe(false);
     state.seenConceptIds = [pair.a, pair.b];
     expect(isPairMet(state, pair)).toBe(true);
+  });
+
+  it("counts both directions of a missed pair, without counting one attempt twice", () => {
+    const state = emptyLearnerState();
+    const attempt = {
+      eventId: "1",
+      deviceId: "test",
+      contentVersion: "test",
+      engineVersion: "test",
+      exerciseId: "test",
+      conceptIds: ["rally"],
+      exerciseType: "meaning" as const,
+      answer: "",
+      correct: false,
+      hintUsed: false,
+      latencyMs: 200,
+      occurredAt: "2026-12-10T00:00:00Z",
+    };
+    state.attempts = [
+      attempt,
+      { ...attempt, conceptIds: ["selloff"] },
+      { ...attempt, conceptIds: ["rally", "selloff"], exerciseType: "match" },
+      { ...attempt, isRetry: true },
+      { ...attempt, confusionPairId: "rally::slump" },
+    ];
+    expect(missedPairs(state, course)).toMatchObject([{ misses: 3 }]);
   });
 
   it("reads strength from the engine's own ladder", () => {

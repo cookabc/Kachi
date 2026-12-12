@@ -78,6 +78,7 @@ export function startSession(course: Course, lessonId: string, environment: Envi
 
   return {
     lessonId,
+    packId: course.packId,
     mode: "lesson",
     // Deliberately copy IDs: retry behavior must never mutate published content.
     promptIds: lesson.prompts.map((prompt) => prompt.id),
@@ -119,16 +120,50 @@ export function unlockedUnitIds(state: LearnerState, course: Course): number[] {
   return [...ids].sort((a, b) => a - b);
 }
 
+// Before attempts carried packId, published content versions were dated and
+// ended in a pack tag (e.g. "-t1.3"). Only the hand-written pack used locale
+// tags. Keep this historical lookup independent of future course editions.
+const LEGACY_PACKS = new Map([
+  ["basics", "investing-basics"],
+  ["t1", "t1-finance-news"],
+  ["t2", "t2-company-earnings"],
+  ["t3", "t3-bonds-rates"],
+  ["t4", "t4-forex-macro"],
+  ["t5", "t5-quant-research"],
+  ["t7", "t7-options"],
+  ["legacy", "hedge-or-pledge"],
+  ["en", "hedge-or-pledge"],
+  ["zh", "hedge-or-pledge"],
+]);
+
+function attemptPackId(attempt: AttemptEvent): string | undefined {
+  if (attempt.packId) return attempt.packId;
+  const tag = /^\d{4}\.\d{2}\.\d{2}-([a-z0-9]+)\b/.exec(attempt.contentVersion)?.[1];
+  return tag && LEGACY_PACKS.get(tag);
+}
+
+// Unrecognized historical versions retain their original, conservative
+// behavior: avoid paying an exercise twice if its origin is uncertain.
+function belongsToPack(attempt: AttemptEvent, packId: string | undefined): boolean {
+  const origin = attemptPackId(attempt);
+  return !origin || !packId || origin === packId;
+}
+
+function exerciseKey(attempt: AttemptEvent): string {
+  return `${attemptPackId(attempt) ?? ""}/${attempt.exerciseId}`;
+}
+
 /**
- * Exercises that have already paid the one-time +10 for a correct answer.
+ * Exercises in this pack that already paid the one-time +10 for a correct answer.
  * A later session — a replay, or the same lesson after a reload — must not
  * pay that exercise again.
  */
-export function paidExerciseIds(state: LearnerState): string[] {
+export function paidExerciseIds(state: LearnerState, course: Course): string[] {
   const ids: string[] = [];
   const seen = new Set<string>();
   for (const attempt of state.attempts) {
     if (!attempt.correct || attempt.isRetry || seen.has(attempt.exerciseId)) continue;
+    if (!belongsToPack(attempt, course.packId)) continue;
     seen.add(attempt.exerciseId);
     ids.push(attempt.exerciseId);
   }
@@ -149,18 +184,16 @@ export function compactAttempts(attempts: AttemptEvent[], max = MAX_ATTEMPT_LOG)
   if (attempts.length <= max) return attempts;
   const tailStart = attempts.length - max;
   const tail = attempts.slice(tailStart);
-  const exerciseInTail = new Set(tail.map((attempt) => attempt.exerciseId));
-  const paidInTail = new Set(
-    tail.filter((attempt) => attempt.correct && !attempt.isRetry).map((attempt) => attempt.exerciseId),
-  );
+  const exerciseInTail = new Set(tail.map(exerciseKey));
+  const paidInTail = new Set(tail.filter((attempt) => attempt.correct && !attempt.isRetry).map(exerciseKey));
   const firstIndex = new Map<string, number>();
   const firstPaidIndex = new Map<string, number>();
   const latestConceptIndex = new Map<string, number>();
   attempts.forEach((attempt, index) => {
-    if (!firstIndex.has(attempt.exerciseId)) firstIndex.set(attempt.exerciseId, index);
+    const key = exerciseKey(attempt);
+    if (!firstIndex.has(key)) firstIndex.set(key, index);
     if (attempt.isRetry) return;
-    if (attempt.correct && !firstPaidIndex.has(attempt.exerciseId))
-      firstPaidIndex.set(attempt.exerciseId, index);
+    if (attempt.correct && !firstPaidIndex.has(key)) firstPaidIndex.set(key, index);
     for (const conceptId of attempt.conceptIds) latestConceptIndex.set(conceptId, index);
   });
   const keep = new Set<number>();
@@ -209,6 +242,12 @@ function addDays(date: Date, days: number): string {
   return next.toISOString();
 }
 
+export function hasAttempted(state: LearnerState, exerciseId: string, packId: string | undefined): boolean {
+  return state.attempts.some(
+    (attempt) => attempt.exerciseId === exerciseId && belongsToPack(attempt, packId),
+  );
+}
+
 /**
  * Whether this scenario is one the learner has never answered before.
  *
@@ -220,7 +259,7 @@ export function isFirstEncounter(state: LearnerState, exercise: Exercise, sessio
   // Practice deliberately re-drills known prompts; only a lesson presents a
   // prompt in its intended place in the curriculum.
   if (session.mode !== "lesson") return false;
-  return !state.attempts.some((attempt) => attempt.exerciseId === exercise.id);
+  return !hasAttempted(state, exercise.id, session.packId);
 }
 
 /**
@@ -280,7 +319,7 @@ export function nextMasteryFor(
   // A rehearsal changes nothing at all — not even the review date. The clock
   // on this pair was set by the mistake, and re-answering inside the same
   // session must not push it out.
-  if (quality === "rehearsal" && previous) return previous;
+  if (quality === "rehearsal") return previous;
   const base: MasteryState = previous ?? {
     confusionPairId: attempt.confusionPairId,
     consecutiveCorrect: 0,
@@ -370,7 +409,7 @@ export function applyAnswer(
   // Derived, not trusted from the caller: whether this prompt already has a
   // result in this session is a property of the session, and a caller that
   // forgot to pass isRetry would silently inflate mastery and XP.
-  const isRetry = options.isRetry ?? isRequeuedPrompt(session);
+  const isRetry = options.isRetry || isRequeuedPrompt(session);
   const concept = course.concepts.find((item) => item.id === exercise.termId);
   const now = environment.now();
   // A match mispair names the two chips the player actually confused. Raw chip
@@ -381,6 +420,7 @@ export function applyAnswer(
   const attempt: AttemptEvent = {
     eventId: environment.eventId(),
     deviceId: environment.deviceId,
+    packId: course.packId,
     contentVersion: course.contentVersion,
     engineVersion: ENGINE_VERSION,
     exerciseId: exercise.id,
@@ -419,6 +459,7 @@ export function applyAnswer(
   const flawless =
     completesLesson &&
     attempt.correct &&
+    !attempt.isRetry &&
     session.results.every((result) => result.correct && !result.isRetry);
   const nextSession: SessionState = {
     ...session,
@@ -441,7 +482,8 @@ export function applyAnswer(
   // fresh session; without this check the same correct answers would pay +10
   // again every time the lesson is opened.
   const alreadyPaid = state.attempts.some(
-    (item) => item.exerciseId === exercise.id && item.correct && !item.isRetry,
+    (item) =>
+      item.exerciseId === exercise.id && item.correct && !item.isRetry && belongsToPack(item, course.packId),
   );
   const paysXp = !attempt.isRetry && attempt.correct && !alreadyPaid;
 
@@ -465,7 +507,7 @@ export function applyAnswer(
 export function duePairIds(state: LearnerState, now: Date): string[] {
   return Object.values(state.mastery)
     .filter((item) => item.dueAt && new Date(item.dueAt).getTime() <= now.getTime())
-    .sort((a, b) => (a.dueAt ?? "").localeCompare(b.dueAt ?? ""))
+    .sort((a, b) => Date.parse(a.dueAt ?? "") - Date.parse(b.dueAt ?? ""))
     .map((item) => item.confusionPairId);
 }
 

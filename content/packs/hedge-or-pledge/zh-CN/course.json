@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packId": "hedge-or-pledge",
-  "contentVersion": "2026.11.15-zh-CN-identity.1",
+  "contentVersion": "2026.12.12-zh-CN-scenarios.1",
   "locale": "zh-CN",
   "generatedAt": "2026-10-27T07:00:00.000Z",
   "units": [
@@ -3451,6 +3451,66 @@
           ],
           "answer": "premium",
           "why": "put 的票价。notional 会是它覆盖的股票规模。"
+        },
+        {
+          "id": "u3ri",
+          "type": "scenario",
+          "termId": "notional",
+          "termIds": [
+            "notional"
+          ],
+          "story": "一张成交单显示，买入期权花了 2,000 美元。另一栏写着 100,000 美元，表示这份期权对应的股票价值。",
+          "stem": "100,000 美元这一栏该用哪个英文标题？",
+          "options": [
+            {
+              "text": "Premium",
+              "art": "premium"
+            },
+            {
+              "text": "Notional",
+              "art": "notional"
+            },
+            {
+              "text": "Liquidity",
+              "art": "liquidity"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            }
+          ],
+          "answer": 1,
+          "why": "Notional 表示期权对应的标的规模。买入这份期权支付的 2,000 美元是 premium。"
+        },
+        {
+          "id": "u3rj",
+          "type": "scenario",
+          "termId": "premium",
+          "termIds": [
+            "premium"
+          ],
+          "story": "报告中，一只债券现价 100 美元，每年付息 5 美元。报告还列出一份看跌期权，买入时每股支付了 3 美元。",
+          "stem": "每股 3 美元对应哪个词？",
+          "options": [
+            {
+              "text": "Yield",
+              "art": "yield"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            },
+            {
+              "text": "Premium",
+              "art": "premium"
+            },
+            {
+              "text": "Notional",
+              "art": "notional"
+            }
+          ],
+          "answer": 2,
+          "why": "每股 3 美元是买入看跌期权支付的权利金（premium）。债券的当期收益率（current yield）是年票息 5 美元除以价格 100 美元，等于 5%。"
         }
       ]
     },
@@ -4696,6 +4756,36 @@
           "why": "两个借钱词，两个衍生品词。别让外号替你思考。"
         },
         {
+          "id": "u5ri",
+          "type": "scenario",
+          "termId": "capital gains",
+          "termIds": [
+            "capital gains"
+          ],
+          "story": "在一个美国案例中，一名投资者以 400 万美元卖出股票，调整后的计税基础为 100 万美元。另一名投资者继续持股，用股票作抵押借款。",
+          "stem": "卖方记录中的 300 万美元差额应归在哪一栏？",
+          "options": [
+            {
+              "text": "Buy-borrow-die",
+              "art": "buy-borrow-die"
+            },
+            {
+              "text": "Securities-backed loan",
+              "art": "securities-backed loan"
+            },
+            {
+              "text": "Pledge",
+              "art": "pledge"
+            },
+            {
+              "text": "Capital gains",
+              "art": "capital gains"
+            }
+          ],
+          "answer": 3,
+          "why": "出售所得比调整后的计税基础高出 300 万美元，这笔差额是资本利得（capital gains）。Buy-borrow-die 描述的是继续持有资产并以其作抵押借款的模式。"
+        },
+        {
           "id": "u5rf",
           "type": "scenario",
           "termId": "swap",
@@ -5425,6 +5515,36 @@
           ],
           "answer": 0,
           "why": "买家是央行、钱是新造的、标的是债券——三条都对上才是 QE。"
+        },
+        {
+          "id": "u6rj",
+          "type": "scenario",
+          "termId": "inflation",
+          "termIds": [
+            "inflation"
+          ],
+          "story": "一笔贷款的年利率是 5%。同一年里，物价普遍持续上涨，过去花 100 美元能买到的一篮子代表性商品，现在要花 106 美元。",
+          "stem": "这篮子商品 6% 的涨幅反映了什么？",
+          "options": [
+            {
+              "text": "Interest rate",
+              "art": "interest rate"
+            },
+            {
+              "text": "Inflation",
+              "art": "inflation"
+            },
+            {
+              "text": "Yield",
+              "art": "yield"
+            },
+            {
+              "text": "Duration",
+              "art": "duration"
+            }
+          ],
+          "answer": 1,
+          "why": "这一篮子商品反映了物价的整体上涨，也就是 inflation（通胀）。贷款的 5% 则是 interest rate（利率）。"
         }
       ]
     },

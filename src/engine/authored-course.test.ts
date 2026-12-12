@@ -28,7 +28,7 @@ describe("migrated Hedge or Pledge course", () => {
     expect(course.lessons).toHaveLength(23);
     expect(course.concepts).toHaveLength(40);
     expect(new Set(course.lessons.flatMap((lesson) => lesson.prompts.map((prompt) => prompt.id))).size).toBe(
-      208,
+      212,
     );
     expect(validateCourse(course)).toEqual([]);
     expect(course.units[0].title).toBe("对冲还是质押");

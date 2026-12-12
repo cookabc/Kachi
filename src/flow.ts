@@ -1,5 +1,5 @@
 import type { Concept, Course, Exercise, LearnerState, SessionState } from "./domain";
-import { duePairIds, isLessonUnlocked, recentMissTermIds } from "./engine";
+import { duePairIds, hasAttempted, isLessonUnlocked, pairIdForConcepts, recentMissTermIds } from "./engine";
 import { findConcept } from "./vocabulary";
 
 export const PRACTICE_ROUND = 10;
@@ -93,19 +93,18 @@ export function twinOf(course: Course, id: string): string | undefined {
 }
 
 /**
- * Pair leads, in order: the terms that open a teach card. Kachi teaches a word
- * together with the word it gets confused with, so a term whose twin already
- * appeared on an earlier card (selloff, after rally/selloff) needs no card of
- * its own. `covered` carries what earlier lessons already showed.
+ * Deduplicate contrasts, not words. Seeing rally/selloff also covers
+ * selloff/rally, but inflation/interest rate cannot teach interest rate/yield.
+ * `covered` carries what earlier lessons in this unit already showed.
  */
 function pairLeads(course: Course, ids: string[], covered: Set<string>): string[] {
   const leads: string[] = [];
   for (const id of ids) {
-    if (covered.has(id)) continue;
-    leads.push(id);
-    covered.add(id);
     const twin = twinOf(course, id);
-    if (twin) covered.add(twin);
+    const key = twin ? pairIdForConcepts(id, twin) : id;
+    if (covered.has(key)) continue;
+    leads.push(id);
+    covered.add(key);
   }
   return leads;
 }
@@ -162,64 +161,79 @@ export function lessonPair(course: Course, lessonId: string): { a: string; b: st
   return null;
 }
 
-// Practice pool: focus (explicit, then due confusion pairs, then recent misses)
-// sorts weak prompts first; the pool is capped at unlocked lessons, plus the
-// first two lessons kept open as the fresh-player seed. `now` is injectable
-// for deterministic tests.
-//
-// The seed is "the first two lessons of this course", not the literal ids
-// "u1l1"/"u1l2": hardcoded ids silently produced an empty practice round for
-// any pack that names its lessons differently.
+// An explicit request wins over scheduled reviews, then recent misses.
+// Prioritize prompts that actually update the requested pair. A shared word
+// can occur in many other contrasts, or as one chip of a matching exercise.
 export function practicePool(
   state: LearnerState,
   course: Course,
-  focusIds?: string[],
+  request?: string[] | { pair: string[] },
   roundSize = PRACTICE_ROUND,
   now: Date = new Date(),
   random: () => number = Math.random,
 ): string[] {
-  const seedIds = new Set(course.lessons.slice(0, 2).map((lesson) => lesson.id));
-  const due = new Set(duePairIds(state, now));
-  const focus = new Set<string>(focusIds ?? []);
-  if (!focus.size) {
-    // Pair ids are "a::b" concept-id keys. An observed match mispair may not
-    // be any published concept's canonical mixUp pair, so focus both halves
-    // directly instead of only mapping canonical pairs back to concepts.
-    due.forEach((pairId) => {
-      pairId.split("::").forEach((id) => {
-        if (conceptOf(course, id)) focus.add(id);
-      });
-    });
-  }
-  if (!focus.size)
-    recentMissTermIds(state).forEach((id) => {
-      focus.add(id);
-    });
-
-  const available = course.lessons
-    .filter((lesson) => isLessonUnlocked(state, course, lesson.id) || seedIds.has(lesson.id))
-    .flatMap((lesson) => lesson.prompts);
-  let pool: Exercise[];
+  const pairByTerm = new Map(
+    course.concepts.map((term) => [term.id, pairIdForConcepts(term.id, term.mixUp)]),
+  );
+  const focusIds = Array.isArray(request) ? request : request?.pair;
+  const focus = new Set(focusIds?.filter((id) => pairByTerm.has(id)));
+  const targets = new Set<string>();
   if (focus.size) {
-    const weak = available.filter((prompt) => realTermIds(prompt, course).some((id) => focus.has(id)));
-    const weakIds = new Set(weak.map((prompt) => prompt.id));
-    const rest = available.filter((prompt) => !weakIds.has(prompt.id));
-    pool = shuffle(weak, random).concat(shuffle(rest, random));
+    // Two missed words may belong to different pairs. Only a pair card
+    // requests the exact contrast, even if the identifiers happen to match.
+    if (!Array.isArray(request) && focus.size === 2) {
+      const [a, b] = focus;
+      targets.add(pairIdForConcepts(a, b));
+    }
   } else {
-    pool = shuffle(
-      course.lessons.filter((lesson) => seedIds.has(lesson.id)).flatMap((lesson) => lesson.prompts),
-      random,
-    );
+    // Preserve overdue order, including observed (noncanonical) mispairs.
+    for (const pair of duePairIds(state, now)) {
+      const [a, b] = pair.split("::");
+      if (!pairByTerm.has(a) || !pairByTerm.has(b)) continue;
+      targets.add(pair);
+      focus.add(a).add(b);
+    }
+    if (!focus.size) {
+      for (const id of recentMissTermIds(state)) if (pairByTerm.has(id)) focus.add(id);
+    }
   }
-  const picked: string[] = [];
-  const seenIds = new Set<string>();
-  for (const prompt of pool) {
-    if (picked.length >= roundSize) break;
-    if (seenIds.has(prompt.id)) continue;
-    seenIds.add(prompt.id);
-    picked.push(prompt.id);
+
+  const pairFor = (prompt: Exercise) => prompt.termId && pairByTerm.get(prompt.termId);
+  const available: Exercise[] = [];
+  const known = new Set(state.seenConceptIds);
+  course.lessons.forEach((lesson, index) => {
+    const unlocked = index < 2 || isLessonUnlocked(state, course, lesson.id);
+    for (const prompt of lesson.prompts) {
+      if (unlocked) {
+        // Only a lesson can earn first-encounter evidence. Even completed
+        // lessons may have gained new scenarios in a content update.
+        if (prompt.type !== "scenario" || hasAttempted(state, prompt.id, course.packId))
+          available.push(prompt);
+      } else if (prompt.type === "meaning" && prompt.termId && focus.has(prompt.termId)) {
+        // A term met in another course can be due here before its lesson
+        // unlocks. Allow its basic definition only, never the locked lesson.
+        if (known.has(prompt.termId)) available.push(prompt);
+      }
+    }
+  });
+
+  const shuffled = shuffle(available, random);
+  const related = shuffled.filter((prompt) => prompt.termIds.some((id) => focus.has(id)));
+  const exact = related.filter((prompt) => {
+    const pair = pairFor(prompt);
+    return pair && targets.has(pair);
+  });
+  const pool = exact.length ? exact : related.length ? related : shuffled;
+
+  // A ten-question round should reach ten due pairs before repeating any.
+  // If no exercise scores the exact contrast, cover the individual terms.
+  const picked = new Set<string>();
+  for (const id of exact.length ? targets : focus) {
+    const first = pool.find((prompt) => (exact.length ? pairFor(prompt) : prompt.termId) === id);
+    if (first) picked.add(first.id);
   }
-  return picked;
+  for (const prompt of pool) picked.add(prompt.id);
+  return [...picked].slice(0, Math.max(0, roundSize));
 }
 
 // Live match judging: a correct pair locks (the last one judges the prompt

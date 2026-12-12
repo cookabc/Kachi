@@ -567,6 +567,40 @@ describe("retries are rehearsals, not evidence", () => {
     expect(replay.attempt.isRetry).toBe(true);
   });
 
+  it("cannot turn a repeated prompt into grading evidence by sending isRetry false", () => {
+    const missed = applyAnswer(
+      course,
+      emptyLearnerState(),
+      startPracticeSession(["one"], environment),
+      "wrong",
+      environment,
+    );
+    const replay = applyAnswer(
+      course,
+      missed.state,
+      requeuePrompt(missed.session, "one"),
+      "right",
+      environment,
+      { isRetry: false },
+    );
+    expect(replay.attempt.isRetry).toBe(true);
+    expect(replay.state.xp).toBe(0);
+    expect(replay.state.mastery).toEqual(missed.state.mastery);
+  });
+
+  it("does not create a new mastery entry from a rehearsal with no prior pair evidence", () => {
+    const replay = applyAnswer(
+      course,
+      emptyLearnerState(),
+      startPracticeSession(["one"], environment),
+      "right",
+      environment,
+      { isRetry: true },
+    );
+    expect(replay.state.mastery).toEqual({});
+    expect(replay.state.xp).toBe(0);
+  });
+
   it("does not let a replay restore the mastery it just lost", () => {
     const { first, replay } = missThenReplay();
     const afterMiss = first.state.mastery["hedge::pledge"];
