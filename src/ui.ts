@@ -186,8 +186,10 @@ export interface UiText {
   panelLoadFailed: string;
   reloadPage: string;
   storageUnavailable: string;
+  storageConflict: string;
   storageSaveFailed: string;
   retrySave: string;
+  saving: string;
   doc: { title: string; description: string };
 }
 
@@ -362,9 +364,11 @@ export const UI: Record<Lang, UiText> = {
     retryLoad: "重试",
     panelLoadFailed: "暂时打不开这个页面。联网后刷新，进度不会丢。",
     reloadPage: "刷新页面",
-    storageUnavailable: "这台设备暂时读不到学习记录，这次的进度可能存不下来。",
+    storageUnavailable: "无法读取学习记录。请导出本次进度，刷新后重试。",
+    storageConflict: "另一个页面已保存新进度。请先导出本页记录，再刷新查看最新进度。",
     storageSaveFailed: "学习进度暂未保存。请重试，或在「我的」导出进度。",
     retrySave: "重试保存",
+    saving: "正在保存学习进度…",
     doc: {
       title: "Kachi — 分清财经英语里的双胞胎词",
       description: "一次学一对容易搞混的财经英语词。每天五分钟，离线可用，无需账号。",
@@ -544,9 +548,11 @@ export const UI: Record<Lang, UiText> = {
     retryLoad: "Try again",
     panelLoadFailed: "This view couldn’t load. Reload online — your progress is safe.",
     reloadPage: "Reload page",
-    storageUnavailable: "Can’t read saved progress on this device. This session may not be saved.",
+    storageUnavailable: "Can’t read saved progress. Export this session from Me before reloading.",
+    storageConflict: "Another tab saved newer progress. Export this tab’s progress from Me before reloading.",
     storageSaveFailed: "Your progress hasn’t been saved. Try again or export your progress from Me.",
     retrySave: "Retry saving",
+    saving: "Saving your progress…",
     doc: {
       title: "Kachi — Tell finance English twins apart",
       description:

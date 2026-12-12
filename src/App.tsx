@@ -29,6 +29,7 @@ import {
   INCOMPATIBLE_LEARNER_FILE,
   importLearnerData,
   loadLearnerState,
+  STALE_LEARNER_STATE,
   saveLearnerState,
 } from "./storage";
 import { type Lang, loadLang, saveLang, UI, type UiText } from "./ui";
@@ -77,16 +78,16 @@ function App() {
   const [flowState, setFlowState] = useState<FlowState>(() => idleState(emptyLearnerState()));
   const flow = flowState.flow;
   const state = flowState.learner;
-  const setState = (next: LearnerState) => setFlowState((current) => ({ ...current, learner: next }));
+  const persisted = useRef<LearnerState | null>(null);
   const [updateReady, setUpdateReady] = useState(false);
   const courseRequest = useRef(0);
   const [courseFailure, setCourseFailure] = useState<{ packId: string; lang: Lang } | null>(null);
   const [loadingPack, setLoadingPack] = useState<string | null>(null);
   const [levelsOpen, setLevelsOpen] = useState(false);
   const [shareCards, setShareCards] = useState<PairCardInput[] | null>(null);
-  const [storageIssue, setStorageIssue] = useState<"read" | "write" | null>(null);
+  const [storageIssue, setStorageIssue] = useState<"read" | "write" | "conflict" | "retrying" | null>(null);
   const [saveAttempt, retrySave] = useState(0);
-  const progressReadFailed = storageIssue === "read";
+  const canSave = storageIssue !== "read" && storageIssue !== "conflict";
   const [motion, setMotionState] = useState<number>(() => effectiveLevel(loadMotionLevel()));
   const questionShownAt = useRef(0);
 
@@ -122,6 +123,7 @@ function App() {
     );
     void Promise.all([learner, pack]).then(([learnerResult, packResult]) => {
       if (!alive) return;
+      persisted.current = learnerResult.loaded;
       setFlowState((current) => ({ ...current, learner: learnerResult.loaded }));
       setStorageIssue(learnerResult.failed ? "read" : null);
       setCourse(packResult.loadedCourse);
@@ -143,21 +145,28 @@ function App() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: retry saves the current snapshot again.
   useEffect(() => {
-    if (!ready || progressReadFailed) return;
+    // Loading and confirmed imports already committed this exact snapshot.
+    if (!ready || !canSave || persisted.current === state) return;
     let active = true;
     void saveLearnerState(state).then(
       () => {
-        if (active) setStorageIssue(null);
+        if (active) {
+          persisted.current = state;
+          setStorageIssue(null);
+        }
       },
       (error: unknown) => {
         console.error("Failed to save learning progress", error);
-        if (active) setStorageIssue("write");
+        if (active)
+          setStorageIssue(
+            error instanceof Error && error.message === STALE_LEARNER_STATE ? "conflict" : "write",
+          );
       },
     );
     return () => {
       active = false;
     };
-  }, [state, ready, progressReadFailed, saveAttempt]);
+  }, [state, ready, canSave, saveAttempt]);
 
   useEffect(() => {
     applyMotion(motion);
@@ -276,7 +285,7 @@ function App() {
     (event: FlowEvent) => {
       setFlowState((current) => {
         const out = reduceFlow(current, event, { course, environment });
-        const learner = out.seen.length
+        const learner = out.seen.some((id) => !out.state.learner.seenConceptIds.includes(id))
           ? {
               ...out.state.learner,
               seenConceptIds: Array.from(new Set([...out.state.learner.seenConceptIds, ...out.seen])),
@@ -369,7 +378,9 @@ function App() {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
-      setState(await importLearnerData(file));
+      const snapshot = await importLearnerData(file);
+      persisted.current = snapshot;
+      setFlowState(idleState(snapshot));
       setStorageIssue(null);
       alert(t.me.imported);
     } catch (error) {
@@ -381,6 +392,15 @@ function App() {
   };
 
   if (!ready) return <main className="loading">{t.loading}</main>;
+
+  const storageNotice = storageIssue
+    ? {
+        conflict: t.storageConflict,
+        read: t.storageUnavailable,
+        write: t.storageSaveFailed,
+        retrying: t.saving,
+      }[storageIssue]
+    : undefined;
 
   const shareLayer = shareCards && (
     <LazyPanel t={t}>
@@ -456,7 +476,7 @@ function App() {
   return (
     <div className={tab === "me" ? "app" : "app app-wide"}>
       <main className="app-col">
-        {updateReady && (
+        {updateReady && !storageNotice && (
           <button type="button" className="banner" onClick={activateUpdate}>
             {t.updateBanner}
           </button>
@@ -475,11 +495,24 @@ function App() {
             </button>
           </div>
         )}
-        {storageIssue && (
+        {storageNotice && (
           <div className="banner alert" role="alert">
-            <p>{progressReadFailed ? t.storageUnavailable : t.storageSaveFailed}</p>
-            {storageIssue === "write" && (
-              <button type="button" className="btn btn-white btn-sm" onClick={() => retrySave((n) => n + 1)}>
+            <p>{storageNotice}</p>
+            {!canSave && tab !== "me" && (
+              <button type="button" className="btn btn-white btn-sm" onClick={() => setTab("me")}>
+                {t.me.data}
+              </button>
+            )}
+            {(storageIssue === "write" || storageIssue === "retrying") && (
+              <button
+                type="button"
+                className="btn btn-white btn-sm"
+                disabled={storageIssue === "retrying"}
+                onClick={() => {
+                  setStorageIssue("retrying");
+                  retrySave((n) => n + 1);
+                }}
+              >
                 {t.retrySave}
               </button>
             )}

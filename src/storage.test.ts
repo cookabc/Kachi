@@ -7,6 +7,8 @@ import {
   importLearnerData,
   loadLearnerState,
   REJECTED_PROFILE_KEY,
+  readLearnerBackup,
+  STALE_LEARNER_STATE,
   saveLearnerState,
 } from "./storage";
 
@@ -15,6 +17,9 @@ import {
    completes only after every request on it has settled. */
 function installFakeIndexedDB() {
   const stores = new Map<string, Map<string, unknown>>();
+  let latestConnection: FakeDatabase;
+  let failNextPut: string | undefined;
+  let eventsWritten = 0;
   class FakeRequest {
     result: unknown;
     error: unknown = null;
@@ -26,6 +31,11 @@ function installFakeIndexedDB() {
     onerror: (() => void) | null = null;
     onabort: (() => void) | null = null;
     pending = 0;
+    aborted = false;
+    abort() {
+      this.aborted = true;
+      this.onabort?.();
+    }
     objectStore(name: string) {
       return new FakeStore(name, this);
     }
@@ -57,9 +67,15 @@ function installFakeIndexedDB() {
       return request;
     }
     put(value: unknown, key?: string) {
+      if (this.name === failNextPut) {
+        failNextPut = undefined;
+        throw new DOMException("quota exceeded", "QuotaExceededError");
+      }
       const request = new FakeRequest();
       this.transaction.pending += 1;
       setTimeout(() => {
+        if (this.transaction.aborted) return;
+        if (this.name === "events") eventsWritten++;
         const record = value as Record<string, unknown>;
         this.map().set(key ?? String(record.eventId), value);
         request.onsuccess?.();
@@ -69,14 +85,19 @@ function installFakeIndexedDB() {
     }
   }
   class FakeDatabase {
+    onclose: (() => void) | null = null;
+    closed = false;
     objectStoreNames = { contains: (name: string) => ["snapshots", "events", "meta"].includes(name) };
     createObjectStore(name: string) {
       stores.set(name, new Map());
     }
     transaction() {
+      if (this.closed) throw new Error("closed");
       return new FakeTransaction();
     }
-    close() {}
+    close() {
+      this.closed = true;
+    }
   }
   class FakeOpenRequest {
     result: FakeDatabase | null = null;
@@ -84,11 +105,12 @@ function installFakeIndexedDB() {
     onsuccess: (() => void) | null = null;
     onerror: (() => void) | null = null;
   }
-  (global as { indexedDB?: unknown }).indexedDB = {
+  const factory = {
     open() {
       const request = new FakeOpenRequest();
       setTimeout(() => {
         const database = new FakeDatabase();
+        latestConnection = database;
         request.result = database;
         request.onupgradeneeded?.({ target: { result: database } });
         request.onsuccess?.();
@@ -96,7 +118,28 @@ function installFakeIndexedDB() {
       return request;
     },
   };
+  // Tabs get distinct IndexedDB factories backed by the same stores.
+  function newTab() {
+    const ownFactory = { ...factory };
+    return () => {
+      (global as { indexedDB?: unknown }).indexedDB = ownFactory;
+    };
+  }
+  const firstTab = newTab();
+  firstTab();
   return {
+    firstTab,
+    newTab,
+    disconnect() {
+      latestConnection.close();
+      latestConnection.onclose?.();
+    },
+    failOnce(store: string) {
+      failNextPut = store;
+    },
+    get eventsWritten() {
+      return eventsWritten;
+    },
     seed(store: string, key: string, value: unknown) {
       if (!stores.has(store)) stores.set(store, new Map());
       stores.get(store)!.set(key, value);
@@ -200,6 +243,65 @@ describe("learner storage", () => {
     expect(fakeDatabase.read("snapshots", REJECTED_PROFILE_KEY)).toBeUndefined();
   });
 
+  it("prevents an empty second tab from importing over newer progress, even after reconnecting", async () => {
+    await loadLearnerState();
+    const secondTab = fakeDatabase.newTab();
+    secondTab();
+    const stale = await loadLearnerState();
+    const file = fileOf({ schemaVersion: 1, learnerState: { ...stale, xp: 50 } });
+    const preview = await readLearnerBackup(file);
+
+    fakeDatabase.firstTab();
+    const current = sampleState();
+    await saveLearnerState(current);
+    secondTab();
+    await expect(saveLearnerState(preview)).rejects.toThrow(STALE_LEARNER_STATE);
+    await expect(importLearnerData(file)).rejects.toThrow(STALE_LEARNER_STATE);
+    fakeDatabase.disconnect();
+    await expect(saveLearnerState({ ...stale, xp: 10 })).rejects.toThrow(STALE_LEARNER_STATE);
+    expect(fakeDatabase.read("snapshots", "local-profile")).toEqual(current);
+    expect(fakeDatabase.eventsWritten).toBe(1);
+
+    // The user can always keep the unsaved copy and explicitly reload to
+    // resume from the winning tab's history.
+    expect(JSON.parse(await blobText(await exportLearnerData(preview))).learnerState).toEqual(preview);
+    expect(JSON.parse(await blobText(await exportLearnerData())).learnerState).toEqual(current);
+    await expect(saveLearnerState(preview)).rejects.toThrow(STALE_LEARNER_STATE);
+    expect(await loadLearnerState()).toEqual(current);
+    await saveLearnerState({ ...current, xp: 150 });
+    expect(fakeDatabase.eventsWritten).toBe(1);
+    expect(await loadLearnerState()).toEqual({ ...current, xp: 150 });
+  });
+
+  it("adopts pre-revision profiles on load and detects changes even with identical counters", async () => {
+    const legacy = sampleState();
+    fakeDatabase.seed("snapshots", "local-profile", legacy);
+    await expect(saveLearnerState(emptyLearnerState())).rejects.toThrow(STALE_LEARNER_STATE);
+    expect(await loadLearnerState()).toEqual(legacy);
+    const otherTab = fakeDatabase.newTab();
+    otherTab();
+    expect(await loadLearnerState()).toEqual(legacy);
+    const newer = { ...legacy, seenConceptIds: [...legacy.seenConceptIds, "bond"] };
+    await saveLearnerState(newer);
+    fakeDatabase.firstTab();
+    await expect(saveLearnerState(legacy)).rejects.toThrow(STALE_LEARNER_STATE);
+    expect(await loadLearnerState()).toEqual(newer);
+  });
+
+  it("permits a retry after a failed revision write and a forced disconnect", async () => {
+    const current = await loadLearnerState();
+    const next = sampleState();
+    fakeDatabase.failOnce("meta");
+    await expect(saveLearnerState(next)).rejects.toThrow("quota exceeded");
+    fakeDatabase.disconnect();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(fakeDatabase.read("snapshots", "local-profile")).toEqual(current);
+    expect(fakeDatabase.eventsWritten).toBe(0);
+    await saveLearnerState(next);
+    expect(await loadLearnerState()).toEqual(next);
+    expect(fakeDatabase.eventsWritten).toBe(1);
+  });
+
   it("exports a portable envelope around the learner state", async () => {
     const state = sampleState();
     await saveLearnerState(state);
@@ -217,7 +319,59 @@ describe("learner storage", () => {
     expect(await loadLearnerState()).toEqual(state);
   });
 
+  it("previews a migrated backup without replacing the current profile or its events", async () => {
+    const current = sampleState();
+    await saveLearnerState(current);
+    const legacy = { ...current, vocabularyRevision: undefined, seenConceptIds: ["capital expenditure"] };
+    const preview = await readLearnerBackup(fileOf({ schemaVersion: 1, learnerState: legacy }));
+    expect(preview.seenConceptIds).toEqual(["capex"]);
+    expect(await loadLearnerState()).toEqual(current);
+    expect(fakeDatabase.eventsWritten).toBe(1);
+  });
+
+  it("rolls back an already queued snapshot when importing an event throws, then permits retry", async () => {
+    const current = sampleState();
+    await saveLearnerState(current);
+    const replacement = {
+      ...current,
+      xp: 190,
+      attempts: [{ ...current.attempts[0], packId: "hedge-or-pledge" }],
+    };
+    const file = fileOf({ schemaVersion: 1, learnerState: replacement });
+    fakeDatabase.failOnce("events");
+    await expect(importLearnerData(file)).rejects.toThrow("quota exceeded");
+    expect(await loadLearnerState()).toEqual(current);
+    expect(fakeDatabase.read("events", "event-1")).toEqual(current.attempts[0]);
+
+    await importLearnerData(file);
+    expect(await loadLearnerState()).toEqual(replacement);
+    expect(fakeDatabase.read("events", "event-1")).toEqual(replacement.attempts[0]);
+  });
+
+  it("keeps the original live profile if the recovery metadata cannot be saved", async () => {
+    const broken = { ...sampleState(), attempts: false };
+    fakeDatabase.seed("snapshots", "local-profile", broken);
+    fakeDatabase.failOnce("meta");
+    await expect(loadLearnerState()).rejects.toThrow("quota exceeded");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(fakeDatabase.read("snapshots", "local-profile")).toEqual(broken);
+    expect(fakeDatabase.read("snapshots", REJECTED_PROFILE_KEY)).toBeUndefined();
+  });
+
+  it("caches immutable attempts only for the lifetime of a connection", async () => {
+    const state = sampleState();
+    await saveLearnerState(state);
+    const next = { ...state, attempts: [...state.attempts, { ...state.attempts[0], eventId: "event-2" }] };
+    await saveLearnerState(next);
+    expect(fakeDatabase.eventsWritten).toBe(2);
+    fakeDatabase.disconnect();
+    await saveLearnerState(next);
+    expect(fakeDatabase.eventsWritten).toBe(4);
+    expect(await loadLearnerState()).toEqual(next);
+  });
+
   it("rejects envelopes that are not Kachi learning data", async () => {
+    await expect(importLearnerData(fileOf(null))).rejects.toThrow(INCOMPATIBLE_LEARNER_FILE);
     await expect(importLearnerData(fileOf({ hello: "world" }))).rejects.toThrow(INCOMPATIBLE_LEARNER_FILE);
     await expect(
       importLearnerData(fileOf({ schemaVersion: 2, learnerState: sampleState() })),
@@ -235,6 +389,29 @@ describe("learner storage", () => {
 
     const noAttempts = { schemaVersion: 1, learnerState: { ...emptyLearnerState(), attempts: "log" } };
     await expect(importLearnerData(fileOf(noAttempts))).rejects.toThrow(INCOMPATIBLE_LEARNER_FILE);
+  });
+
+  it("rejects impossible calendar days, conflicting event IDs and malformed pack IDs before writing", async () => {
+    const current = sampleState();
+    await saveLearnerState(current);
+    const attempt = current.attempts[0];
+    const invalid = [
+      { lastLessonDate: "2026-02-29" },
+      { lastLessonDate: "08/29/2026" },
+      { lastLessonDate: "2026-13-01" },
+      { xp: Number.MAX_SAFE_INTEGER + 1 },
+      { attempts: [attempt, { ...attempt, answer: "conflicting answer" }] },
+      { attempts: [{ ...attempt, packId: 42 }] },
+      { attempts: [{ ...attempt, packId: " " }] },
+    ];
+    for (const fields of invalid) {
+      const learnerState = { ...current, ...fields };
+      await expect(importLearnerData(fileOf({ schemaVersion: 1, learnerState }))).rejects.toThrow(
+        INCOMPATIBLE_LEARNER_FILE,
+      );
+    }
+    expect(await loadLearnerState()).toEqual(current);
+    expect(fakeDatabase.eventsWritten).toBe(1);
   });
 
   it("rejects attempt collections containing malformed events", async () => {
@@ -304,10 +481,11 @@ describe("learner storage", () => {
       { ...state.attempts[0], eventId: "listen-1", exerciseType: "listen" },
       { ...state.attempts[0], eventId: "audit-1", exerciseType: "audit" },
     );
-    const pairId = Object.keys(state.mastery)[0];
-    if (pairId) state.mastery[pairId] = { ...state.mastery[pairId], evidenceTypes: ["listen", "audit"] };
+    const mastery = sampleMastery();
+    state.mastery[mastery.confusionPairId] = { ...mastery, evidenceTypes: ["listen", "audit"] };
     await saveLearnerState(state);
     const loaded = await loadLearnerState();
+    expect(loaded.mastery).toEqual(state.mastery);
     expect(loaded.attempts.map((attempt) => attempt.exerciseType)).toEqual(
       expect.arrayContaining(["listen", "audit"]),
     );

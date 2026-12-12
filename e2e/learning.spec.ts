@@ -358,7 +358,8 @@ test("progress can be saved after a temporary write failure and restored from a 
   const retry = page.getByRole("button", { name: "Retry saving", exact: true });
   await expect(retry).toBeVisible();
   await retry.click();
-  await expect(retry).toBeVisible();
+  // Wait for the failed IndexedDB transaction before lifting the quota.
+  await expect(retry).toBeEnabled();
   await page.evaluate(() => sessionStorage.removeItem("fail-progress-write"));
   await retry.click();
   await expect(retry).toHaveCount(0);

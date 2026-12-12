@@ -70,6 +70,7 @@ function installMemoryIndexedDB() {
       const request = new FakeRequest();
       this.transaction.pending += 1;
       setTimeout(() => {
+        if (this.transaction.error) return;
         if (this.name === "snapshots") snapshotPuts += 1;
         if (this.name === "snapshots" && snapshotPuts > failSnapshotPutsAfter) {
           const error = new Error("quota");
@@ -181,12 +182,14 @@ describe("startup failures", () => {
 
   it("retries a failed snapshot write without reloading the app", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    // The boot transaction writes the fresh profile. The next snapshot write
-    // is the save effect, and that one fails.
+    // Boot commits the fresh profile. Meeting a pair triggers the next write.
     failSnapshotPutsAfter = 1;
     installMemoryIndexedDB();
     await renderApp();
     await waitForHome();
+    vi.stubGlobal("Audio", undefined);
+    await act(async () => document.querySelector<HTMLButtonElement>(".today .btn")!.click());
+    await act(async () => document.querySelector<HTMLButtonElement>(".lesson .icon-btn")!.click());
     const started = Date.now();
     while (!document.querySelector("[role='alert']")) {
       if (Date.now() - started > 2000) {
