@@ -1,5 +1,6 @@
-import { type ChangeEvent, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Nav, type Tab } from "./chrome";
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { stopSpeech } from "./audio";
+import { FlameGlyph, Icon, Nav, PairGlyph, type Tab, TopBar } from "./chrome";
 import { LazyPanel } from "./components/LazyPanel";
 import {
   ALL_PACKS,
@@ -15,7 +16,7 @@ import type { Concept, Course, LearnerState } from "./domain";
 import { emptyLearnerState } from "./engine";
 import { conceptOf } from "./flow";
 import { type FlowEvent, type FlowState, idleState, reduceFlow } from "./flow-machine";
-import { handleEnterShortcut } from "./keyboard";
+import { canUseShortcut, handleEnterShortcut } from "./keyboard";
 import { applyMotion, clampLevel, effectiveLevel, loadMotionLevel, saveMotionLevel } from "./motion";
 import { coursePairs, isPairMet } from "./pairs";
 import { activateUpdate } from "./pwa";
@@ -24,14 +25,7 @@ import { LearnHome } from "./screens/LearnHome";
 import { LessonScreen } from "./screens/LessonScreen";
 import { playAnswerSound, playCompleteSound } from "./sfx";
 import type { PairCardInput } from "./share-card";
-import {
-  exportLearnerData,
-  INCOMPATIBLE_LEARNER_FILE,
-  importLearnerData,
-  loadLearnerState,
-  STALE_LEARNER_STATE,
-  saveLearnerState,
-} from "./storage";
+import { loadLearnerState, STALE_LEARNER_STATE, saveLearnerState } from "./storage";
 import { type Lang, loadLang, saveLang, UI, type UiText } from "./ui";
 
 const PairsScreen = lazy(() => import("./screens/PairsScreen").then((m) => ({ default: m.PairsScreen })));
@@ -92,6 +86,13 @@ function App() {
   const questionShownAt = useRef(0);
 
   const t = UI[lang];
+  const otherLang = lang === "en-US" ? "zh-CN" : "en-US";
+
+  // Counting starts when the question appears, not on the last selection,
+  // match or hint. Only a new presentation (including a retry) resets it.
+  useEffect(() => {
+    if (flow.phase === "question" && flow.presented) questionShownAt.current = performance.now();
+  }, [flow.phase, flow.presented]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -128,9 +129,10 @@ function App() {
       setStorageIssue(learnerResult.failed ? "read" : null);
       setCourse(packResult.loadedCourse);
       setPackIdState(packResult.packId);
-      if (packResult.lang !== initialLang) {
-        setLangState(packResult.lang);
-        saveLang(packResult.lang);
+      setLangState(packResult.lang);
+      if (packResult.packId !== initialPack || packResult.lang !== initialLang) {
+        // A temporary offline fallback must not replace the learner's preference.
+        setCourseFailure({ packId: initialPack, lang: initialLang });
       }
       setReady(true);
     });
@@ -223,11 +225,15 @@ function App() {
     });
   };
   const setLang = (next: Lang) => selectCourse(packId, next);
+  const cancelCourseRequest = () => {
+    ++courseRequest.current;
+    setLoadingPack(null);
+  };
+  const closeLevels = () => {
+    cancelCourseRequest();
+    setLevelsOpen(false);
+  };
   const pickLevel = (next: string) => {
-    if (next === packId) {
-      setLevelsOpen(false);
-      return;
-    }
     selectCourse(next, lang, () => {
       setLevelsOpen(false);
       setTab("learn");
@@ -260,10 +266,9 @@ function App() {
   const currentLevel = levelChoices.find((item) => item.id === packId) ?? levelChoices[0];
   const nextLevel = levelChoices.find((item) => item.level === currentLevel.level + 1);
 
-  const pairCount = useMemo(
-    () => coursePairs(course).filter((pair) => isPairMet(state, pair)).length,
-    [course, state],
-  );
+  const pairs = useMemo(() => coursePairs(course), [course]);
+  const pairCount = pairs.filter((pair) => isPairMet(state, pair)).length;
+  const stats = t.statsAria(state.streak, pairCount, pairs.length);
 
   const openShare = (conceptIds: string[]) => {
     const seenPairs = new Set<string>();
@@ -291,20 +296,23 @@ function App() {
               seenConceptIds: Array.from(new Set([...out.state.learner.seenConceptIds, ...out.seen])),
             }
           : out.state.learner;
-        if (out.state.flow.phase === "question") questionShownAt.current = environment.now().getTime();
         return { flow: out.state.flow, learner };
       });
     },
     [course],
   );
 
-  const latency = useCallback(() => environment.now().getTime() - questionShownAt.current, []);
+  const latency = useCallback(() => Math.max(0, Math.round(performance.now() - questionShownAt.current)), []);
 
   const beginLesson = (lessonId: string) => {
+    cancelCourseRequest();
     dispatch({ type: "startLesson", lessonId });
     setTab("learn");
   };
-  const beginPractice = (focusIds?: string[]) => dispatch({ type: "startPractice", focusIds });
+  const beginPractice = (focusIds?: string[], pairOnly = false) => {
+    cancelCourseRequest();
+    dispatch({ type: "startPractice", focusIds, pairOnly });
+  };
   const closeLesson = () => {
     dispatch({ type: "close" });
     setTab("learn");
@@ -347,7 +355,7 @@ function App() {
         return;
       }
       if (!flow.session || flow.phase !== "question" || !flow.presented) return;
-      if (event.key >= "1" && event.key <= "4") {
+      if (/^[1-4]$/.test(event.key) && canUseShortcut(event)) {
         const index = Number(event.key) - 1;
         if (flow.presented.type === "truefalse") {
           if (index === 0) dispatch({ type: "select", value: true });
@@ -363,33 +371,6 @@ function App() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [flow, dispatch, answer, shareCards]);
-
-  const downloadExport = async () => {
-    const blob = await exportLearnerData(state);
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = `kachi-learning-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(href), 30_000);
-  };
-
-  const onImport = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      const snapshot = await importLearnerData(file);
-      persisted.current = snapshot;
-      setFlowState(idleState(snapshot));
-      setStorageIssue(null);
-      alert(t.me.imported);
-    } catch (error) {
-      const incompatible = error instanceof Error && error.message === INCOMPATIBLE_LEARNER_FILE;
-      alert(incompatible ? t.me.importInvalid : t.me.importFailed);
-    } finally {
-      event.target.value = "";
-    }
-  };
 
   if (!ready) return <main className="loading">{t.loading}</main>;
 
@@ -413,6 +394,7 @@ function App() {
     return (
       <>
         <CompleteScreen
+          storageNotice={storageNotice}
           summary={flow.summary}
           bestCombo={flow.bestCombo}
           isPractice={session.mode === "practice"}
@@ -444,6 +426,7 @@ function App() {
       .size;
     return (
       <LessonScreen
+        storageNotice={storageNotice}
         title={session.mode === "practice" ? t.lesson.practiceTitle : (activeLesson?.title ?? "")}
         phase={flow.phase}
         t={t}
@@ -454,6 +437,7 @@ function App() {
         teachIndex={flow.teachIndex}
         presented={flow.presented}
         selection={flow.selection}
+        retry={session.results.at(-1)?.isRetry ?? false}
         lastCorrect={flow.lastCorrect}
         combo={flow.combo}
         answered={answered}
@@ -474,7 +458,40 @@ function App() {
   }
 
   return (
-    <div className={tab === "me" ? "app" : "app app-wide"}>
+    <div className="app">
+      <TopBar>
+        <Nav
+          tab={tab}
+          t={t}
+          pairCount={pairCount}
+          onTab={(next) => {
+            stopSpeech();
+            setTab(next);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+        <div className="header-tools">
+          <span className="pill" role="img" aria-label={stats} title={stats}>
+            <FlameGlyph />
+            {state.streak}
+            <PairGlyph />
+            {pairCount}/{pairs.length}
+          </span>
+          {tab !== "me" && (
+            <button
+              className="language-btn"
+              type="button"
+              lang={otherLang}
+              title={t.me.lang}
+              aria-busy={loadingPack === packId}
+              onClick={() => setLang(otherLang)}
+            >
+              <Icon name="globe" size={17} />
+              {t.me.langNames[otherLang]}
+            </button>
+          )}
+        </div>
+      </TopBar>
       <main className="app-col">
         {updateReady && !storageNotice && (
           <button type="button" className="banner" onClick={activateUpdate}>
@@ -535,12 +552,14 @@ function App() {
         {tab === "pairs" && (
           <LazyPanel t={t}>
             <PairsScreen
+              key={packId}
               state={state}
               course={course}
               t={t}
               lang={lang}
+              onStart={beginLesson}
               onShare={openShare}
-              onPractice={(ids) => beginPractice(ids)}
+              onPractice={(ids) => beginPractice(ids, true)}
             />
           </LazyPanel>
         )}
@@ -555,8 +574,15 @@ function App() {
               onLang={setLang}
               onMotion={setMotion}
               onPractice={(ids) => beginPractice(ids)}
-              onExport={downloadExport}
-              onImport={onImport}
+              backupActions={{
+                canImport: canSave,
+                onConflict: () => setStorageIssue("conflict"),
+                onRestore: (snapshot) => {
+                  persisted.current = snapshot;
+                  setFlowState(idleState(snapshot));
+                  setStorageIssue(null);
+                },
+              }}
             />
           </LazyPanel>
         )}
@@ -570,22 +596,15 @@ function App() {
               failedId={courseFailure?.packId ?? null}
               t={t}
               onPick={pickLevel}
-              onRetry={() => courseFailure && pickLevel(courseFailure.packId)}
-              onClose={() => setLevelsOpen(false)}
+              onRetry={() =>
+                courseFailure && selectCourse(courseFailure.packId, courseFailure.lang, closeLevels)
+              }
+              onClose={closeLevels}
             />
           </LazyPanel>
         )}
         {shareLayer}
       </main>
-      <Nav
-        tab={tab}
-        t={t}
-        pairCount={pairCount}
-        onTab={(next) => {
-          setTab(next);
-          window.scrollTo({ top: 0 });
-        }}
-      />
     </div>
   );
 }

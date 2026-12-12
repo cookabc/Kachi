@@ -13,7 +13,7 @@ export interface LevelChoice {
 }
 
 /**
- * The foundation and six reading levels. Every level is open — they are ordered by what you read,
+ * The foundation and seven reading levels. Every level is open — they are ordered by what you read,
  * not gated, so an adult who already follows the front page can go straight to
  * bonds. The current one is marked; the counts say how much is new.
  */
@@ -38,8 +38,7 @@ export function LevelsSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet label={t.levels.title} onClose={onClose}>
-      <h2 className="sheet-title display">{t.levels.title}</h2>
+    <Sheet label={t.levels.title} closeLabel={t.close} onClose={onClose}>
       <p className="sheet-copy">{t.levels.copy}</p>
       {failedId && (
         <div className="banner alert in-sheet" role="alert">
@@ -68,7 +67,9 @@ export function LevelsSheet({
                 </small>
               </span>
               {loadingId === level.id ? (
-                <span className="level-state">{t.levels.loading}</span>
+                <span className="level-state" role="status">
+                  {t.levels.loading}
+                </span>
               ) : level.id === current ? (
                 <span className="level-state on">{t.levels.current}</span>
               ) : (

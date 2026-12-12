@@ -1,6 +1,25 @@
 export type ShortcutPhase = "teach" | "question" | "feedback" | "complete";
 
-const FOCUSED_CONTROL = "button, a, input, textarea, select, [role='dialog']";
+/** Never let the lesson behind a modal, browser shortcut or text input handle the same key. */
+export function canUseShortcut(event: KeyboardEvent): boolean {
+  if (
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.repeat
+  )
+    return false;
+  const target = event.target;
+  if (
+    target instanceof Element &&
+    target.closest("input, textarea, select, [contenteditable], dialog, [role=dialog]")
+  )
+    return false;
+  return !document.querySelector("dialog[open]");
+}
 
 export function handleEnterShortcut(
   event: KeyboardEvent,
@@ -11,20 +30,19 @@ export function handleEnterShortcut(
     onLessonEnter: () => void;
   },
 ): void {
-  if (event.key !== "Enter") return;
-  const inLesson = options.phase === "teach" || options.phase === "question" || options.phase === "feedback";
-  if (options.inSession && inLesson) {
-    event.preventDefault();
-    options.onLessonEnter();
-    return;
-  }
-  if (options.phase !== "complete") return;
-  // A focused button, link, or the share dialog already has a job for Enter.
-  // Clicking the first .hero .btn here starts the next lesson under the dialog
-  // and under whichever control the learner actually focused.
-  if (options.shareOpen) return;
+  if (event.key !== "Enter" || options.shareOpen || !canUseShortcut(event)) return;
   const target = event.target;
-  if (target instanceof Element && target.closest(FOCUSED_CONTROL)) return;
+  // A selected answer can be checked with Enter. Every other control owns its
+  // native activation, including pronunciation, disclosures and the quit button.
+  if (
+    target instanceof Element &&
+    target.closest("button, a, summary") &&
+    !(options.phase === "question" && target.closest(".opt[aria-pressed=true], .chip-btn[aria-pressed=true]"))
+  )
+    return;
+  if (!options.inSession) return;
   event.preventDefault();
-  document.querySelector<HTMLElement>(".done-screen .hero-actions .btn")?.click();
+  if (options.phase === "complete")
+    document.querySelector<HTMLElement>(".done-screen .hero-actions .btn")?.click();
+  else options.onLessonEnter();
 }

@@ -76,7 +76,9 @@ export function Mascot({ mood = "happy", size = 96 }: { mood?: MascotMood; size?
 
 /** Small stroked icons for chrome. One drawing language: 24-grid, round caps. */
 const PATHS = {
-  learn: "M6 20c0-4.5 12-3.5 12-8S6 7.5 6 4",
+  learn:
+    "M8 6h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8M4 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+  globe: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18",
   pairs: "M3 5.5h7.5v13H3zM13.5 5.5H21v13h-7.5zM12 3v18",
   me: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5",
   close: "M6 6l12 12M18 6 6 18",
@@ -143,6 +145,7 @@ export function PairGlyph() {
 export function Wordmark() {
   return (
     <span className="wordmark">
+      <Mascot size={48} />
       Kachi
       <span className="wordmark-slash" aria-hidden="true" />
     </span>
@@ -153,7 +156,6 @@ export function TopBar({ children }: { children?: ReactNode }) {
   return (
     <header className="topbar">
       <Wordmark />
-      <span className="grow" />
       {children}
     </header>
   );

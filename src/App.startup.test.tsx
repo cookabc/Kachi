@@ -222,6 +222,9 @@ describe("startup failures", () => {
     await waitForHome();
     expect(document.querySelector(".loading")).toBeNull();
     expect(loadLang()).toBe("en-US");
+    expect(document.querySelector(".pill")?.getAttribute("aria-label")).toBe(
+      "0-day streak, 0 of 26 pairs met",
+    );
   });
 });
 
@@ -231,7 +234,8 @@ it("falls back to the bundled English level when the stored Chinese edition cann
   await renderApp();
   await waitForHome();
   expect(document.documentElement.lang).toBe("en-US");
-  expect(loadLang()).toBe("en-US");
+  expect(loadLang()).toBe("zh-CN");
+  expect(document.querySelector("[role=alert] button")?.textContent).toBe("Try again");
 });
 
 it("keeps the current level and language after a failed switch, then retries the same request", async () => {

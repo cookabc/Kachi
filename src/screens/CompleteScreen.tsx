@@ -19,6 +19,7 @@ function watchList(course: Course, ids: string[]): string[] {
 
 export function CompleteScreen(props: {
   summary: Summary;
+  storageNotice?: string;
   bestCombo: number;
   isPractice: boolean;
   lessonId: string;
@@ -53,6 +54,11 @@ export function CompleteScreen(props: {
   return (
     <main className="done-screen" inert={props.blocked ? true : undefined}>
       <Confetti level={props.motion} />
+      {props.storageNotice && (
+        <p className="save-notice" role="alert">
+          {props.storageNotice}
+        </p>
+      )}
       <div className="hero-mascot">
         <Mascot mood="cheer" size={148} />
       </div>

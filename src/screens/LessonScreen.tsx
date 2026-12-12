@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { artIdForLabel, prefersGeneratedArt, TermArt } from "../art";
-import { speak } from "../audio";
+import { prefersGeneratedArt, TermArt } from "../art";
+import { speak, stopSpeech } from "../audio";
 import { Icon, Mascot } from "../chrome";
 import { ConceptInfo, TermAliases } from "../components/ConceptInfo";
 import type { Concept, Course } from "../domain";
@@ -23,6 +23,7 @@ function hash(text: string): number {
 
 export interface LessonScreenProps {
   title: string;
+  storageNotice?: string;
   phase: Phase;
   t: UiText;
   lang: Lang;
@@ -33,6 +34,7 @@ export interface LessonScreenProps {
   presented: PresentedExercise | null;
   selection: string | boolean | null;
   lastCorrect: boolean;
+  retry: boolean;
   combo: number;
   answered: number;
   total: number;
@@ -58,9 +60,13 @@ function QuitDialog({ t, onStay, onQuit }: { t: UiText; onStay: () => void; onQu
   useEffect(() => {
     // Move focus into the dialog while it is open and hand it back on close.
     const opener = document.activeElement as HTMLElement | null;
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     sheetRef.current?.focus();
-    return () => opener?.focus();
+    return () => {
+      dialog?.close();
+      opener?.focus({ preventScroll: true });
+    };
   }, []);
 
   const cycleFocus = (event: KeyboardEvent<HTMLDialogElement>) => {
@@ -121,6 +127,7 @@ export function LessonScreen(props: LessonScreenProps) {
     const id = requestAnimationFrame(() => {
       if (phase === "feedback") {
         feedbackRef.current?.focus({ preventScroll: true });
+        bodyRef.current?.querySelector(".good")?.scrollIntoView({ block: "nearest" });
         return;
       }
       if (bodyRef.current) bodyRef.current.scrollTop = 0;
@@ -129,6 +136,14 @@ export function LessonScreen(props: LessonScreenProps) {
     });
     return () => cancelAnimationFrame(id);
   }, [phase, props.teachIndex, presented?.id]);
+
+  useEffect(() => {
+    if (props.hintShown) {
+      const hint = bodyRef.current?.querySelector<HTMLElement>(".hint");
+      hint?.focus({ preventScroll: true });
+      hint?.scrollIntoView({ block: "nearest" });
+    }
+  }, [props.hintShown]);
 
   return (
     <main className="lesson" aria-labelledby="lesson-title">
@@ -166,6 +181,11 @@ export function LessonScreen(props: LessonScreenProps) {
       </header>
 
       <div className="lesson-body" ref={bodyRef} tabIndex={phase === "question" ? -1 : undefined}>
+        {props.storageNotice && (
+          <p className="save-notice" role="alert">
+            {props.storageNotice}
+          </p>
+        )}
         {phase === "teach" ? (
           props.teachMode === "recap" ? (
             <Recap terms={props.teachTerms} course={props.course} t={t} />
@@ -173,6 +193,7 @@ export function LessonScreen(props: LessonScreenProps) {
             <TwinCard
               key={props.teachTerms[props.teachIndex]}
               lead={props.teachTerms[props.teachIndex]}
+              position={t.lesson.pairNumber(props.teachIndex + 1, props.teachTerms.length)}
               course={props.course}
               t={t}
               lang={props.lang}
@@ -198,38 +219,43 @@ export function LessonScreen(props: LessonScreenProps) {
         )}
       </div>
 
-      <div className="lesson-foot" ref={footRef}>
-        {phase === "teach" && (
-          <button type="button" className="btn btn-sun btn-block" onClick={props.onTeachContinue}>
-            {props.teachMode === "recap" ? t.lesson.letsGo : t.lesson.gotIt}
-          </button>
-        )}
-        {phase === "question" && presented && presented.type !== "match" && (
-          <div className="foot-row">
-            {!props.hintShown && (
-              <button type="button" className="btn btn-white" onClick={props.onHint}>
-                <Icon name="bulb" size={20} />
-                {t.lesson.hint}
-              </button>
-            )}
-            <button
-              type="button"
-              className="btn btn-ink btn-grow"
-              disabled={props.selection === null}
-              onClick={props.onSubmit}
-            >
-              {t.lesson.check}
+      {phase !== "feedback" && (
+        <div className="lesson-foot" ref={footRef}>
+          {phase === "teach" && (
+            <button type="button" className="btn btn-sun btn-block" onClick={props.onTeachContinue}>
+              {props.teachMode === "recap" ? t.lesson.letsGo : t.lesson.gotIt}
             </button>
-          </div>
-        )}
-        {phase === "question" && presented?.type !== "match" && <p className="keys-hint">{t.lesson.keys}</p>}
-      </div>
+          )}
+          {phase === "question" && presented && presented.type !== "match" && (
+            <div className="foot-row">
+              {!props.hintShown && (
+                <button type="button" className="btn btn-white" onClick={props.onHint}>
+                  <Icon name="bulb" size={20} />
+                  {t.lesson.hint}
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-ink btn-grow"
+                disabled={props.selection === null}
+                onClick={props.onSubmit}
+              >
+                {t.lesson.check}
+              </button>
+            </div>
+          )}
+          {phase === "question" && presented?.type !== "match" && (
+            <p className="keys-hint">{t.lesson.keys}</p>
+          )}
+        </div>
+      )}
 
       {phase === "feedback" && presented && (
         <Feedback
           focusRef={feedbackRef}
           presented={presented}
           course={props.course}
+          retry={props.retry}
           correct={props.lastCorrect}
           t={t}
           onContinue={props.onContinue}
@@ -275,7 +301,9 @@ function Twin({
       <div className="twin-art">
         <TermArt id={concept.id} size="hero" preferGenerated={generated} />
       </div>
-      <div className="twin-term">{concept.term}</div>
+      <div className={concept.term.length > 9 ? "twin-term long" : "twin-term"} lang="en">
+        {concept.term}
+      </div>
       <div className="twin-ipa">
         {zh && <span className="twin-zh">{zh}</span>}
         {ipa && <span>{ipa}</span>}
@@ -302,33 +330,49 @@ function highlight(sentence: string, term: string) {
 /** Wrap the first whole-word occurrence of the term in <em>. */
 function emphasize(text: string, term: string | undefined) {
   if (!term) return text;
-  const at = text.toLowerCase().indexOf(term.toLowerCase());
-  if (at < 0) return text;
+  const match = fillPattern(term).exec(text);
+  if (!match) return text;
   return (
     <>
-      {text.slice(0, at)}
-      <em>{text.slice(at, at + term.length)}</em>
-      {text.slice(at + term.length)}
+      {text.slice(0, match.index)}
+      <em>{match[0]}</em>
+      {text.slice(match.index + match[0].length)}
     </>
   );
 }
 
-function TwinCard({ lead, course, t, lang }: { lead: string; course: Course; t: UiText; lang: Lang }) {
+function TwinCard({
+  lead,
+  position,
+  course,
+  t,
+  lang,
+}: {
+  lead: string;
+  position: string;
+  course: Course;
+  t: UiText;
+  lang: Lang;
+}) {
   const generated = prefersGeneratedArt(course);
   const a = conceptOf(course, lead);
   const twinId = twinOf(course, lead);
   const b = twinId ? conceptOf(course, twinId) : undefined;
   useEffect(() => {
     if (a) void speak(a.term, { conceptId: a.id });
+    return stopSpeech;
   }, [a]);
   if (!a) return null;
   const type = t.mixTypes[a.mixUpType ?? "coexist"];
   return (
     <section className="teach" aria-label={t.lesson.newPair}>
-      <span className="teach-tag">
-        <Icon name="star" size={16} fill />
-        {t.lesson.newPair}
-      </span>
+      <div className="teach-meta">
+        <span className="teach-tag">
+          <Icon name="star" size={16} fill />
+          {t.lesson.newPair}
+        </span>
+        <span>{position}</span>
+      </div>
       <div className={`twins${b ? "" : " single"}`}>
         <Twin concept={a} side="a" generated={generated} t={t} lang={lang} />
         {b && (
@@ -350,18 +394,24 @@ function TwinCard({ lead, course, t, lang }: { lead: string; course: Course; t: 
         </div>
       </div>
       {a.example && (
-        <button
-          type="button"
-          className="example"
-          aria-label={`${t.lesson.speakExampleAria}: ${a.example}`}
-          onClick={() => void speak(a.example)}
-        >
-          <span className="example-label">
-            <Icon name="speaker" size={14} />
-            {t.lesson.inContext}
-          </span>
-          <span>“{highlight(a.example, a.term)}”</span>
-        </button>
+        <div className="examples">
+          <p className="example-label">{t.lesson.inContext}</p>
+          {[a, b].map(
+            (word) =>
+              word?.example && (
+                <button
+                  type="button"
+                  key={word.id}
+                  className="example"
+                  aria-label={`${t.lesson.speakExampleAria}: ${word.example}`}
+                  onClick={() => void speak(word.example)}
+                >
+                  <Icon name="speaker" size={18} />
+                  <span lang="en">“{highlight(word.example, word.term)}”</span>
+                </button>
+              ),
+          )}
+        </div>
       )}
       <div className="concept-reading">
         <ConceptInfo concept={a} lang={lang} sources={course.sources} />
@@ -451,6 +501,58 @@ function withBlank(story: string, blank: React.ReactNode) {
   );
 }
 
+function ListeningPrompt({
+  presented,
+  t,
+  locked,
+}: {
+  presented: PresentedExercise;
+  t: UiText;
+  locked: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  const [replays, setReplays] = useState(0);
+  useEffect(() => {
+    if (locked) return;
+    let active = true;
+    const play = async () => {
+      const ok = await speak(presented.correctText ?? "", {
+        conceptId: presented.termId,
+        rate: replays ? 0.75 : 1,
+      });
+      if (active) setFailed(!ok);
+    };
+    const timer = setTimeout(play, replays ? 0 : 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      stopSpeech();
+    };
+  }, [presented, locked, replays]);
+  return (
+    <>
+      <h2 className="q-stem center">{t.lesson.listenAsk}</h2>
+      <button
+        type="button"
+        className="listen"
+        disabled={locked}
+        aria-label={t.lesson.replayAria}
+        onClick={() => {
+          setFailed(false);
+          setReplays((n) => n + 1);
+        }}
+      >
+        <Icon name="speaker" size={56} />
+      </button>
+      {failed && !locked && (
+        <p className="audio-failed" role="status">
+          {t.lesson.audioFailed}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Question(props: QuestionProps) {
   const { presented, t, course } = props;
   const generated = prefersGeneratedArt(course);
@@ -459,14 +561,7 @@ function Question(props: QuestionProps) {
       ? t.lesson.readCase
       : t.lesson.kinds[presented.type];
 
-  useEffect(() => {
-    if (presented.type !== "listen" || props.locked) return;
-    const timer = setTimeout(
-      () => void speak(presented.correctText ?? "", { conceptId: presented.termId }),
-      250,
-    );
-    return () => clearTimeout(timer);
-  }, [presented, props.locked]);
+  useEffect(() => stopSpeech, []);
 
   const termId = presented.termId ?? presented.termIds?.find((id) => conceptOf(course, id));
   const concept = termId ? conceptOf(course, termId) : undefined;
@@ -476,7 +571,7 @@ function Question(props: QuestionProps) {
   // the answer away (an up-arrow tile next to "rally"), so art appears where
   // the word itself is the subject — teach cards, true/false, matching — and
   // never on the options the learner is choosing between.
-  const tiles = (options: NonNullable<PresentedExercise["options"]>, big: boolean, art = false) => (
+  const tiles = (options: NonNullable<PresentedExercise["options"]>, big: boolean) => (
     <div className={`opts${big ? " tiles" : ""}`}>
       {options.map((option, index) => (
         <button
@@ -487,13 +582,6 @@ function Question(props: QuestionProps) {
           aria-pressed={props.selection === option.text}
           onClick={() => props.onPick(option.text)}
         >
-          {art && option.art && (
-            <TermArt
-              id={option.art || artIdForLabel(option.text)}
-              size={big ? "lg" : "sm"}
-              preferGenerated={generated}
-            />
-          )}
           <span className="opt-text">{option.text}</span>
           <span className="opt-key" aria-hidden="true">
             {index + 1}
@@ -528,7 +616,7 @@ function Question(props: QuestionProps) {
       body = (
         <>
           <div className="news">
-            <span className="news-tag">NEWS</span>
+            <span className="news-tag">{t.lesson.news}</span>
             <p>{withBlank(presented.story ?? "", <Blank value={picked} state={state} />)}</p>
           </div>
           <h2 className="q-stem small">{t.lesson.headlineAsk}</h2>
@@ -540,24 +628,17 @@ function Question(props: QuestionProps) {
     case "listen":
       body = (
         <>
-          <h2 className="q-stem center">{t.lesson.listenAsk}</h2>
-          <button
-            type="button"
-            className="listen"
-            aria-label={t.lesson.replayAria}
-            onClick={() =>
-              void speak(presented.correctText ?? "", { conceptId: presented.termId, rate: 0.75 })
-            }
-          >
-            <Icon name="speaker" size={56} />
-          </button>
-          {tiles(presented.options ?? [], true, false)}
+          <ListeningPrompt key={presented.id} presented={presented} t={t} locked={props.locked} />
+          {tiles(presented.options ?? [], true)}
         </>
       );
       break;
     case "truefalse": {
-      const statement = (presented.stem ?? "").replace(/^.+? means: /, "").replace(/^.+?[:：]\s*/, "");
-      const isZhStyle = !/ means: /.test(presented.stem ?? "");
+      // Generated definitions have a term prefix. Keep complete authored
+      // statements intact, including any colons inside the definition.
+      const stem = presented.stem ?? "";
+      const prefix = [`${concept?.term} means: `, `${concept?.term}：`].find((text) => stem.startsWith(text));
+      const statement = prefix ? stem.slice(prefix.length) : stem;
       body = (
         <>
           {presented.story ? (
@@ -567,11 +648,11 @@ function Question(props: QuestionProps) {
               {concept && <TermArt id={concept.id} size="lg" preferGenerated={generated} />}
               <div>
                 <b className="tf-term">{concept?.term}</b>
-                <span className="tf-means">{t.lesson.tf.means}</span>
+                {prefix && <span className="tf-means">{t.lesson.tf.means}</span>}
               </div>
             </div>
           )}
-          <div className="bubble arrow">“{isZhStyle ? presented.stem : statement}”</div>
+          <div className="bubble arrow">“{statement}”</div>
           <div className="tf">
             {[true, false].map((value, index) => (
               <button
@@ -629,7 +710,7 @@ function Question(props: QuestionProps) {
         <>
           <blockquote className="claim">{presented.story}</blockquote>
           <h2 className="q-stem small">{presented.stem}</h2>
-          {tiles(presented.options ?? [], false, false)}
+          {tiles(presented.options ?? [], false)}
         </>
       );
       break;
@@ -684,7 +765,7 @@ function Question(props: QuestionProps) {
       </span>
       {body}
       {props.hintShown && !props.locked && concept && twin && (
-        <div className="hint" role="note">
+        <div className="hint" role="note" tabIndex={-1}>
           <Mascot mood="think" size={48} />
           <div>
             <p>{t.lesson.hintBody(concept.term, twin.term)}</p>
@@ -703,6 +784,7 @@ function Feedback({
   presented,
   course,
   correct,
+  retry,
   t,
   onContinue,
 }: {
@@ -710,6 +792,7 @@ function Feedback({
   presented: PresentedExercise;
   course: Course;
   correct: boolean;
+  retry: boolean;
   t: UiText;
   onContinue: () => void;
 }) {
@@ -756,7 +839,7 @@ function Feedback({
         className={`btn btn-block ${correct ? "btn-mint" : "btn-tomato"}`}
         onClick={onContinue}
       >
-        {correct ? t.feedback.continue : t.feedback.again}
+        {correct || retry ? t.feedback.continue : t.feedback.again}
       </button>
     </section>
   );

@@ -1,13 +1,13 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { prefersGeneratedArt, TermArt } from "../art";
-import { speak } from "../audio";
-import { Icon, PairGlyph, TopBar } from "../chrome";
+import { speak, stopSpeech } from "../audio";
+import { Icon, Mascot } from "../chrome";
 import { ConceptInfo, TermAliases } from "../components/ConceptInfo";
 import type { Course, LearnerState, MixUpType } from "../domain";
 import { conceptOf } from "../flow";
 import { ipaFor } from "../ipa";
 import { zhTermFor } from "../localization";
-import { coursePairs, duePairs, isPairMet, type Pair, pairStrength } from "../pairs";
+import { coursePairs, duePairs, isPairMet, nextLessonIndex, type Pair, pairStrength } from "../pairs";
 import type { Lang, UiText } from "../ui";
 import { Sheet } from "./Sheet";
 
@@ -22,6 +22,7 @@ export function PairsScreen({
   course,
   t,
   lang,
+  onStart,
   onShare,
   onPractice,
 }: {
@@ -29,19 +30,22 @@ export function PairsScreen({
   course: Course;
   t: UiText;
   lang: Lang;
+  onStart: (id: string) => void;
   onShare: (conceptIds: string[]) => void;
   onPractice: (conceptIds: string[]) => void;
 }) {
   const generated = prefersGeneratedArt(course);
   const pairs = coursePairs(course);
-  const [filter, setFilter] = useState<MixUpType | "all">("all");
-  const [open, setOpen] = useState<Pair | null>(null);
+  const [filter, setFilter] = useState<MixUpType | "all" | "unlocked">("all");
+  const [openId, setOpen] = useState<string | null>(null);
+  const open = pairs.find((pair) => pair.id === openId);
   const [search, setSearch] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
   const query = search.normalize("NFKC").trim().toLowerCase();
   const met = pairs.filter((pair) => isPairMet(state, pair)).length;
   const visiblePairs = pairs.filter((pair) => {
-    if (filter !== "all" && pair.type !== filter) return false;
+    if (filter === "unlocked" && !isPairMet(state, pair)) return false;
+    if (filter !== "all" && filter !== "unlocked" && pair.type !== filter) return false;
     if (!query) return true;
     if (!isPairMet(state, pair)) return false;
     return [pair.a, pair.b].some((id) => {
@@ -55,21 +59,25 @@ export function PairsScreen({
     });
   });
   const dueIds = new Set(duePairs(state, course, new Date()).map((pair) => pair.id));
+  const next = course.lessons[nextLessonIndex(state, course)];
   const types = (Object.keys(t.mixTypes) as MixUpType[]).filter((type) =>
     pairs.some((pair) => pair.type === type),
   );
 
   return (
     <div className="screen pairs">
-      <TopBar>
-        <span className="pill">
-          <PairGlyph />
-          {t.pairs.count(met, pairs.length)}
-        </span>
-      </TopBar>
       <h1 className="page-title display">{t.pairs.title}</h1>
-      <p className="page-copy">{t.pairs.copy}</p>
-      {met < pairs.length && <p className="pair-unlock-note">{t.pairs.lockedHint}</p>}
+      {met === 0 && next ? (
+        <div className="album-start">
+          <Mascot size={60} />
+          <p className="grow">{t.pairs.lockedHint}</p>
+          <button type="button" className="btn btn-ink btn-sm" onClick={() => onStart(next.id)}>
+            {t.pairs.start}
+          </button>
+        </div>
+      ) : (
+        <p className="page-copy">{t.pairs.copy}</p>
+      )}
       <div
         className="meter"
         role="progressbar"
@@ -108,6 +116,12 @@ export function PairsScreen({
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
           {t.pairs.all}
         </button>
+        {met > 0 && (
+          <button type="button" aria-pressed={filter === "unlocked"} onClick={() => setFilter("unlocked")}>
+            <Icon name="check" size={16} />
+            {t.pairs.unlocked}
+          </button>
+        )}
         {types.map((type) => (
           <button type="button" key={type} aria-pressed={filter === type} onClick={() => setFilter(type)}>
             <i className={`dot type-${type}`} aria-hidden="true" />
@@ -149,7 +163,7 @@ export function PairsScreen({
                       ? {
                           type: "button",
                           "aria-label": `${a.term} / ${b.term}`,
-                          onClick: () => setOpen(pair),
+                          onClick: () => setOpen(pair.id),
                         }
                       : {})}
                   >
@@ -157,11 +171,15 @@ export function PairsScreen({
                       <TermArt id={a.id} size="lg" preferGenerated={generated} />
                       <TermArt id={b.id} size="lg" preferGenerated={generated} />
                     </span>
-                    <b>
-                      {isMet ? a.term : t.pairs.hidden}
-                      <i aria-hidden="true">/</i>
-                      {isMet ? b.term : t.pairs.hidden}
-                    </b>
+                    {isMet ? (
+                      <b lang="en">
+                        {a.term}
+                        <i aria-hidden="true"> / </i>
+                        {b.term}
+                      </b>
+                    ) : (
+                      <Icon name="lock" size={18} />
+                    )}
                     <span className={`tag type-${pair.type}`}>{t.mixTypes[pair.type].name}</span>
                     {isMet && dueIds.has(pair.id) && <span className="due-badge">{t.pairs.due}</span>}
                     {isMet && (
@@ -180,6 +198,7 @@ export function PairsScreen({
       })}
       {open && (
         <Sheet
+          closeLabel={t.close}
           label={`${conceptOf(course, open.a)?.term} / ${conceptOf(course, open.b)?.term}`}
           onClose={() => setOpen(null)}
         >
@@ -219,6 +238,7 @@ function PairDetail({
   onPractice: () => void;
 }) {
   const generated = prefersGeneratedArt(course);
+  useEffect(() => stopSpeech, []);
   const sides = [conceptOf(course, pair.a), conceptOf(course, pair.b)];
   return (
     <div className="pair-detail">
@@ -229,7 +249,9 @@ function PairDetail({
               <div className="twin-art">
                 <TermArt id={concept.id} size="hero" preferGenerated={generated} />
               </div>
-              <div className="twin-term">{concept.term}</div>
+              <div className={concept.term.length > 9 ? "twin-term long" : "twin-term"} lang="en">
+                {concept.term}
+              </div>
               <div className="twin-ipa">
                 {lang === "zh-CN" && zhTermFor(concept) && (
                   <span className="twin-zh">{zhTermFor(concept)}</span>

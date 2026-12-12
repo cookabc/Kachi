@@ -83,9 +83,7 @@ describe("rendered home", () => {
     const nodes = [...(container?.querySelectorAll(".node") ?? [])] as HTMLButtonElement[];
     expect(nodes.length).toBe(course.lessons.length);
     expect(nodes.filter((node) => !node.disabled)).toHaveLength(1);
-    expect(container?.querySelector(".pill")?.getAttribute("aria-label")).toBe(
-      "连续学习 0 天，已认识 0/26 组词对",
-    );
+    expect(container?.querySelector(".level-btn")?.textContent).toContain("已完成 0 / 21 课");
   });
 
   it("uses English chrome on the English home", () => {

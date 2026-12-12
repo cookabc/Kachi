@@ -34,11 +34,15 @@ export interface MixTypeCopy {
 
 export interface UiText {
   navAria: string;
+  close: string;
   nav: Record<"learn" | "pairs" | "me", string>;
   /** Accessible name for the streak / pair-count cluster. */
   statsAria: (streak: number, pairs: number, total: number) => string;
   home: {
     upNext: string;
+    lessonCount: (done: number, total: number) => string;
+    questions: (count: number) => string;
+    jump: string;
     playAgain: string;
     canYou: string;
     play: string;
@@ -71,8 +75,9 @@ export interface UiText {
     title: string;
     copy: string;
     all: string;
-    hidden: string;
+    unlocked: string;
     lockedHint: string;
+    start: string;
     search: string;
     clearSearch: string;
     filterByType: string;
@@ -102,6 +107,11 @@ export interface UiText {
     exportBtn: string;
     importBtn: string;
     imported: string;
+    replace: string;
+    replaceWarning: string;
+    current: string;
+    backup: string;
+    cancel: string;
     importFailed: string;
     importInvalid: string;
     about: string;
@@ -116,6 +126,9 @@ export interface UiText {
     closeConfirm: string;
     stay: string;
     newPair: string;
+    pairNumber: (index: number, total: number) => string;
+    news: string;
+    audioFailed: string;
     recap: string;
     recapTitle: string;
     trick: string;
@@ -196,10 +209,14 @@ export interface UiText {
 export const UI: Record<Lang, UiText> = {
   "zh-CN": {
     navAria: "主导航",
+    close: "关闭",
     nav: { learn: "学习", pairs: "词对", me: "我的" },
     statsAria: (streak, pairs, total) => `连续学习 ${streak} 天，已认识 ${pairs}/${total} 组词对`,
     home: {
-      upNext: "下一组",
+      upNext: "下一课",
+      lessonCount: (done, total) => `已完成 ${done} / ${total} 课`,
+      questions: (count) => `${count} 道题`,
+      jump: "定位到当前课",
       playAgain: "再玩一次",
       canYou: "你分得清吗？",
       play: "开始",
@@ -217,7 +234,7 @@ export const UI: Record<Lang, UiText> = {
       allDone: "这一级通关了，去复习巩固一下吧。",
       disclaimer: "只讲词语，不构成投资建议。",
       welcomeTitle: "每个词都有个双胞胎",
-      welcomeCopy: "财经新闻里错一个词，整条消息就读反了。所以 Kachi 一次教一对。",
+      welcomeCopy: "点两张插画听发音、看词义，再进课堂练习怎么区分它们。",
       welcomeOk: "明白了",
     },
     levels: {
@@ -232,8 +249,9 @@ export const UI: Record<Lang, UiText> = {
       title: "我的词对",
       copy: "每个词都有一个容易搞混的「双胞胎」。学过的会在这里点亮。",
       all: "全部",
-      hidden: "?",
-      lockedHint: "在对应课节认识词对后即可解锁。",
+      unlocked: "已解锁",
+      lockedHint: "看完第一张教学卡，这里就会点亮一组词对。",
+      start: "去学习",
       search: "搜索已解锁的词对",
       clearSearch: "清空搜索",
       filterByType: "按混淆类型筛选",
@@ -264,17 +282,22 @@ export const UI: Record<Lang, UiText> = {
       exportBtn: "导出",
       importBtn: "导入",
       imported: "学习数据已导入。",
+      replace: "替换学习记录",
+      replaceWarning: "导入后，备份会覆盖这台设备上的学习记录。你可以先导出当前记录。",
+      current: "本机",
+      backup: "备份",
+      cancel: "取消",
       importFailed: "导入失败。",
       importInvalid: "这不是兼容的 Kachi 学习数据文件。",
       about: "关于 Kachi",
-      aboutCopy: "每个词都在真实财经新闻里出现过，才会被收进课程。",
+      aboutCopy: "这里的词取自财经新闻、研报和投资者教育资料。",
       version: "版本",
       license: "许可",
       source: "源码",
     },
     mixTypes: {
       opposite: { name: "反义词", tip: "放在句子同一个位置，意思却正好相反。" },
-      direction: { name: "往哪走", tip: "一个往上，一个往下。" },
+      direction: { name: "往哪走", tip: "两个词指向不同的方向。" },
       timing: { name: "哪个时候", tip: "同一件事，发生在不同的时间点。" },
       scope: { name: "整体与部分", tip: "一个是总数，一个是比例或一部分。" },
       hierarchy: { name: "一家人", tip: "一个是另一个的一种。" },
@@ -283,13 +306,16 @@ export const UI: Record<Lang, UiText> = {
     },
     lesson: {
       close: "退出",
-      closeConfirm: "现在退出，这一课的进度不会保存。确定吗？",
+      closeConfirm: "现在退出吗？下次需要从头开始这一课。",
       stay: "继续上课",
       newPair: "新词对",
+      pairNumber: (index, total) => `第 ${index} / ${total} 组`,
+      news: "新闻标题",
+      audioFailed: "无法播放录音。请重试，或查看提示继续答题。",
       recap: "单元挑战",
       recapTitle: "这些词对又见面了",
       trick: "窍门",
-      inContext: "在新闻里",
+      inContext: "例句",
       gotIt: "懂了！",
       readCase: "读案例",
       letsGo: "来吧",
@@ -376,10 +402,14 @@ export const UI: Record<Lang, UiText> = {
   },
   "en-US": {
     navAria: "Main navigation",
+    close: "Close",
     nav: { learn: "Learn", pairs: "Pairs", me: "Me" },
     statsAria: (streak, pairs, total) => `${streak}-day streak, ${pairs} of ${total} pairs met`,
     home: {
       upNext: "Up next",
+      lessonCount: (done, total) => `${done} of ${total} lessons`,
+      questions: (count) => (count === 1 ? "1 question" : `${count} questions`),
+      jump: "Jump to current lesson",
       playAgain: "Play again",
       canYou: "Can you tell them apart?",
       play: "Let’s play",
@@ -397,7 +427,7 @@ export const UI: Record<Lang, UiText> = {
       allDone: "You cleared this level. Keep the pairs fresh with a review.",
       disclaimer: "Words only. Not investment advice.",
       welcomeTitle: "Every word has a twin",
-      welcomeCopy: "In finance news, one wrong word flips the whole story. So Kachi teaches words in pairs.",
+      welcomeCopy: "Tap each picture to hear the word and see what it means. Then try telling them apart.",
       welcomeOk: "Got it",
     },
     levels: {
@@ -412,8 +442,9 @@ export const UI: Record<Lang, UiText> = {
       title: "Your pairs",
       copy: "Every word here has a twin that trips people up. The ones you’ve met light up.",
       all: "All",
-      hidden: "?",
-      lockedHint: "Reach the lesson with this pair to unlock it.",
+      unlocked: "Unlocked",
+      lockedHint: "Meet your first pair in a lesson to unlock it here.",
+      start: "Go to lesson",
       search: "Search unlocked pairs",
       clearSearch: "Clear search",
       filterByType: "Filter by mix-up type",
@@ -446,17 +477,23 @@ export const UI: Record<Lang, UiText> = {
       exportBtn: "Export",
       importBtn: "Import",
       imported: "Learning data imported.",
+      replace: "Replace progress",
+      replaceWarning:
+        "Importing this backup will replace your progress on this device. You can export a copy first.",
+      current: "This device",
+      backup: "Backup",
+      cancel: "Cancel",
       importFailed: "Import failed.",
       importInvalid: "This file is not a Kachi learning record.",
       about: "About Kachi",
-      aboutCopy: "A word only joins the course after it was found in real finance news.",
+      aboutCopy: "Each word comes from financial news, research or investor education materials.",
       version: "Version",
       license: "License",
       source: "Source",
     },
     mixTypes: {
       opposite: { name: "Opposites", tip: "Same spot in a sentence, flipped meaning." },
-      direction: { name: "Which way?", tip: "One goes up, one goes down." },
+      direction: { name: "Which way?", tip: "These words point in different directions." },
       timing: { name: "Which moment?", tip: "The same thing, at a different time." },
       scope: { name: "Whole vs. slice", tip: "One is the total, one is a share of it." },
       hierarchy: { name: "Family", tip: "One is a kind of the other." },
@@ -465,13 +502,16 @@ export const UI: Record<Lang, UiText> = {
     },
     lesson: {
       close: "Quit lesson",
-      closeConfirm: "Leave now? Progress in this lesson won’t be saved.",
+      closeConfirm: "Leave now? You’ll start this lesson from the beginning next time.",
       stay: "Keep going",
       newPair: "New pair",
+      pairNumber: (index, total) => `Pair ${index} of ${total}`,
+      news: "Headline",
+      audioFailed: "Audio unavailable. Try again or use a hint to continue.",
       recap: "Boss round",
       recapTitle: "These pairs are back",
       trick: "The trick",
-      inContext: "In the news",
+      inContext: "In context",
       gotIt: "Got it!",
       readCase: "Read the case",
       letsGo: "Let’s go",

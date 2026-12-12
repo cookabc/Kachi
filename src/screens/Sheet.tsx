@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef } from "react";
+import { Icon } from "../chrome";
 
 /**
  * A bottom sheet on the native <dialog>: focus moves in, Escape and the
@@ -7,10 +8,14 @@ import { type ReactNode, useEffect, useRef } from "react";
  */
 export function Sheet({
   label,
+  closeLabel,
+  busy = false,
   onClose,
   children,
 }: {
   label: string;
+  closeLabel: string;
+  busy?: boolean;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -22,7 +27,10 @@ export function Sheet({
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
     }
-    return () => opener?.focus?.();
+    return () => {
+      dialog?.close?.();
+      opener?.focus?.({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog
@@ -31,15 +39,26 @@ export function Sheet({
       aria-label={label}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (!busy) onClose();
       }}
       // Backdrop click closes; keyboard users already have Escape (onCancel).
       onPointerDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (!busy && event.target === event.currentTarget) onClose();
       }}
     >
       <div className="sheet-body">
-        <div className="sheet-grab" aria-hidden="true" />
+        <div className="sheet-head">
+          <h2 className="sheet-title display">{label}</h2>
+          <button
+            type="button"
+            className="sheet-close"
+            disabled={busy}
+            aria-label={closeLabel}
+            onClick={onClose}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
         {children}
       </div>
     </dialog>
