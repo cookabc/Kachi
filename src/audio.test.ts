@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { pickVoice, termAudioUrl, type VoiceInfo } from "./audio";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { pickVoice, speak, stopSpeech, termAudioUrl, type VoiceInfo } from "./audio";
 
 // Voice picking is pure so it can be tested without a browser. The ranking
 // encodes one product decision: the platform-default voice beats third-party
@@ -61,5 +61,84 @@ describe("pre-generated term audio", () => {
 
   it("returns undefined for a term with no clip, leaving synthesis to handle it", () => {
     expect(termAudioUrl("not-a-real-term", "en-US")).toBeUndefined();
+  });
+});
+
+describe("pronunciation playback", () => {
+  function mockAudio() {
+    vi.useFakeTimers();
+    const clips: Clip[] = [];
+    class Clip {
+      constructor(readonly url: string) {
+        clips.push(this);
+      }
+      playbackRate = 1;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      pause = vi.fn();
+      play = async () => {};
+    }
+    class Utterance {
+      constructor(readonly text: string) {}
+      onend: (() => void) | null = null;
+    }
+    const synth = {
+      getVoices: () => [voice("Samantha", "en-US")],
+      speak: vi.fn<(utterance: Utterance) => void>(),
+      cancel: vi.fn(),
+    };
+    vi.stubGlobal("Audio", Clip);
+    vi.stubGlobal("speechSynthesis", synth);
+    vi.stubGlobal("SpeechSynthesisUtterance", Utterance);
+    return { clips, synth };
+  }
+
+  afterEach(() => {
+    stopSpeech();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it("plays a slower recorded replay without synthesizing the interrupted word later", async () => {
+    const { clips, synth } = mockAudio();
+    const first = speak("rally", { conceptId: "rally" });
+    const second = speak("selloff", { conceptId: "selloff", rate: 0.75, accent: "en-GB" });
+    expect(clips[0].pause).toHaveBeenCalledOnce();
+    expect(await first).toBe(false);
+    expect(clips[1].url).toBe("/audio/selloff-gb.mp3");
+    expect(clips[1].playbackRate).toBe(0.75);
+    clips[1].onended?.();
+    expect(await second).toBe(true);
+    await vi.advanceTimersByTimeAsync(16_000);
+    expect(synth.speak).not.toHaveBeenCalled();
+  });
+
+  it("cancels a pending voice lookup and an active utterance when leaving a lesson", async () => {
+    const { synth } = mockAudio();
+    const pending = speak("First example");
+    stopSpeech();
+    expect(await pending).toBe(false);
+    expect(synth.speak).not.toHaveBeenCalled();
+
+    const active = speak("Second example");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(synth.speak).toHaveBeenCalledOnce();
+    stopSpeech();
+    expect(synth.cancel).toHaveBeenCalledOnce();
+    expect(await active).toBe(false);
+  });
+
+  it("falls back on an actual recording error and lets the next clip stop that speech", async () => {
+    const { clips, synth } = mockAudio();
+    const failed = speak("rally", { conceptId: "rally" });
+    clips[0].onerror?.();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(synth.speak.mock.calls[0][0].text).toBe("rally");
+    const next = speak("selloff", { conceptId: "selloff" });
+    expect(synth.cancel).toHaveBeenCalledOnce();
+    expect(await failed).toBe(false);
+    stopSpeech();
+    expect(await next).toBe(false);
+    expect(synth.speak).toHaveBeenCalledOnce();
   });
 });

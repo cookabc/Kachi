@@ -1,40 +1,9 @@
-/**
- * Pronunciation audio via the Web Speech API.
- *
- * Why runtime synthesis instead of recorded files: the fish.audio pipeline is
- * unreachable from this machine (API blocked at the network layer), and the
- * offline PWA promise argues for synthesis anyway — no files to precache, no
- * provider dependency, and en-US/en-GB accents come from the OS voice list for
- * free. The trade-off is voice quality varying by device; if recorded audio
- * lands later, the speak() signature is the seam to swap.
- *
- * Two facts from the headless probe that shape this module:
- *  - getVoices() starts empty and fills asynchronously; callers must wait for
- *    voiceschanged (or poll) before trusting the list.
- *  - speak() is rejected without user activation ("not-allowed"). Every entry
- *    point here runs behind a click (starting a lesson, tapping a button), which
- *    satisfies the gesture requirement.
- *
- * Voice picking is a pure function so it can be tested under Node; the browser
- * wrapper below is the only part that touches speechSynthesis.
- */
-
+// Terms have offline recordings in both accents. Examples and unavailable
+// recordings use the device's English voices when supported.
 import audioManifest from "../content/audio-manifest.json";
 
 export type Accent = "en-US" | "en-GB";
 
-/**
- * Pre-generated term audio, keyed by concept id.
- *
- * Recorded speech exists for terms only — 201 words × two accents, 6.0MB. The
- * example sentences still go through synthesis: they are roughly eight times
- * longer, and shipping them would take the offline bundle from ~9MB to ~26MB
- * for content whose exact voice matters far less.
- *
- * Why bother with files at all: device voices vary wildly in quality, and a
- * learner drilling a word's pronunciation deserves a consistent voice. Where a
- * file is missing (a new term before regeneration) synthesis is the fallback.
- */
 const TERM_AUDIO = (audioManifest as { words: Record<string, { us: string; gb: string }> }).words;
 
 /** The recorded clip for a term, or undefined when none was generated. */
@@ -44,27 +13,61 @@ export function termAudioUrl(conceptId: string, accent: Accent): string | undefi
   return accent === "en-GB" ? entry.gb : entry.us;
 }
 
-let current: HTMLAudioElement | undefined;
+let generation = 0;
+let cancelPlayback: (() => void) | undefined;
 
-/** Play a recorded clip. Resolves true when it finished, false on any failure. */
-export function playClip(url: string): Promise<boolean> {
-  if (typeof Audio === "undefined") return Promise.resolve(false);
-  // One clip at a time: tapping the speaker twice should restart, not overlap.
-  current?.pause();
-  const element = new Audio(url);
-  current = element;
+/** Cancel a clip, an utterance, or a request still waiting for device voices. */
+export function stopSpeech(): void {
+  generation++;
+  cancelPlayback?.();
+}
+
+// Pausing a clip does not fire "ended". Settle interruptions immediately and
+// detach handlers before stopping, including when a browser stalls mid-play.
+function playback(
+  start: (finish: (ok: boolean) => void) => void,
+  cleanup: (ok: boolean) => void,
+): Promise<boolean> {
   return new Promise((resolve) => {
-    const settle = (ok: boolean) => {
-      element.onended = null;
-      element.onerror = null;
+    const finish = (ok: boolean) => {
+      if (cancelPlayback !== cancel) return;
+      cancelPlayback = undefined;
       clearTimeout(guard);
+      cleanup(ok);
       resolve(ok);
     };
-    element.onended = () => settle(true);
-    element.onerror = () => settle(false);
-    const guard = setTimeout(() => settle(false), 15_000);
-    void element.play().catch(() => settle(false));
+    const cancel = () => finish(false);
+    const guard = setTimeout(cancel, 15_000);
+    cancelPlayback = cancel;
+    try {
+      start(finish);
+    } catch {
+      cancel();
+    }
   });
+}
+
+function playRecording(url: string, rate: number): Promise<boolean> {
+  if (typeof Audio === "undefined") return Promise.resolve(false);
+  const element = new Audio(url);
+  return playback(
+    (finish) => {
+      element.onended = () => finish(true);
+      element.onerror = () => finish(false);
+      element.playbackRate = rate;
+      void element.play().catch(() => finish(false));
+    },
+    (ok) => {
+      element.onended = null;
+      element.onerror = null;
+      if (!ok) element.pause();
+    },
+  );
+}
+
+export function playClip(url: string): Promise<boolean> {
+  stopSpeech();
+  return playRecording(url, 1);
 }
 
 export interface VoiceInfo {
@@ -128,14 +131,15 @@ export async function waitForVoices(timeoutMs = 2_000): Promise<VoiceInfo[]> {
   });
 }
 
-let chosen: { accent: Accent; voice: VoiceInfo | undefined } | undefined;
+let chosen: { accent: Accent; voice: VoiceInfo } | undefined;
 
 /** Resolve and cache the voice for an accent. Cached because getVoices is not free. */
 async function voiceFor(accent: Accent): Promise<VoiceInfo | undefined> {
   if (chosen?.accent === accent) return chosen.voice;
   const voices = await waitForVoices();
   const voice = pickVoice(voices, accent);
-  chosen = { accent, voice };
+  // Voices can populate after the timeout. Allow a later tap to retry.
+  if (voice) chosen = { accent, voice };
   return voice;
 }
 
@@ -154,18 +158,21 @@ export interface SpeakOptions {
  */
 export async function speak(text: string, options: SpeakOptions = {}): Promise<boolean> {
   if (typeof window === "undefined") return false;
-  // A recorded clip wins when one exists; synthesis is the fallback.
+  stopSpeech();
+  const request = generation;
+  // A genuine clip error can fall back to synthesis. A newer request or a
+  // screen change must never cause the old word to start speaking again.
   if (options.conceptId) {
     const url = termAudioUrl(options.conceptId, options.accent ?? "en-US");
-    if (url && (await playClip(url))) return true;
+    if (url) {
+      const played = await playRecording(url, options.rate ?? 1);
+      if (played || request !== generation) return played;
+    }
   }
   if (!("speechSynthesis" in window)) return false;
   const synth = window.speechSynthesis;
   const voice = await voiceFor(options.accent ?? "en-US");
-  if (!voice) return false;
-  // Cancel any utterance still playing: tapping the speaker twice should
-  // restart the word, not queue a second copy behind the first.
-  synth.cancel();
+  if (!voice || request !== generation) return false;
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = null; // matched by name below; see note
   // Setting .voice by object reference works, but matching by name is what
@@ -175,16 +182,16 @@ export async function speak(text: string, options: SpeakOptions = {}): Promise<b
   if (match) utterance.voice = match;
   utterance.lang = voice.lang;
   utterance.rate = options.rate ?? 0.9;
-  return new Promise((resolve) => {
-    const settled = (ok: boolean) => {
+  return playback(
+    (finish) => {
+      utterance.onend = () => finish(true);
+      utterance.onerror = () => finish(false);
+      synth.speak(utterance);
+    },
+    (ok) => {
       utterance.onend = null;
       utterance.onerror = null;
-      clearTimeout(guard);
-      resolve(ok);
-    };
-    utterance.onend = () => settled(true);
-    utterance.onerror = () => settled(false);
-    const guard = setTimeout(() => settled(false), 15_000);
-    synth.speak(utterance);
-  });
+      if (!ok) synth.cancel();
+    },
+  );
 }
