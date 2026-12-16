@@ -15,14 +15,7 @@
  * ear has to do the work.
  */
 export type ExerciseType =
-  | "meaning"
-  | "truefalse"
-  | "fill"
-  | "scenario"
-  | "match"
-  | "headline"
-  | "audit"
-  | "listen";
+  "meaning" | "truefalse" | "fill" | "scenario" | "match" | "headline" | "audit" | "listen";
 export type RiskLevel = "evergreen" | "time-sensitive" | "jurisdictional";
 export type ReviewStatus = "unreviewed" | "draft" | "reviewed";
 
